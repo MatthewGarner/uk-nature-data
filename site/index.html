@@ -92,49 +92,170 @@ input[type=range]{width:100%;accent-color:#2a2119}
 #byear,#clock{cursor:pointer}
 footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:8px;font-size:15px;color:var(--ink-soft)}
 footer p{margin:0;max-width:80ch}
+
+/* ---------- Pickers (replace rows of pills) ---------- */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pk{display:inline-flex;align-items:center;gap:8px;position:relative;max-width:100%;min-width:0}
+.pk .vig{width:44px;height:44px;margin:0;flex:0 0 auto;border-width:1.2px}
+.pk select{appearance:none;-webkit-appearance:none;font-family:var(--f-hand);font-size:22px;line-height:1.2;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;padding:5px 38px 5px 14px;min-height:44px;min-width:0;max-width:100%;cursor:pointer}
+.pk select:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.pk::after{content:'';position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+header{grid-column:1/-1}
+.fhero .plate-h{margin:0}
+.mk{white-space:nowrap}.mk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 3px 0 6px;vertical-align:-1px}.mk i:first-child{margin-left:0}
+.mk i.s{background:var(--stay)}.mk i.g{background:var(--gain)}.mk i.l{background:var(--loss)}
+.info{all:unset;cursor:pointer;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.4px solid var(--ink);border-radius:52% 48% 50% 50% / 48% 52% 48% 52%;font-family:var(--f-display);font-style:italic;font-size:20px;color:var(--ink);margin-left:auto}
+.info:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+@media (min-width:761px){.mo{display:none!important}}
+
+/* ---------- Phones: one screen per visualisation, swipe up for the next ---------- */
+@media (max-width:760px){
+  html{scroll-snap-type:y mandatory}
+  body{font-size:17px}
+  .wrap{padding-block:0}
+  .dt{display:none!important}
+  .cap,.plate-h>.hand,.fh-small,.ab{display:none!important}
+  section,footer{scroll-snap-align:start;scroll-snap-stop:always;min-height:100vh;min-height:100svh;box-sizing:border-box;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 0 16px;display:flex;flex-direction:column;gap:10px}
+  footer{border-top:0;justify-content:center;font-size:14px}
+  h1{font-size:42px}
+  h2{font-size:25px;line-height:1.08}
+  .sc{font-size:13px}
+  header .hand{font-size:19px}
+  .plate-h{flex-wrap:nowrap;align-items:flex-start;gap:10px}
+  .hint{margin:-4px 0 0;font-family:var(--f-hand);font-size:18px;line-height:1.15;color:var(--ink-soft)}
+  .hint b{font-size:15px;color:var(--ink)}
+  .periods button,.pick button{font-size:19px;padding:4px 12px;min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center}
+  .pk select{font-size:21px}
+  .key{font-size:18px;gap:4px 14px}
+  .fill{flex:1 1 0;min-height:300px;position:relative}
+  .fill>canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+
+  /* opening screen */
+  .fhero{display:flex;gap:8px;align-items:stretch}
+  .fhero header{order:0;gap:2px;margin:0}
+  .fh-side{display:contents}
+  .fh-side>.plate-h{order:1}
+  .fh-map{order:2;flex:1 1 0;min-height:300px;position:relative;display:block}
+  .fh-map canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+  .fh-date{z-index:1;right:0}.fh-date .big{font-size:34px}.fh-date .hand{font-size:18px;max-width:14ch}
+  .fh-side>.ctrl,.fh-side>input{order:3}
+  .ctrl{flex-wrap:nowrap;gap:8px}.ctrl .pick{flex:1 1 auto;min-width:0}.ctrl .pk{width:100%}.ctrl .pk select{flex:1 1 auto;width:100%}
+  .ctrl .periods{flex-wrap:nowrap}
+  #fplay,#fsong{font-size:19px;white-space:nowrap}
+  .cue{order:4;align-self:center;display:flex;align-items:center;gap:4px;font-family:var(--f-hand);font-size:17px;color:var(--ink-soft);transition:opacity .4s}
+  .cue svg{animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+  html.moved .cue{opacity:0}
+
+  /* card rows become sideways strips */
+  .plate{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:16px;margin:0 -16px;padding:2px 16px 10px;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plate::-webkit-scrollbar{display:none}
+  .plate>.card{flex:0 0 auto;width:136px;scroll-snap-align:start}
+  .plate::after{content:'';flex:0 0 1px}
+  .gains .grp .plate-h{display:none}
+  .gains:not([data-g="up"]) .grp[data-g="up"],.gains:not([data-g="down"]) .grp[data-g="down"],.gains:not([data-g="intro"]) .grp[data-g="intro"]{display:none}
+  .gains,#winter,section[aria-label="Plants"]{justify-content:flex-start}
+  .card .nm{font-size:18px}.card .ct{font-size:18px;line-height:1.1}.card .now{font-size:16px}.plate .vig{width:84px;height:84px}
+  .periods button{white-space:nowrap}
+  #akey{font-size:17px;gap:0 12px}
+  .plate-h h2[style]{font-size:22px!important}
+
+  /* birds per square: map and your square side by side, swipe between */
+  .dens{display:flex!important;align-items:stretch;flex:1 1 0;min-height:320px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 -16px;gap:0;scrollbar-width:none;overscroll-behavior-x:contain}
+  .dens::-webkit-scrollbar{display:none}
+  .dens>*{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;position:relative}
+  .dens>.fig canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+  .dens>.scrub{padding:0 16px;overflow-y:auto;display:block}
+  .dens>.scrub #tally{margin-top:10px}
+  .focus{font-size:21px;min-height:0}.focus b{font-size:24px}
+  .find{font-size:19px}.find label{display:none}.find input{width:auto;flex:1 1 8ch;min-height:40px;box-sizing:border-box}
+  .find button{min-height:40px;box-sizing:border-box;display:inline-flex!important;align-items:center}
+
+  /* dawn chorus: small map beside its controls */
+  .chorus{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:10px 14px;align-items:start}
+  .chorus>.fig{grid-row:1/4}
+  .chorus .scrub{display:contents}
+  .chorus .find{grid-column:2}
+  .chorus #chorus{grid-column:1/-1}
+  .chorus .focus{grid-column:1/-1}
+
+  /* species cards slide up from the bottom */
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:82vh;max-height:82svh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-top:1.5px solid var(--ink);border-radius:20px 20px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 30px rgba(42,33,25,.18);min-height:0!important;display:grid;gap:8px;align-content:start}
+  .sheet.open{transform:none}
+  .sheet::before{content:'';position:absolute;top:9px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--rule)}
+  .sheet .x{all:unset;cursor:pointer;position:absolute;top:10px;right:14px;width:36px;height:36px;display:grid;place-items:center;font-size:24px;color:var(--ink-soft)}
+  .sheet .plate-img{width:132px}
+  .sheet h3{font-size:30px}
+  .sheet .sh{font-family:var(--f-display);font-size:24px;line-height:1.1;margin:0 40px 4px 0}
+  #about .hand,#about .cap{display:block!important;font-size:19px;color:var(--ink);font-style:normal}
+  #about .key{display:flex!important}
+  #scrim{position:fixed;inset:0;z-index:39;background:rgba(42,33,25,.28);opacity:0;pointer-events:none;transition:opacity .3s}
+  #scrim.on{opacity:1;pointer-events:auto}
+  .ringwrap{display:block}
+  #byear,#clock{margin-inline:auto}
+
+  section[aria-label="Bird numbers per square"] .ctrl{flex-wrap:wrap}section[aria-label="Bird numbers per square"] .ctrl .pick{min-width:170px}
+  @media (max-width:350px){.fhero .pk .vig{display:none}#fplay,#fsong{padding:4px 9px}}
+  /* small phones */
+  @media (max-height:640px),(max-width:350px){
+    .sc,header .hand,.cue{display:none!important}
+    h1{font-size:34px}h2{font-size:22px}
+    .hint{font-size:16px}
+    section,footer{padding-top:calc(env(safe-area-inset-top,0px) + 10px);gap:8px}
+    .fill,.fh-map{min-height:240px}.dens{min-height:260px}
+  }
+  /* chapter dots */
+  #dots{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column}
+  #dots button{all:unset;cursor:pointer;width:18px;height:17px;display:grid;place-items:center}
+  #dots button::after{content:'';width:6px;height:6px;border-radius:50%;border:1.2px solid var(--ink-soft);opacity:.6;transition:all .25s}
+  #dots button[aria-current="true"]::after{background:var(--ink);border-color:var(--ink);opacity:1;transform:scale(1.25)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <div class="wrap">
+<section aria-label="A year of birds over Britain" class="fhero">
 <header>
   <div class="sc">Britain's birds &amp; wild plants · ten-kilometre squares · 1968 to 2025</div>
   <h1>The <i>Shifting</i> Field</h1>
   <div class="hand">Which birds have gained and lost ground in Britain, how many live near you, and what they sound like</div>
 </header>
-
-<section aria-label="A year of birds over Britain" class="fhero">
   <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
     <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
   <div class="fh-side">
-    <h2>A year of one bird over Britain</h2>
-    <div class="pick" id="fpick" role="group" aria-label="Species"></div>
+    <div class="plate-h"><h2>A year of one bird over Britain</h2></div>
+    <div class="ctrl"><div class="pick" id="fpick" aria-label="Bird"></div><div class="periods"><button id="fplay">❚❚ pause</button><button id="fsong" aria-pressed="false" aria-label="Birdsong">♪ off</button></div></div>
     <input type="range" id="fday" min="1" max="365" step="1" aria-label="Day of the year">
-    <div class="periods"><button id="fplay">❚❚ pause</button><button id="fsong" aria-pressed="false">♪ sound off</button></div>
-    <div class="hand" id="fhow"></div>
+    <div class="hand ab" id="fhow"></div>
     <div class="hand fh-small">One mark per group of birds, placed where the species is most numerous (Breeding Bird Survey model, 2007–09). Summer visitors arrive in each part of Britain on their typical eBird date and leave in their typical departure week. How each bird moves comes from its measured wing shape and way of life (AVONET).</div>
   </div>
+  <div class="cue mo" aria-hidden="true">swipe up<svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 13c2-3 4-6 6-8 2 2 4 5 6 8M11 5c.3 4 .1 8-.2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
 </section>
 
 
-<section aria-label="Breeding range maps">
+<section aria-label="Breeding range maps" class="gains" data-g="up">
   <div class="plate-h"><h2>The birds that gained and lost the most ground, 1968–72 to 2008–11</h2></div>
   <p class="cap">Numbers are 10 km squares in Britain where the bird was found breeding in each national bird atlas (BTO, BirdWatch Ireland and SOC; Gillings et al. 2019). Only birds that bred in at least 100 squares in one of the two atlases are ranked. Maps: brown, bred there both times · green, new · red, gone. The latest atlas is the most recent full map; the next one is still years away. So each card also gives how the bird's numbers changed from 2014 to 2024 in the UK Breeding Bird Survey (BTO/JNCC/RSPB, published April 2026), with “not clear” where the 95% range includes no change. Tap a bird with ♪ to hear it.</p>
-  <div class="plate-h"><h2 style="font-size:28px">Spread the most</h2></div>
-  <div class="plate" id="plateUp"></div>
-  <div class="plate-h"><h2 style="font-size:28px">Lost the most</h2></div>
-  <div class="plate" id="plateDown"></div>
-  <div class="plate-h"><h2 style="font-size:28px">Introduced or feral birds that spread</h2></div>
-  <div class="plate" id="plateIntro"></div>
+  <p class="hint mo">breeding squares, 1968–72 → 2008–11 · <span class="mk"><i class="s"></i>both <i class="g"></i>new <i class="l"></i>gone</span> · ♪ tap to hear</p>
+  <div class="periods mo" id="gtabs" role="group" aria-label="Which birds"><button data-g="up" aria-pressed="true">spread most</button><button data-g="down">lost most</button><button data-g="intro">introduced</button></div>
+  <div class="grp" data-g="up"><div class="plate-h"><h2 style="font-size:28px">Spread the most</h2></div>
+  <div class="plate" id="plateUp"></div></div>
+  <div class="grp" data-g="down"><div class="plate-h"><h2 style="font-size:28px">Lost the most</h2></div>
+  <div class="plate" id="plateDown"></div></div>
+  <div class="grp" data-g="intro"><div class="plate-h"><h2 style="font-size:28px">Introduced or feral birds that spread</h2></div>
+  <div class="plate" id="plateIntro"></div></div>
 </section>
 
 
 <section aria-label="Bird numbers per square">
   <div class="plate-h"><h2>How many birds live in each 10 km square</h2><span class="hand">modelled from Breeding Bird Survey counts in 2007–09, then scaled to about 2024 with each country's BBS trend · each dot ≈ birds per km² · tap a square to count its birds</span></div>
+  <p class="hint mo">each dot ≈ birds per km² · tap a square to count its birds</p>
   <form class="find" data-find><label for="find1">Find your square:</label><input id="find1" list="towns" placeholder="postcode or town" autocomplete="off"><button class="play" style="all:unset;cursor:pointer;border:1.5px solid var(--ink);border-radius:18px;padding:1px 12px">go</button><span class="msg"></span></form>
   <datalist id="towns"></datalist>
-  <div class="pick" id="dpick" role="group" aria-label="Species to map"></div>
-  <div class="pick" id="dwhen" role="group" aria-label="Year" style="margin-top:6px"><button data-w="0">2007–09</button><button data-w="1" aria-pressed="true">about 2024</button></div>
-  <div class="watch dens">
+  <div class="ctrl"><div class="pick" id="dpick" aria-label="Bird to map"></div>
+  <div class="periods" id="dwhen" role="group" aria-label="Year"><button data-w="0">2007–09</button><button data-w="1" aria-pressed="true"><span class="dt">about&nbsp;</span><span class="mo">≈</span>2024</button></div></div>
+  <div class="periods mo ptabs" data-for="dpager" role="group" aria-label="View"><button aria-pressed="true">map</button><button>your square</button></div>
+  <div class="watch dens" id="dpager">
     <div class="fig"><canvas id="dmap" aria-label="Stippled map of Britain: more dots where the chosen bird is more numerous"></canvas></div>
     <div class="scrub"><div class="focus" id="dsq"></div><canvas id="tally" aria-label="Tally marks for the most numerous birds in the chosen square"></canvas></div>
   </div>
@@ -142,6 +263,7 @@ footer p{margin:0;max-width:80ch}
 
 <section aria-label="Dawn chorus of a square">
   <div class="plate-h"><h2>The dawn chorus of one 10 km square, 1968–72 and 2008–11</h2><span class="hand">every bird that bred in the square sings at once, louder where it is more numerous · green: bred here only in 2008–11 · red: only in 1968–72 · sound on</span></div>
+  <p class="hint mo">tap a square, then play it · <span class="mk"><i class="g"></i>new since 1968–72 <i class="l"></i>gone since</span> · sound on</p>
   <div class="watch chorus">
     <div class="fig"><canvas id="cmap" aria-label="Small map of Britain: tap a square to hear it"></canvas></div>
     <div class="scrub">
@@ -156,26 +278,29 @@ footer p{margin:0;max-width:80ch}
 
 <section aria-label="Winter birds">
   <div class="plate-h"><h2>Summer birds that now stay the winter</h2><span class="hand">winter squares, 1981–84 and 2007–11 · brown: both times · green: new · red: not found in 2007–11 · black dots: squares with winter sightings 2020/21–2025/26 (eBird, Birda, iNaturalist, Observation.org; at least two records), a looser measure than the atlas survey</span></div>
+  <p class="hint mo">winter squares, 1981–84 → 2007–11 · <span class="mk"><i class="s"></i>both <i class="g"></i>new <i class="l"></i>gone</span> · <b>●</b> seen 2020–26</p>
   <div class="plate" id="winter"></div>
 </section>
 
 <section aria-label="Plants">
   <div class="plate-h"><h2>Wild plants: where recorded, and how common they became</h2></div>
-  <div class="key"><span><i style="background:var(--stay)"></i>recorded before 2000 and again in 2000–19</span><span><i style="background:var(--gain)"></i>first recorded in 2000–19</span><span><i style="background:var(--loss);opacity:.5"></i>recorded in 1930–69, not found since</span><span><b style="font-size:18px">●</b> seen 2020–26 (iRecord verified records, iNaturalist research grade)</span></div>
-  <div class="key"><span><svg width="46" height="12" aria-hidden="true"><g fill="#2a2119"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/></g><g fill="none" stroke="#2a2119" stroke-width=".8"><circle cx="26" cy="6" r="1.6"/><circle cx="33" cy="6" r="1.6"/><circle cx="40" cy="6" r="1.6"/></g></svg>of every 100 squares with surroundings that suit the plant, how many it is found in, 1949 and 2019 (Plant Atlas estimate, corrected for how hard botanists looked)</span></div>
+  <div class="key"><span><i style="background:var(--stay)"></i><span class="dt">recorded before 2000 and again in 2000–19</span><span class="mo">both</span></span><span><i style="background:var(--gain)"></i><span class="dt">first recorded in 2000–19</span><span class="mo">new since 2000</span></span><span><i style="background:var(--loss);opacity:.5"></i><span class="dt">recorded in 1930–69, not found since</span><span class="mo">gone</span></span><span><b style="font-size:18px">●</b> seen 2020–26<span class="dt">&nbsp;(iRecord verified records, iNaturalist research grade)</span></span></div>
+  <div class="key ab"><span><svg width="46" height="12" aria-hidden="true"><g fill="#2a2119"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/></g><g fill="none" stroke="#2a2119" stroke-width=".8"><circle cx="26" cy="6" r="1.6"/><circle cx="33" cy="6" r="1.6"/><circle cx="40" cy="6" r="1.6"/></g></svg>of every 100 squares with surroundings that suit the plant, how many it is found in, 1949 and 2019 (Plant Atlas estimate, corrected for how hard botanists looked)</span></div>
   <div class="plate" id="plants"></div>
 </section>
 
 <section aria-label="Bird year">
   <div class="plate-h"><h2>When each bird is here, through the year</h2><span class="hand">one ring per species · thicker ink = a larger share of all birdwatchers' records that week · typical year, 2014–2025 · tap a ring to see the bird</span></div>
-  <div class="ringwrap"><div class="fig flower"><canvas id="byear" aria-label="Concentric rings, one per species, thick in the weeks that bird is in Britain. Winter thrushes are thick from October to April, Swifts only from May to early August. Tap a ring to see that bird."></canvas></div><div class="spcard" id="bcard" aria-live="polite"></div></div>
+  <p class="hint mo">one ring per bird · thicker ink = more of the year's sightings · tap a ring</p>
+  <div class="ringwrap"><div class="fig flower"><canvas id="byear" aria-label="Concentric rings, one per species, thick in the weeks that bird is in Britain. Winter thrushes are thick from October to April, Swifts only from May to early August. Tap a ring to see that bird."></canvas></div><div class="spcard sheet" id="bcard" aria-live="polite"></div></div>
   <div class="plate-h" style="margin-top:8px"><h2 style="font-size:28px">Waxwing winters</h2><span class="hand">how many more Waxwings than in a usual winter, November to March</span></div>
   <div class="fig"><canvas id="wax" aria-label="One mark per winter from 2013/14 to 2024/25, larger in invasion winters"></canvas></div>
 </section>
 
 <section aria-label="Flowering year">
   <div class="plate-h"><h2>When wild flowers are out, through the year</h2><span class="hand">each petal is one plant: it points to the weeks it is most often found, corrected for how much botanists were out recording, 2000–19 · tap a petal or a name to see the plant</span></div>
-  <div class="ringwrap"><div class="fig flower"><canvas id="clock" aria-label="A circular year with a petal for each wild plant, pointing at the weeks it is most often seen. Tap a petal to see that plant."></canvas></div><div class="spcard" id="pcard" aria-live="polite"></div></div>
+  <p class="hint mo">each petal is a plant, pointing to the weeks it is out · tap one</p>
+  <div class="ringwrap"><div class="fig flower"><canvas id="clock" aria-label="A circular year with a petal for each wild plant, pointing at the weeks it is most often seen. Tap a petal to see that plant."></canvas></div><div class="spcard sheet" id="pcard" aria-live="polite"></div></div>
   <div class="plate-h" style="margin-top:28px"><h2 style="font-size:28px">Early and late springs for flowers, 2015–2026</h2><span class="hand">each dot: how many days earlier or later than usual 14 spring and summer plants were found that year (the middle of them all), from iNaturalist and iRecord · tinted by February–May temperature: about 3 days earlier for each °C warmer</span></div>
   <div class="fig"><canvas id="fyears" aria-label="Twelve years of flowering timing. Warm springs such as 2020 and 2026 came early; cool 2015 and 2016 came late. About 3 days earlier for each degree warmer."></canvas></div>
   <div class="focus" id="fsel" hidden>&nbsp;</div>
@@ -184,14 +309,19 @@ footer p{margin:0;max-width:80ch}
 
 <section aria-label="Spring arrivals">
   <div class="plate-h"><h2>The day each migrant arrived in Britain, 2014–2026</h2><span class="hand">one row per year, tinted by that year's March–April temperature · one line per species · *2026 (open dots) from Birda app sightings, matched to eBird over 2023–25; House Martin left out because the two disagreed</span></div>
-  <div class="pick" id="apick" role="group" aria-label="Highlight a migrant"></div>
+  <p class="hint mo">one row per spring · warmer springs tinted orange</p>
+  <div class="pick" id="apick" aria-label="Migrant to follow"></div>
   <div class="fig"><canvas id="stripes" aria-label="Every March–April since 1659, one thin line per year, coloured from cool to warm; a bracket marks 2014–2025"></canvas></div>
-  <div class="hand" style="margin-top:-6px">every spring since 1659 for scale: blue cooler, red warmer than the 1659–1900 average (Central England Temperature) · bracket: the twelve springs in the chart below</div>
+  <div class="hand ab" style="margin-top:-6px">every spring since 1659 for scale: blue cooler, red warmer than the 1659–1900 average (Central England Temperature) · bracket: the twelve springs in the chart below</div>
   <div class="fig"><canvas id="springs" aria-label="Calendar from March to mid-May. One row per year from 2014 to 2026, tinted from cool to warm. A thread for each of eight migrant species joins its arrival day across the years."></canvas></div>
   <div class="key" id="akey"></div>
 </section>
 
 
+
+<div id="scrim"></div>
+<div id="about" class="sheet mo" role="dialog" aria-label="How to read this"></div>
+<nav id="dots" class="mo" aria-label="Chapters"></nav>
 
 <footer>
   <p>Range centre = the average position of every 10 km square where the bird bred. Arrows run from 1968–72 to 2008–11. Birds that arrived from the Continent have an arrow from the sea. Both atlases record where a species was found, not how many there were, so a bird found everywhere in both periods, such as the blue tit or the wren, barely moves. Plant recording was much more thorough after 2000, which inflates plant gains.</p>
@@ -206,6 +336,15 @@ const $=s=>document.querySelector(s);
 const C={paper:'#f2ecdf',ink:'#2a2119',soft:'#6c5d4c',gain:'#2f7a6a',loss:'#b0482c',stay:'#8a7458',wash:'#d9cdb2'};
 const COLS=66,ROWS=122;
 let cells=[],B={},P={},CENT=[],PT={},AR=null,DN=null,WI=null,FLW=[],CETL={},BY=null;
+const MOB=matchMedia('(max-width:760px)');
+const iw=el=>{const c=getComputedStyle(el);return el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)};
+/* compact picker: a drawn dropdown with the bird's picture beside it */
+function picker(box,items,sel,onChange){box.innerHTML='';const lab=document.createElement('label');lab.className='pk';
+  const v=document.createElement('span');v.className='vig';const im=new Image();im.alt='';im.onerror=()=>{im.style.visibility='hidden'};v.appendChild(im);
+  const s=document.createElement('select');s.setAttribute('aria-label',box.getAttribute('aria-label')||'Choose');let h='',g0;
+  items.forEach(([val,label,g])=>{if(g!==g0){if(g0)h+='</optgroup>';if(g)h+=`<optgroup label="${g}">`;g0=g}h+=`<option value="${val}">${label}</option>`});if(g0)h+='</optgroup>';s.innerHTML=h;s.value=String(sel);
+  const pic=()=>{const it=items.find(i=>String(i[0])===s.value);im.style.visibility='';im.src='ill/'+slug(it[1])+'.jpg'};pic();
+  s.onchange=()=>{pic();onChange(s.value)};lab.append(v,s);box.appendChild(lab);return s}
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 function rnd(seed){let x=Math.sin(seed*999.13)*43758.5453;return x-Math.floor(x)}
 function blob(ctx,x,y,r,seed,fill,alpha){
@@ -331,7 +470,7 @@ const MON=['Jan','Feb','March','April','May','June'];const MD=[0,31,59,90,120,15
 const fmt=d=>{d=Math.round(d);let m=0;while(m<6&&d>MD[m+1])m++;return `${d-MD[m]} ${['January','February','March','April','May','June'][m]}`};
 let SP={hi:'chiffchaff'};
 function warm(t,lo,hi){const f=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=[143,163,168],b=[201,143,74];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`}
-function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const W=cv.parentElement.clientWidth;const narrow=W<700;const top=narrow?44:70,row=narrow?30:36,left=narrow?54:84,right=16;const H=top+row*YS.length+40;
+function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const W=cv.parentElement.clientWidth;const narrow=W<700;const top=MOB.matches?14:narrow?44:70,row=narrow?(MOB.matches?20:30):36,left=narrow?54:84,right=16;const H=top+row*YS.length+40;
   const x=setup(cv,W,H);const d0=58,d1=138;const X=d=>left+(d-d0)/(d1-d0)*(W-left-right);const Y=i=>top+row*i+row/2;
   const ts=YS.map(y=>AR.cet[y]);const lo=Math.min(...ts),hi=Math.max(...ts);const hand=getComputedStyle(document.body).getPropertyValue('--f-hand');
   YS.forEach((y,i)=>{const t=AR.cet[y];x.fillStyle=warm(t,lo,hi);x.globalAlpha=.32;x.beginPath();const y0=Y(i)-row*.42,y1=Y(i)+row*.42;
@@ -347,7 +486,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
     pts.forEach(p=>{if(sel){x.strokeStyle='rgba(42,33,25,.5)';x.lineWidth=1;x.beginPath();x.moveTo(X(p[2][1]),p[1]);x.lineTo(X(p[2][2]),p[1]);x.stroke()}blob(x,p[0],p[1],sel?4.4:3,si*7+p[1],dim?'rgba(42,33,25,.35)':C.ink,1);if(p[3]===2026){x.fillStyle=C.paper;x.beginPath();x.arc(p[0],p[1],sel?2.2:1.5,0,7);x.fill()}});
     lab.push({k,name,x:pts[0][0],sel,dim})});
   x.font=`${narrow?15:19}px ${hand}`;x.textBaseline='bottom';lab.forEach((l,i)=>{x.fillStyle=l.dim?'rgba(42,33,25,.4)':C.ink;
-    if(narrow){if(!l.sel)return;x.textAlign=l.x>W/2?'right':'left';x.font=`20px ${hand}`;x.fillText(l.name,l.x+(l.x>W/2?6:-6),top-12)}
+    if(narrow){if(!l.sel||MOB.matches)return;x.textAlign=l.x>W/2?'right':'left';x.font=`20px ${hand}`;x.fillText(l.name,l.x+(l.x>W/2?6:-6),top-12)}
     else{const yy=top-10-(i%2)*22;x.textAlign='center';x.fillText(l.name,l.x,yy)}});
   // annotate the cold March of 2018 on the Chiffchaff thread
   const c18=AR.arr.chiffchaff.GB[2018];if(c18&&(!SP.hi||SP.hi==='chiffchaff')){const px=X(c18[0]),py=Y(YS.indexOf(2018));x.strokeStyle=C.ink;x.lineWidth=1;
@@ -355,8 +494,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
   const f=AR.cetfit[SP.hi];const k=$('#akey');
   if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for each °C warmer spring`:'no link with British spring warmth'}</span><span style="color:var(--ink-soft)">typical arrival ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`}}
 function median(a){a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
-function buildSprings(){const pk=$('#apick');SPP.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.s=k;b.onclick=()=>{SP.hi=k;pk.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q.dataset.s===k)));drawSprings()};pk.appendChild(b)});
-  pk.querySelector('button').setAttribute('aria-pressed','true');drawSprings()}
+function buildSprings(){picker($('#apick'),SPP.map(([k,n])=>[k,n]),SP.hi,v=>{SP.hi=v;drawSprings()});drawSprings()}
 
 /* ---------- Arrival wave north ---------- */
 const BANDS=['S','M','N','SC'];let WV={sp:'swallow',yr:'typical',day:150,anim:0};
@@ -381,13 +519,13 @@ let DS={sp:'Blue Tit',sq:371,s:6,now:1};
 const CTN={'E':'England','S':'Scotland','W':'Wales','EW':'England','ES':'England'};
 function dfac(sp,i){if(!DS.now)return 1;const f=DN.f&&DN.f[sp];if(!f)return 1;const c=CTN[DN.ctry[i]];return (f[c]||f.UK||[1])[0]}
 const hand=()=>getComputedStyle(document.body).getPropertyValue('--f-hand');
-function drawDens(){const cv=$('#dmap');const w=cv.parentElement.clientWidth;const s=Math.min(w/COLS,620/ROWS);DS.s=s;const x=setup(cv,s*COLS,s*ROWS);
+function drawDens(){const cv=$('#dmap');const box=cv.parentElement;const w=box.clientWidth;const s=Math.min(w/COLS,(MOB.matches?box.clientHeight:620)/ROWS);DS.s=s;const x=setup(cv,s*COLS,s*ROWS);
   drawLand(x,s,0,0,.3);const k=DN.spp.indexOf(DS.sp);const per=DN.avg[k]/4;   // an average square gets 4 dots; dots scale with density, capped at 30
   x.fillStyle=C.ink;
   for(const [i,v] of Object.entries(DN.cells)){const c=cells[+i];const n=Math.min(30,Math.round(v[k]*dfac(DS.sp,i)/per));const cx=c.e*s,cy=(ROWS-c.n-1)*s;
     for(let j=0;j<n;j++){const px=cx+rnd(+i*97+j)*s,py=cy+rnd(+i*53+j*7+1)*s;x.globalAlpha=.8;x.beginPath();x.arc(px,py,Math.max(.55,s*.06),0,7);x.fill()}}
   x.globalAlpha=1;const c=cells[DS.sq];x.strokeStyle=C.loss;x.lineWidth=2;x.strokeRect(c.e*s-2,(ROWS-c.n-1)*s-2,s+4,s+4);drawTally()}
-function drawTally(){const v=DN.cells[DS.sq];const cv=$('#tally');const W=cv.parentElement.clientWidth;const c=cells[DS.sq];
+function drawTally(){const v=DN.cells[DS.sq];const cv=$('#tally');const W=iw(cv.parentElement);const c=cells[DS.sq];
   if(!v){setup(cv,W,40);$('#dsq').innerHTML=`<b>${c.h}</b> no survey model here`;return}
   const rows=DN.spp.map((n,k)=>({n,v:v[k]*dfac(n,DS.sq),a:DN.avg[k]})).sort((p,q)=>q.v-p.v).slice(0,14);
   const nameW0=Math.min(150,W*.38);const room=Math.max(10,Math.floor((W-nameW0-50)/5.6));const unit=[1,2,5,10,20].find(u=>rows[0].v/u<=room)||50;const lh=30;const H=rows.length*lh+10;const x=setup(cv,W,H);const nameW=Math.min(150,W*.38);
@@ -400,9 +538,9 @@ function drawTally(){const v=DN.cells[DS.sq];const cv=$('#tally');const W=cv.par
   const ct={'E':'England','S':'Scotland','W':'Wales','EW':'England','ES':'England'}[DN.ctry[DS.sq]]||'UK';const t=DN.t10[DS.sp]&&(DN.t10[DS.sp][ct]||DN.t10[DS.sp].UK);
   const tot=Math.round(v.reduce((a,b,k)=>a+b*dfac(DN.spp[k],DS.sq),0));const fs=DN.f&&DN.f[DS.sp]&&(DN.f[DS.sp][ct]||DN.f[DS.sp].UK);
   $('#dsq').innerHTML=`<b>${c.h}</b> ${tot.toLocaleString()} birds per km² ${DS.now?'about 2024':'in 2007–09'} · one stroke = ${unit} · ×: against an average 2007–09 square`+(fs?`<br>${DS.sp} in ${ct}: ${fs[0]>=1?'×'+fs[0].toFixed(2):Math.round((1-fs[0])*100)+'% fewer'} from 2007–09 to about 2024 (range ${fs[1].toFixed(2)}–${fs[2].toFixed(2)}×)`:'')}
-function buildDens(){const pk=$('#dpick');['Blue Tit','Wren','Robin','House Sparrow','Starling','Skylark','Swallow','Swift','Cuckoo','Curlew','Lapwing','Meadow Pipit','Nuthatch','Goldfinch','Yellowhammer','Rook'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.s=n;b.onclick=()=>{DS.sp=n;pk.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q.dataset.s===n)));drawDens()};pk.appendChild(b)});
-  pk.querySelector('button').setAttribute('aria-pressed','true');$('#dwhen').querySelectorAll('button').forEach(b=>b.onclick=()=>{DS.now=+b.dataset.w;$('#dwhen').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));drawDens()});const cv=$('#dmap');
-  cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect();const e=Math.floor((ev.clientX-r.left)/DS.s),n=ROWS-1-Math.floor((ev.clientY-r.top)/DS.s);const i=cells.findIndex(c=>c.e===e&&c.n===n);if(i>=0&&DN.cells[i])setSquare(i)});drawDens()}
+function buildDens(){picker($('#dpick'),['Blue Tit','Wren','Robin','House Sparrow','Starling','Skylark','Swallow','Swift','Cuckoo','Curlew','Lapwing','Meadow Pipit','Nuthatch','Goldfinch','Yellowhammer','Rook'].map(n=>[n,n]),DS.sp,v=>{DS.sp=v;drawDens()});$('#dwhen').querySelectorAll('button').forEach(b=>b.onclick=()=>{DS.now=+b.dataset.w;$('#dwhen').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));drawDens()});const cv=$('#dmap');
+  cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect();const e=Math.floor((ev.clientX-r.left)/DS.s),n=ROWS-1-Math.floor((ev.clientY-r.top)/DS.s);const i=cells.findIndex(c=>c.e===e&&c.n===n);if(i>=0&&DN.cells[i]){setSquare(i);showSquare()}});drawDens()}
+function showSquare(){const pg=$('#dpager');if(MOB.matches&&pg.scrollLeft<10)pg.scrollTo({left:pg.clientWidth,behavior:'smooth'})}
 
 /* ---------- Winter: summer birds that stay ---------- */
 function buildWinter(){const pl=$('#winter');['Blackcap','Chiffchaff','Firecrest','Stonechat'].forEach(n=>{const o=WI[n];const b=document.createElement('div');b.className='card';b.style.cursor='default';
@@ -412,7 +550,7 @@ function buildWinter(){const pl=$('#winter');['Blackcap','Chiffchaff','Firecrest
 
 /* ---------- Flower clock ---------- */
 let FC={hi:null,geom:[]};
-function drawClock(){const cv=$('#clock');const W=Math.min(cv.parentElement.clientWidth,940);const H=Math.min(W,820);const x=setup(cv,W,H);const cx=W/2,cy=H/2,R1=Math.min(W*(W<500?.3:.32),H*.36),R0=R1*.22;
+function drawClock(){const cv=$('#clock');const W=Math.min(cv.parentElement.clientWidth,940);const H=MOB.matches?Math.round(W*.84):Math.min(W,820);const x=setup(cv,W,H);const cx=W/2,cy=H/2,R1=Math.min(W*(W<500?.3:.32),H*.36),R0=R1*.22;
   const ang=w=>(w-1)/53*Math.PI*2-Math.PI/2;
   x.strokeStyle='rgba(42,33,25,.35)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R1+6,0,7);x.stroke();x.beginPath();x.arc(cx,cy,R0,0,7);x.stroke();
   x.font=`${W<500?14:18}px ${hand()}`;x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='middle';
@@ -435,9 +573,9 @@ function drawClock(){const cv=$('#clock');const W=Math.min(cv.parentElement.clie
       if(x0<4){px+=4-x0;x0=4}if(x0+tw>W-4){px-=x0+tw-W+4;x0=W-4-tw}py=Math.max(fs,Math.min(H-fs,py));bx=[x0-3,py-fs*.6,tw+6,fs*1.2];
       if(!placed.some(q=>bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]))break;r+=fs*.9}
     placed.push(bx);x.textAlign=al;x.fillStyle=FC.hi&&!sel?'rgba(42,33,25,.35)':C.ink;x.fillText(t,px,py);l.box=[al==='left'?px+tw/2:al==='right'?px-tw/2:px,py]});FC.labels=L}
-function drawFYears(){const cv=$('#fyears');if(!cv||!PN._)return;const W=cv.parentElement.clientWidth;const H=150;const x=setup(cv,W,H);const A=PN._.anom;const ys=Object.keys(A).map(Number);
+function drawFYears(){const cv=$('#fyears');if(!cv||!PN._)return;const W=cv.parentElement.clientWidth;const H=MOB.matches?120:150;const x=setup(cv,W,H);const A=PN._.anom;const ys=Object.keys(A).map(Number);
   const T=PN._.cet;
-  const L=W<500?44:56,Rr=8,cw=(W-L-Rr)/ys.length,X=i=>L+cw*(i+.5),Y=d=>(H-30)/2+d*6;
+  const L=W<500?44:56,Rr=8,cw=(W-L-Rr)/ys.length,X=i=>L+cw*(i+.5),Y=d=>(H-30)/2+d*(H<150?4.6:6);
   ys.forEach((y,i)=>{x.fillStyle=warm(T[y],7.3,10);x.globalAlpha=.4;x.fillRect(X(i)-cw/2+2,6,cw-4,H-40);x.globalAlpha=1});
   x.strokeStyle='rgba(42,33,25,.35)';x.setLineDash([2,4]);x.beginPath();x.moveTo(L,Y(0));x.lineTo(W-Rr,Y(0));x.stroke();x.setLineDash([]);
   x.font=`15px ${hand()}`;x.fillStyle=C.soft;x.textAlign='left';x.textBaseline='middle';x.fillText('later',0,Y(7));x.fillText('earlier',0,Y(-7));x.fillText('usual',0,Y(0));
@@ -449,10 +587,10 @@ function buildClock(){drawFYears();const cv=$('#clock');drawClock();const pick=e
     if(!best){const cx=r.width/2,cy=r.height/2;const a=Math.atan2(py-cy,px-cx);const wk=Math.round(((a+Math.PI/2+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*53)+1;let mx=0;FLW.forEach(f=>{if(f.w[wk-1]>mx){mx=f.w[wk-1];best={f}}})}
     return best&&best.f};
   cv.addEventListener('mousemove',ev=>{const f=pick(ev);if(f&&f.t!==FC.hi){FC.hi=f.t;drawClock();const m=['January','February','March','April','May','June','July','August','September','October','November','December'];$('#fsel').innerHTML=`<b>${f.v||f.t}</b> <i>${f.t}</i> · most often found in ${m[Math.min(11,Math.floor((f.pk-1)*7/30.44))]}${f.fm[0]?` · flowers ${m[f.fm[0]-1]} to ${m[f.fm[1]-1]}`:''}`}});
-  cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()});cv.addEventListener('click',ev=>{const f=pick(ev);if(f){FC.sel=f.t;FC.hi=f.t;drawClock();plantCard(f)}})}
+  cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()});cv.addEventListener('click',ev=>{const f=pick(ev);if(f){FC.sel=f.t;FC.hi=f.t;drawClock();plantCard(f);openSheet($('#pcard'))}})}
 
 /* ---------- Temperature stripes since 1659 ---------- */
-function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
+function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=MOB.matches?66:W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
   const base=ys.filter(y=>y<=1900).map(y=>CETL[y]);const mu=base.reduce((a,b)=>a+b,0)/base.length;const sd=Math.sqrt(base.reduce((a,b)=>a+(b-mu)**2,0)/base.length);const bw=(W-20)/ys.length;
   const col=t=>{const z=Math.max(-2.2,Math.min(2.2,(t-mu)/sd))/2.2;const c0=[233,225,207],cool=[110,145,158],hot=[176,72,44];const e=z<0?cool:hot,f=Math.abs(z);return `rgb(${c0.map((v,i)=>Math.round(v+(e[i]-v)*f)).join(',')})`};
   ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
@@ -463,7 +601,7 @@ function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWid
 function petal(f){const mn=Math.min(...f.w);f.p=f.w.map(v=>{const q=(v-mn)/(1-mn);return q<.3?0:Math.pow((q-.3)/.7,1.3)})}   // drop each plant's year-round background, keep its season
 /* ---------- Bird year rings + Waxwing winters ---------- */
 const YR=[['redwing','Redwing'],['fieldfare','Fieldfare'],['brambling','Brambling'],['waxwing','Waxwing'],['blackcap','Blackcap'],['chiffchaff','Chiffchaff'],['wheatear','Wheatear'],['sand_martin','Sand Martin'],['willow_warbler','Willow Warbler'],['swallow','Swallow'],['house_martin','House Martin'],['cuckoo','Cuckoo'],['swift','Swift']];
-function drawYear(){const cv=$('#byear');const W=Math.min(cv.parentElement.clientWidth,820);const H=W;const x=setup(cv,W,H);const cx=W/2,cy=H/2;const R1=W*(W<500?.4:.44),R0=W*.12;const alt=W<500;const step=(R1-R0)/YR.length;BYS.g={cx,cy,R0,step};
+function drawYear(){const cv=$('#byear');const W=Math.min(cv.parentElement.clientWidth,820);const H=W;const x=setup(cv,W,H);const cx=W/2,cy=H/2;const R1=W*(W<500?.43:.44),R0=W*(W<500?.07:.12);const alt=W<500;const step=(R1-R0)/YR.length;BYS.g={cx,cy,R0,step};
   const ang=w=>(w-1)/52*Math.PI*2-Math.PI/2;x.font=`${W<500?12:15}px ${hand()}`;
   ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>{const a=ang(1+i*52/12+2.2);x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='middle';x.fillText(m,cx+Math.cos(a)*(R1+16),cy+Math.sin(a)*(R1+16))});
   YR.forEach(([k,n],j)=>{const v=BY.typ[k];if(!v)return;const r=R0+step*(j+.5);
@@ -474,10 +612,10 @@ function drawYear(){const cv=$('#byear');const W=Math.min(cv.parentElement.clien
   const now=new Date();const wk=Math.min(52,Math.floor((now-new Date(now.getFullYear(),0,1))/6048e5)+1);const an=ang(wk);
   x.strokeStyle=C.loss;x.lineWidth=1.4;x.setLineDash([3,4]);x.beginPath();x.moveTo(cx+Math.cos(an)*R0*.6,cy+Math.sin(an)*R0*.6);x.lineTo(cx+Math.cos(an)*(R1+4),cy+Math.sin(an)*(R1+4));x.stroke();x.setLineDash([]);
   x.fillStyle=C.loss;x.textAlign='center';x.fillText('today',cx+Math.cos(an)*(R0*.35),cy+Math.sin(an)*(R0*.35))}
-function drawWax(){const cv=$('#wax');const W=cv.parentElement.clientWidth;const H=150;const x=setup(cv,W,H);const d=BY.irr.waxwing;const ys=Object.keys(d).map(Number).sort();const bw=(W-20)/ys.length;
+function drawWax(){const cv=$('#wax');const W=cv.parentElement.clientWidth;const H=MOB.matches?126:150;const x=setup(cv,W,H);const d=BY.irr.waxwing;const ys=Object.keys(d).map(Number).sort();const bw=(W-20)/ys.length;
   const mx=Math.max(...ys.map(y=>d[y]));x.font=`${W<600?13:16}px ${hand()}`;
-  ys.forEach((y,i)=>{const v=d[y];const r=4+Math.sqrt(v/mx)*Math.min(38,bw*.45);const px=10+bw*(i+.5),py=74;blob(x,px,py,r,y,C.loss,.25+.5*Math.min(1,v/mx));
-    x.fillStyle=C.ink;x.textAlign='center';x.textBaseline='top';x.fillText(W<600?`'${String(y).slice(2)}`:`${y}/${String(y+1).slice(2)}`,px,124);
+  ys.forEach((y,i)=>{const v=d[y];const r=4+Math.sqrt(v/mx)*Math.min(38,bw*.45);const px=10+bw*(i+.5),py=H*.49;blob(x,px,py,r,y,C.loss,.25+.5*Math.min(1,v/mx));
+    x.fillStyle=C.ink;x.textAlign='center';x.textBaseline='top';x.fillText(W<600?`'${String(y).slice(2)}`:`${y}/${String(y+1).slice(2)}`,px,H-24);
     if(v>=3){x.textBaseline='bottom';x.fillText(`×${v.toFixed(0)}`,px,py-r-4)}})}
 
 
@@ -508,7 +646,7 @@ function place(x,key,items,W,H){if(CH.plc[key]&&CH.plc[key].W===W)return CH.plc[
   CH.plc[key]={W,p:out};return out}
 function drawCMap(){const cv=$('#cmap');const w=Math.min(260,cv.parentElement.clientWidth);const s=w/COLS;CH.s=s;const x=setup(cv,w,s*ROWS);
   for(const c of cells)blob(x,(c.e+.5)*s,(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,DN.cells[c.i]?.9:.4);const c=cells[DS.sq];x.strokeStyle=C.loss;x.lineWidth=2;x.strokeRect(c.e*s-3,(ROWS-c.n-1)*s-3,s+6,s+6)}
-function drawChorus(){const cv=$('#chorus');const W=cv.parentElement.clientWidth;const H=W<600?340:300;const k1=Math.min(1,W/640);const x=setup(cv,W,H);
+function drawChorus(){const cv=$('#chorus');const W=cv.parentElement.clientWidth||cv.closest('.watch').clientWidth;const H=MOB.matches?220:W<600?340:300;const k1=Math.min(1,W/640);const x=setup(cv,W,H);
   const R=CH.on?{list:CH.voices,total:CH.total,nOnly:CH.nOnly}:chorusList(DS.sq,CH.era);const L=R.list;
   x.textAlign='center';x.textBaseline='middle';const P=place(x,DS.sq+'_'+CH.era,L.map(v=>({label:v.n,fs:(26+v.g*26)*k1})),W,H);
   L.forEach((v,i)=>{const lv=v.an?Math.min(1,level(v.an)*6):0;x.font=`${(16+v.g*26+lv*10)*k1}px ${hand()}`;x.globalAlpha=CH.on?.3+.7*lv:.85;
@@ -545,7 +683,7 @@ function seedFlock(){const [n,ak,sk]=FSP[FL.i];const k=DN.spp.indexOf(n);const e
   const mv={Aerial:'on the wing almost all the time',Insessorial:'short flits between perches',Terrestrial:'walks and runs on the ground, with the odd flight',Generalist:'hops on the ground and flits up into cover'}[t['Primary.Lifestyle']];
   $('#fhow').innerHTML=`${n}: hand-wing index ${Math.round(t['Hand-Wing.Index'])} (${t['Hand-Wing.Index']>50?'long, pointed wings: fast':t['Hand-Wing.Index']>32?'medium wings':'short, rounded wings: slow'}) · ${mv} · ${Math.round(t.Mass)} g`+(ak?`<br>arrives ${fmt(median(YRS.map(y=>AR.arr[ak].S[y]&&AR.arr[ak].S[y][0]).filter(v=>v!=null)))} in the south, ${fmt(median(YRS.map(y=>AR.arr[ak].N[y]&&AR.arr[ak].N[y][0]).filter(v=>v!=null)))} in the north of England · leaves around ${dateOf(BY.dep[ak]*7-3)}`:'<br>here all year')}
 const dateOf=d=>new Date(2026,0,Math.round(d)).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
-function flockSize(){const cv=$('#flock');const W=cv.parentElement.clientWidth;const Hmax=Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
+function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=MOB.matches?box.clientHeight:Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
   if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);drawLand(b,s,0,0,.42);FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
 function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*14;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
   const x=flockSize();const s=FL.s;const st=FL.st,d=FL.day;let here=0;
@@ -566,11 +704,10 @@ function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
   buf(FSP[FL.i][2]).then(b=>{if(!b||!FL.soundOn)return;const a=actx();const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=0;src.connect(g);g.connect(a.destination);src.start();FL.snd={src,g}})}
-function buildFlock(){const pk=$('#fpick');FSP.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{FL.i=i;pk.querySelectorAll('button').forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));seedFlock();FL.ctx&&FL.ctx.clearRect(0,0,9999,9999);flockSound()};pk.appendChild(b)});
-  pk.children[0].setAttribute('aria-pressed','true');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<95||FL.day>275)FL.day=70;FL.run=!reduce;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ run the year';
-  $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ run the year'};
-  $('#fplay').onclick=()=>{FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ run the year'};
-  $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ sound on':'♪ sound off';if(FL.soundOn)actx();flockSound()};
+function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.i=+v;seedFlock();FL.ctx&&FL.ctx.clearRect(0,0,9999,9999);flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<95||FL.day>275)FL.day=70;FL.run=!reduce;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play';
+  $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play'};
+  $('#fplay').onclick=()=>{FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play'};
+  $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';if(FL.soundOn)actx();flockSound()};
   seedFlock();const io=new IntersectionObserver(e=>{cancelAnimationFrame(FL.anim);FL.last=0;if(e[0].isIntersecting&&!reduce)FL.anim=requestAnimationFrame(stepFlock);else{stepFlock(performance.now());cancelAnimationFrame(FL.anim)}},{threshold:.05});io.observe($('#flock'))}
 
 /* ---------- Species cards for the bird rings and the flower clock ---------- */
@@ -600,7 +737,7 @@ function plantCard(f){const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;bo
   if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant')}
   if(PT[f.t]){const sl=document.createElement('canvas');sl.className='slope';box.insertAdjacentHTML('beforeend','<div class="hand" style="font-size:17px">of 100 squares that suit it, found in:</div>');box.appendChild(sl);slope(sl,PT[f.t])}}
 function buildCards(){const cv=$('#byear');cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect();const g=BYS.g;if(!g)return;const d=Math.hypot(ev.clientX-r.left-g.cx,ev.clientY-r.top-g.cy);const j=Math.floor((d-g.R0)/g.step);
-    if(j>=0&&j<YR.length){BYS.sel=YR[j][0];drawYear();birdCard(BYS.sel)}});
+    if(j>=0&&j<YR.length){BYS.sel=YR[j][0];drawYear();birdCard(BYS.sel);openSheet($('#bcard'))}});
   const wk=Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/6048e5)+1);
   BYS.sel=YR.map(r=>r[0]).sort((a,b)=>BY.typ[b][wk-1]-BY.typ[a][wk-1])[0];drawYear();birdCard(BYS.sel);
   const best=FLW.slice().sort((a,b)=>b.p[Math.min(52,wk)-1]-a.p[Math.min(52,wk)-1])[0];FC.sel=best.t;FC.hi=best.t;drawClock();plantCard(best)}
@@ -635,12 +772,38 @@ function buildFind(){const dl=$('#towns');dl.innerHTML=Object.keys(PLACES.town).
     if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, which has no bird-number model`;return}
     msg.textContent=`${r.what} → ${cells[i].h}`;setSquare(i)}))}
+/* ---------- Phone layer: sheets, chapter dots, tabs ---------- */
+let SHEET=null;
+function openSheet(el){if(!MOB.matches)return;if(SHEET&&SHEET!==el)SHEET.classList.remove('open');SHEET=el;
+  if(!el.querySelector(':scope>.x')){const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=closeSheet;el.prepend(x)}
+  el.scrollTop=0;el.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden'}
+function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}
+function buildPhone(){$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+  document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+    sh.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})});
+  // "how to read this": the long captions move into a sheet on phones
+  document.querySelectorAll('section').forEach(sec=>{const bits=[...sec.querySelectorAll('.cap,.plate-h>.hand,.fh-small,.ab')];const head=sec.querySelector('.plate-h');if(!bits.length||!head)return;
+    const b=document.createElement('button');b.className='info mo';b.textContent='i';b.setAttribute('aria-label','How to read this');head.appendChild(b);
+    b.onclick=()=>{const a=$('#about');a.innerHTML='';a.insertAdjacentHTML('beforeend',`<div class="sh">${head.querySelector('h2').textContent}</div>`);bits.forEach(n=>{const c=n.cloneNode(true);c.removeAttribute('id');c.classList.remove('ab');c.style.margin='0';a.appendChild(c)});openSheet(a)}});
+  // gains and losses: one row at a time
+  const gs=$('.gains');$('#gtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{gs.dataset.g=b.dataset.g;$('#gtabs').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));const pl=gs.querySelector(`.grp[data-g="${b.dataset.g}"] .plate`);pl.scrollLeft=0});
+  // map / your square
+  document.querySelectorAll('.ptabs').forEach(t=>{const pg=document.getElementById(t.dataset.for);const bs=[...t.querySelectorAll('button')];
+    bs.forEach((b,i)=>b.onclick=()=>pg.scrollTo({left:i*pg.clientWidth,behavior:'smooth'}));
+    pg.addEventListener('scroll',()=>{const i=Math.round(pg.scrollLeft/pg.clientWidth);bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))},{passive:true})});
+  $('#dpager').previousElementSibling&&document.querySelector('section[aria-label="Bird numbers per square"] [data-find]').addEventListener('submit',()=>setTimeout(showSquare,50));
+  // chapter dots
+  const secs=[...document.querySelectorAll('section,footer')];const nav=$('#dots');
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label')||'Sources and credits');b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))}}),{threshold:.55});secs.forEach(s=>io.observe(s));
+  addEventListener('scroll',()=>document.documentElement.classList.toggle('moved',scrollY>40),{passive:true});
+  MOB.addEventListener&&MOB.addEventListener('change',()=>{closeSheet();dispatchEvent(new Event('resize'))})}
 async function boot(){
   const [g,b,p,c,pt,ar,dn,wi,fw,cl,by]=await Promise.all(['grid.json','birds.json','plants.json','cent.json','ptrend.json','arrive.json','dens.json','winter.json','flowers.json','cetlong.json','birdyear.json'].map(f=>fetch(f).then(r=>r.json())));PT=pt;AR=ar;DN=dn;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);BY=by;
   [NM,CRED,TR,PLACES,BN,PN,RC]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();
+  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildPhone();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawChorus();drawTally()});
 }
