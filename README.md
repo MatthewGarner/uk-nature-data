@@ -1,0 +1,13 @@
+# The Shifting Field
+
+A static data-visualisation site on how Britain's birds and plants have shifted: range changes across the BTO bird atlases and the BSBI Plant Atlas, spring arrival dates against Central England temperature, and recordings and illustrations of the species involved.
+
+- `site/` is the whole site: `index.html` plus its JSON data, `ill/` illustrations and `audio/` recordings. It is served as-is (see `vercel.json`); there is no build step.
+- `METHODS.md` describes the sources, definitions and caveats behind every figure.
+- `scripts/` holds the Python used to fetch the raw data and produce the site JSON. Raw data is not included; the sources are listed in `METHODS.md`.
+
+To preview locally: `cd site && python3 -m http.server`.
+
+## Licences
+
+This is a non-commercial project. Several sources, including the BTO bird atlas data and many of the bird recordings, are licensed CC BY-NC, so the site and any reuse of its data or media must stay non-commercial. Each recording and illustration is credited on the site, with the full list in `site/credits.json` and `site/ill/_sources.json`.

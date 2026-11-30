@@ -1,0 +1,435 @@
+# Methods: how every derived figure is made
+
+This file records each transformation from raw open data to a number or shape on the site.
+Each method lists its **inputs**, **steps**, **fixed parameters**, **checks** (with the result
+of the latest run) and **caveats**. A figure only goes on the site if its checks pass and it
+is marked *robust* below. Scripts live in `scripts/`; check outputs live in `derived/checks/`.
+
+Rule of thumb used throughout: a result counts as **robust** only if (1) its direction is the
+same under every reasonable alternative choice we tried, and (2) its 95% uncertainty interval
+excludes "no change". Anything else is shown, if at all, as "uncertain", never as a finding.
+
+---
+
+## Sources (raw, unmodified)
+
+| Key | Dataset | Licence | Used for |
+|---|---|---|---|
+| ATLAS | BTO/BirdWatch Ireland/SOC atlas distributions 1968–72, 1981–84 (winter), 1988–91, 2007–11 (Gillings et al. 2019), 10 km | CC-BY-NC 4.0 | breeding range change |
+| ATLAS-CH | Same release, `distribution_changes.csv` (BTO's own gain/loss/stable per square) | CC-BY-NC 4.0 | authoritative 1970→2010 presence |
+| ATLAS-PB | Same release, `percent_benchmark_species_detected.csv` | CC-BY-NC 4.0 | survey coverage per square |
+| BBS-D | BBS modelled 1 km densities 2007–09 (Zenodo 10402542) | CC-BY-NC | abundance surface |
+| BBS-T | BTO/JNCC/RSPB BBS trends 2025 workbook (published 9 Apr 2026) | OGL v3 | country trends to 2024/25 |
+| PA | BSBI Plant Atlas 2020 hectad data, Frescalo trends, status | CC-BY | plant change |
+| FC-GRID | Forestry Commission 10 km grid attribute table (country per square) | OGL v3 | country lookup only |
+| EBIRD | eBird Observation Dataset on GBIF (datasetKey 4fa7b334-…), GB records | CC-BY 4.0 | spring arrival |
+| CET | Met Office Hadley Centre Central England Temperature, monthly | OGL v3 | spring temperature check |
+
+---
+
+## M1. The 10 km grid
+
+**Steps.** Each OS hectad code (e.g. `TQ75`) is converted to the south-west corner easting and
+northing in metres with the standard OS letter arithmetic (`load.py`, `hect_en`).
+Irish-grid squares are excluded; the site covers Great Britain for atlas layers.
+
+**Check.** Compare our corners with the corners in BTO's own coordinate lookup (converted from
+WGS84 to OSGB36 with pyproj). *Latest run: PASS — 2,850 squares, median error 0 m, max 108 m
+(projection rounding at the coast).*
+
+**Country of each square.** Taken from FC-GRID's `COUNTRY` attribute, not from a hand-drawn
+line. Squares labelled `England/Wales` or `England/Scotland` (62 squares) count half to each.
+This replaced an earlier rough rule based on easting/northing.
+
+---
+
+## M2. Breeding range change, 1968–72 to 2008–11
+
+**Decision.** Presence in each period is read from ATLAS-CH (BTO's own change table:
+present in 1968–72 = stable or loss; present in 2008–11 = stable or gain), not rebuilt by us.
+
+**Why.** Rebuilding presence from the raw distribution file with all breeding codes matched
+BTO's table to within 2% for 68% of species. The mismatches are mostly colonial seabirds and
+waterbirds (gulls, terns, auks, Cormorant), for which BTO counts only Probable and Confirmed
+breeding. Using BTO's table means our gains and losses are, by construction, theirs.
+
+**Fallback.** BTO withholds 10 km change data for some rare or sensitive species (Red-backed
+Shrike, for example, is given only at 50 km). For these 168 species, mostly vagrants, presence
+comes from the published 10 km distributions file using all breeding codes.
+
+**Caveat.** Atlas presence is presence-only and depends on effort. The 1968–72 atlas had
+different fieldwork rules. ATLAS-PB lets us test this (see M3).
+
+---
+
+## M3. Range centre shift (the arrows in Plate I)
+
+**Steps.** For each species, the centre of its range in each period is the mean easting and
+northing of the occupied squares (from M2). Shift = 2008–11 centre minus 1968–72 centre, in km.
+
+**Checks.**
+1. *Coverage sensitivity.* Repeat using only squares where at least 80%, then 90%, of
+   benchmark species were found in **both** atlases (ATLAS-PB). The shift must keep its sign.
+2. *Uncertainty.* Block bootstrap: resample 100 km squares with replacement (300 times), so
+   that neighbouring squares, which are not independent, move together. 95% interval.
+3. Species with fewer than 20 occupied squares in either period get no arrow
+   (Little Egret, Cetti's Warbler, Avocet, Red-backed Shrike): a centre of a handful of squares
+   is meaningless. They are shown as arrivals or losses instead.
+
+**Latest run (`centroid_sensitivity.csv`).** Robust northward shifts: Red Kite, Corncrake,
+Willow Tit, Nuthatch, Wood Warbler, Dartford Warbler, Tree Sparrow, Goldfinch, and Blue Tit
+(+5 km, interval +1 to +12 km: it essentially stays put). Robust southward: Corn Bunting
+(−72 km). **Not robust** (interval includes zero): Buzzard, Cuckoo, Nightingale, Turtle Dove,
+Hawfinch, Marsh Harrier, Wren, Collared Dove. These are drawn faint, without an arrowhead.
+
+---
+
+## M4. Plants "not refound"
+
+**Steps.** A native species counts as not refound in a hectad if recorded there in 1930–69 and
+in none of 1987–99, 2000–09, 2010–19.
+
+**Check.** Recording effort changed a lot between periods. We use the ratio of all species
+recorded in the square in 2000–19 to 1930–69 as an effort index and see whether the count
+depends on it. *Latest run: it does.* In Kent the mean is 44 natives not refound per square
+over all squares, but only 16 in the nine squares recorded most intensively in recent years
+(effort ratio ≥ 1.5).
+
+**Status: NOT ROBUST at square level.** The earlier figure "43 natives lost per Kent square"
+is withdrawn. Plant change on the site uses the Plant Atlas's own Frescalo trends (M7), which
+already correct for effort. Square counts may appear only as faint context, labelled "not
+re-recorded".
+
+---
+
+## M5. Bird density per 10 km square, 2007–09
+
+**Steps.** BBS-D gives modelled birds per km² on each 1 km square. Hectad value = mean of its
+1 km squares (squares with a 6-character GB grid reference only). Columns are named by matching
+the BTO two-letter code to BBS-T (single-letter codes keep their dot, e.g. `B.` = Blackbird).
+
+**Caveat.** It is a model surface for 2007–09, not counts. Coastal squares average fewer 1 km
+cells, which is fine for a mean density.
+
+---
+
+## M6. Abundance estimate for 2024 and its centre of gravity
+
+**Steps.**
+1. Total birds per country in 2007–09 = sum of M5 densities over that country's squares (M1).
+2. Scale each country to 2024 with its BBS trend: factor = (1 + change₁₉₉₅₋₂₀₂₄)^(16/29),
+   that is the 29-year change applied at a constant yearly rate over 2008–2024.
+3. Abundance-weighted centre = density-weighted mean easting and northing, before and after.
+
+**This is a country-mix shift, not a mapped range shift.** Within each country the pattern is
+held at 2007–09; only the balance between England, Scotland and Wales changes. The site labels
+it "where the birds now are, by country trend".
+
+**Checks.**
+1. *Trend choice.* Alternative factor: long-run rate for 2008–14, then the published 10-year
+   change for 2014–24. Direction must agree. *Latest run: agrees for 90% of 42 species.*
+2. *Uncertainty.* Monte Carlo (1,000 draws): each country's change drawn on the log scale from
+   its published 95% confidence limits. *Latest run:* Cuckoo +101 km north (interval +87 to
+   +115), House Martin +69 (+42 to +99), Willow Warbler +41 (+31 to +51) are robust;
+   Blue Tit +2 km (−2 to +6) is **not** a shift: it is stable, which is itself the story.
+3. *Parsing.* Trend periods are taken from each table's fixed position on the sheet, because two
+   published table titles contain typos (Wales Table 18 says "2024 to 2024", Scotland Table 15
+   says "2014 to 2024"). An assertion fails the run if any species appears twice in a table.
+   Spot-checked against the workbook: UK Cuckoo 1995–2024 = −32.9%, England −69.9%,
+   Scotland +67.6%.
+
+---
+
+## M7. Plant trends (Frescalo)
+
+Taken as published by the Plant Atlas (effort-corrected relative frequency, GAM-smoothed). We
+take the first and last year of each series and their 5–95% limits. No further modelling.
+
+**Shown as (from v7).** Two 10 × 10 dot grids per plant: filled dots = the first- and last-year relative frequency × 100, rounded. Frescalo's frequency is the estimated chance of the plant being recorded in a hectad, at a standard recording effort, given how common it is among hectads with similar neighbouring flora, so the grid reads "of every 100 squares with surroundings that suit it". The second grid is green or red only when the change is more than 3 dots. The 5–95% limits are not drawn. Map squares "recorded in 1930–69, not found since" (M4) are drawn faint because square-level losses are not robust.
+
+---
+
+## E. Spring arrival dates from eBird
+
+**Question.** When does each migrant arrive, region by region and year by year, 2014–2025?
+
+**Inputs.** For eight migrants (Swallow, Swift, Cuckoo, House Martin, Sand Martin, Willow
+Warbler, Chiffchaff, Wheatear) and for **all** species together, the number of eBird records per
+day, January to June, in four latitude bands: South (49.8–51.5°N, includes Kent), Midlands
+(51.5–53°N), North (53–55°N), Scotland (55–61°N). Counted with GBIF facet queries
+(`ebird_fetch.py`); every query is cached and the sum of daily counts is checked against GBIF's
+total for that query.
+
+**Steps** (`ebird_arrival.py`).
+1. Fold 29 February into 28 February, convert to day of year, pool into 5-day pentads.
+2. *Effort correction.* Reporting rate = species records ÷ all-species records in the same
+   pentad and band. This removes the 50-fold growth in eBird use since 2000. Pentads with fewer
+   than 100 all-species records are blanked and filled only across gaps of up to two pentads.
+3. Smooth with a centred 3-pentad mean. Subtract the January median (wintering Chiffchaffs).
+4. *Settled level* = mean rate over a fixed window after arrival is complete, set in advance
+   per species (e.g. Swallow 6 May–4 Jun, Swift 16 May–14 Jun).
+5. *Arrival date* = first day the rate reaches 50% of the settled level, interpolated within
+   the pentad.
+6. *Uncertainty per year.* Poisson bootstrap of all counts, 200 times. 95% interval.
+7. *Trend.* Theil–Sen slope (days per decade) with its 95% interval and Kendall's tau.
+8. *Wave north.* Median over years of each band's arrival minus the South's.
+
+**Checks / sensitivity variants.** Threshold 25% and 75%; minimum effort 300; settled window
+moved 10 days earlier and later; starting in 2010. A trend is robust only if its interval
+excludes zero **and** at least 5 of 6 variants agree on its sign.
+
+**Why 2014 onwards.** Before about 2013, UK eBird records behave differently: reporting rates
+jump to their peak in a single pentad and then fall, the signature of people logging their
+*first* swallow of the year rather than complete lists. From 2014 rates rise smoothly. Using
+earlier years produced an apparent "Swifts arriving 6 days per decade later" that is an
+artefact of this change, so the earlier years are excluded from the main analysis and kept
+only as a sensitivity variant.
+
+**External check.** Arrival should be earlier in warm springs. Correlate each year's national
+arrival with mean March–April Central England Temperature (CET).
+
+**Caveats.** eBird on GBIF gives presence records, not checklists, so the effort measure is
+records, not hours. Bands are by latitude, not habitat. Twelve years is short for a climate
+trend; the year-to-year pattern and the wave north are the main stories.
+
+**Latest run:** see the results section at the end of this file.
+
+### E — results of the latest run (eBird records to 31 Dec 2025, fetched 29 Nov 2026)
+
+5,616 GBIF queries, none missing; every query's daily counts sum to its total. Every
+species, band and year from 2014 to 2025 passed the minimum-data rules. The median 95% interval
+on a single year's national arrival date is ±0.9 days (±2.1 days in Scotland).
+
+*Sanity check against known phenology* (national median arrival): Chiffchaff 14 March,
+Wheatear 21 March, Sand Martin 25 March, Willow Warbler 3 April, Swallow 7 April, House Martin
+22 April, Cuckoo 25 April, Swift 2 May. This is the textbook UK order and timing.
+
+*Spring temperature check (CET, March–April mean):*
+
+| Species | Spearman ρ | Days per °C warmer (95% CI) | Reading |
+|---|---|---|---|
+| Chiffchaff | −0.87 | −4.7 (−9.7 to −2.7) | **robust**: arrives earlier in warm springs |
+| Cuckoo | −0.54 | −1.8 (−3.4 to +0.2) | weak, uncertain |
+| Swallow | +0.27 | +0.8 (−3.6 to +3.0) | no link |
+| Swift | +0.19 | +0.5 (−2.7 to +3.0) | no link |
+
+The short-distance migrant (Chiffchaff, wintering in Iberia and North Africa) tracks British
+spring weather; the Sahel-wintering migrants do not. That is the expected pattern, which gives
+some confidence the method measures arrival rather than birder behaviour. The cold March of
+2018 shows up as the latest Chiffchaff year (26 March, national). One caveat: Chiffchaffs
+become far easier to detect once they sing, and song also starts earlier in warm weather, so
+part of this link may be detectability.
+
+*Wave north* (median days after the South band): Swift +8 days to Scotland, Cuckoo +6,
+Swallow +15, Willow Warbler +15, House Martin +17, Sand Martin +19, Wheatear +22.
+
+*Trends 2014–2025 (robust only):* Chiffchaff in Scotland is 12 days per decade earlier (95% CI
+−20 to −3; all variants agree). Swift (+5) and House Martin (+13) in northern England are
+later. No national trend is robust over these 12 years. That is reported as "no clear trend
+yet", not as "no change".
+
+## Withdrawn or downgraded figures
+
+* "43 native plants lost per Kent square": effort-biased (M4). Withdrawn.
+* Buzzard, Cuckoo, Turtle Dove range-centre arrows from the atlas: not robust (M3). Shown faint.
+* "Swifts arriving later since 2000": artefact of early eBird recording habits (E). Withdrawn.
+* Country split by a hand-drawn easting/northing rule: replaced by FC-GRID (M1).
+
+---
+
+## D. Birds per 10 km square (stipple map and tally)
+
+**Input.** BBS-D: modelled individuals per 1 km square, 2007–09, 49 species. Per the dataset
+metadata the units are *individuals* (not pairs), detection-corrected, and may be summed over
+regions.
+
+**Steps.** Value per 10 km square = mean of its 1 km cells, i.e. individuals per km² (M5).
+Map: an average square gets 4 dots; dot count scales with density and is capped at 30 so dense
+squares stay legible. Tally: one stroke per 1, 2, 5, 10 or 20 birds per km², whichever lets
+the most numerous species fit; "×" = this square divided by the GB average square.
+The country trend shown under the tally is the published BBS 2014–2024 change for the square's
+country (FC-GRID), with its 95% limits.
+
+**Caveats.** These are model predictions from land cover and location, not counts. The
+metadata warns against using them to infer bird–habitat links (that would be circular), so the
+site never does. The numbers describe 2007–09; the trend line is the only "since then".
+
+## WI. Summer birds that stay the winter
+
+**Input.** ATLAS-CH, interval 1980–2010, winter, 10 km, Britain.
+
+**Steps.** Winter presence 1981–84 = stable or loss; 2007–11 = stable or gain (BTO's own table).
+
+**Check.** Repeat using only squares where at least 80% of benchmark species were found in both
+winter atlases (ATLAS-PB). *Latest run (`winter_check.csv`):* Blackcap 857 → 1,351 squares
+(×1.58; ×1.55 on well-covered squares), Chiffchaff ×1.85 (×1.84), Firecrest ×2.12 (×2.10),
+Stonechat ×2.51 (×2.46). Control: Robin, a resident found almost everywhere, ×1.05 (×1.01).
+So the increases are not an artefact of better winter coverage. **Robust.**
+
+## F. Flower clock
+
+**Input.** Plant Atlas 2020 weekly "apparency" curves (Britain and Ireland, 2000–19), which
+combine how detectable a plant is with how much recording was going on.
+
+**Steps.**
+1. Effort correction: each species' weekly value ÷ the sum over all 3,470 taxa that week (the
+   all-plant recording intensity). Same logic as the eBird reporting rate.
+2. 3-week centred smoothing, scale to the species' own maximum.
+3. Petal: subtract the species' minimum, drop the lowest 30% (its year-round background), so
+   the petal shows its season only.
+
+**Check.** The peak week should fall within the flowering months given in the Plant Atlas
+phenology table. *Latest run: 22 of 22 do.* Foxglove and Ivy were removed beforehand because
+their apparency peaks in winter (rosettes, evergreen leaves), i.e. they are noticed, not in
+flower, at the peak.
+
+**Tested and not used: spring flowering moving north.** With the by-latitude apparency we
+estimated each plant's onset per degree of latitude. Only a handful of spring plants give a
+clear answer (Lesser Celandine +3.5, Primrose +4.3, Marsh-marigold +3.8 days per degree north;
+95% intervals above zero). For most species the interval includes zero, so this is not shown
+yet (`plant_lat.py`, `plant_wave.csv`).
+
+## T. Spring temperature since 1659
+
+**Input.** CET monthly means. Value per year = mean of March and April. Colour = difference
+from the 1659–1900 mean in standard deviations (blue below, red above, saturating at 2.2 SD).
+
+**Caveat.** Before 1722 the monthly values are given to whole degrees (Manley's
+reconstruction), so early stripes are coarser. *Latest run:* March–April averaged 6.4 °C in
+1659–1900 and 8.3 °C in 2014–25; 7 of the 30 warmest springs since 1659 fell in 2014–25.
+
+## Y. When each bird is here (year rings), departures and Waxwing winters
+
+**Input.** EBIRD daily counts for 13 species plus all species, every month, 2013–2025, summed
+over the four latitude bands (`ebird_fetch.py ... full`: 11,544 queries, none missing; daily
+sums match each query's total).
+
+**Steps.** Reporting rate = species records ÷ all records, per week. Typical year = median of
+2014–2025 for each week, smoothed over 3 weeks (wrapping round New Year), scaled to the
+species' own maximum. Ring thickness = that value; weeks below 8% are left blank.
+
+**Check.** Each year's curve should match the typical curve's shape. Median Spearman
+correlation between single years and the typical year: 0.94–0.98 for every species except
+Waxwing (0.77), which really does vary from year to year. **Robust.**
+
+**Departures** (`ebird_departure.csv`, not drawn yet): last week the rate is still at least half
+its settled summer level. Typical: Cuckoo week 25 (late June), Swift week 32 (early August),
+Willow Warbler 36, Sand Martin 37, House Martin 38–39, Swallow 39 (late September),
+Wheatear 42. Caveat: for the Cuckoo this marks when it falls silent and stops being reported,
+which is earlier than when it leaves.
+
+**Waxwing winters.** November–March reporting rate per winter ÷ the median winter
+2013/14–2024/25. Invasion winters stand out: 2016/17 (×7.6) and 2023/24 (×6.3). Both match
+widely reported Waxwing invasions, which is an independent check. Redwing and Fieldfare stay
+within ×0.7–1.4, as expected for regular winter visitors.
+
+## S. Sketchbook: sound, song drawings, body shape and night migration
+
+These feed the nine prototypes only. Nothing here is yet used on the main site.
+
+**Recordings (scripts/fetch_audio_inat.py, scripts/audio_species.py).** One clip per species from iNaturalist: research-grade observations with a sound and an open licence (CC0, CC-BY, CC-BY-NC, CC-BY-SA, CC-BY-NC-SA), most-voted first, UK observations first and European ones only if no UK clip exists. The observation's taxon must start with the requested Latin name (so subspecies pass, other species do not). iNaturalist follows current taxonomy, so Wren is searched as *Nannus troglodytes*. Processing with ffmpeg: 250 Hz high-pass (wind and traffic rumble), leading silence removed, loudness normalised to −20 LUFS so species are comparable, cut to 12.5 s with a 1.5 s fade, mono 22.05 kHz, 64 kbit/s MP3. Licence, recordist attribution and observation link for every clip are in credits.json and listed on the page. Clips under 4 s are skipped. One clip is one bird on one day: it shows what the species sounds like, not regional dialects.
+
+**Song drawings (scripts/spectro.py).** 512-sample Hann windows, hop 256, power summed into 40 log-spaced bands from 300 Hz to 10 kHz, averaged in ~46 ms columns. Shown on a 30 dB scale below each clip's 99.5th-percentile level and quantised to 0–9; only levels 6–9 are inked, so faint background is dropped. A per-clip "pitch" estimate (the band that rises most above its own background in the loudest quarter of columns) was tested to set note height in the spring score. It is not robust: it gave about 5 kHz for Woodpigeon and about 550 Hz for Willow Warbler, both wrong, because single field recordings carry other birds and noise. It is not used; the score places each species on its own line instead.
+
+**Chorus loudness (sketch 1).** Species present as breeders in the square in the chosen atlas (M2 table). Each voice's volume is 0.15 + √(density per km²)/10, capped at 1, from the BBS 2007–09 modelled density (section D); species with no density estimate get a fixed quiet 0.18. The 14 loudest are played. This is a listening aid, not a measured soundscape: real song output also depends on time of day, season and how loud each species is.
+
+**Lost voices (sketch 8).** Species with a 1968–72 breeding record (bit 1) and none in 2008–11 (bit 2) in that square, from the same table as M2. The count beside the square includes all such species; only those with a recording are played.
+
+**Body shape (scripts/avonet.py, sketch 4).** AVONET BirdLife-taxonomy sheet: wing, tail, tarsus, beak length and depth, hand-wing index, mass. Outlines are scaled to equal wing length. Wing tip pointedness and the flight phrase come from the hand-wing index (>60 aerial, 45–60 long-distance, 32–45 general, 22–32 short dashes, <22 whirring). Coin weight uses 8.75 g per £1 coin. Stonechat uses BirdLife's lumped *Saxicola torquatus* measurements. The migration field in AVONET is species-wide, not UK-specific, so it is not shown.
+
+**Moving flock (sketch 5).** Starting positions are drawn at random in proportion to the BBS density per square. The movement styles are drawn from field descriptions and are illustrative, not measured.
+
+**Night migration (scripts/radar.py, sketch 9).** ENRAM/Aloft vertical profiles (CC0) for Jabbeke, Belgium (bejab), 2025. Bins 200–4000 m only; a bin counts as birds only when there is no data gap and sd_vvp is at or above its threshold (lower values are rain or insects). Migration traffic per bin = density × ground speed × 3.6 × 0.2 km. Night = sun more than 6° below the horizon; each night is labelled with the evening it starts. Birds per km of front per night = migration traffic integrated over time (step capped at 30 min). Nights with fewer than 20 profiles are dropped. Heading = direction of the density-weighted mean (u, v). Abbeville (frabb) returned no bird signal for 2025 and is not used. One radar and one year: the shape (a few huge nights, south-west in autumn) is the story, not exact numbers.
+
+## C. The dawn chorus of a square (main site)
+
+Same inputs as sketch 1 (section S). For the chosen square and atlas period, every species with a breeding record (M2 table) and a recording is a voice. Volume = 0.15 + √(BBS 2007–09 density per km²)/10, capped at 1; species with no density model get 0.18. Up to 14 voices play: all species that bred in only one of the two periods (up to 8, coloured green for "only 2008–11" and red for "only 1968–72"), then the loudest of the rest. The density is from 2007–09 in both periods, because there are no counts for 1968–72, so the "1968–72" chorus has today's loudness balance and differs only in who is singing. Each voice repeats a 6–11 s stretch of its clip with random gaps; this is a listening aid, not a recorded soundscape.
+
+## FL. A year of one bird over Britain (main site)
+
+**Where.** 900 marks per species, placed at random in proportion to the BBS 2007–09 density per 10 km square (D). The marks show relative numbers within one species only. Summing the model to a national total was tested and rejected: it gives about 21 million Willow Warblers, several times published UK population estimates, so no "birds per mark" figure is shown.
+
+**When.** Summer visitors: each mark arrives on the median 2014–2025 eBird arrival day (E) for its square's latitude band, ± up to 5 days of random spread, and leaves in the national typical departure week (Y) ± up to 7 days. Before arrival and after departure a mark is drawn as a pale dot at its summer position. Arrival and departure flights run from and to the south coast over 6 days and are illustrative. Residents are shown all year. Seasonal moves of resident species (for example Starling or Woodpigeon influxes in winter) are not modelled.
+
+**How they move.** From AVONET (S), not invented per species: speed rises with hand-wing index (0.15 + 2.5 × (HWI/72)² map squares per second); "Aerial" species fly all the time, "Insessorial" species sit and make short flits, "Terrestrial" and "Generalist" species walk slowly with occasional flights; mark size ∝ ∛mass. The mapping from traits to motion is a design choice and is illustrative, not a measured flight speed or behaviour.
+
+## G. Biggest gains and losses (main site opener, from v6)
+
+Counts are 10 km squares in Britain (the site grid, M1) with breeding presence in each atlas, read from the same table as M2. Only species with at least 100 squares in either atlas are ranked, so rare breeders and vagrants with a handful of squares cannot top the list. Ranking uses log((2008–11 + 10) / (1968–72 + 10)): a ratio, so a common bird and a scarce one are compared fairly, with +10 so that species going from 0 or a few squares are not ranked by division by tiny numbers. The cards show the raw counts; the headline figure is the percentage change, or "×n" when a species at least doubled, or "new" when it had no squares in 1968–72. Introduced and mostly feral species (Greylag Goose, Mandarin Duck, Egyptian Goose and others; list in the page code) are ranked separately. Caveat: the 1968–72 atlas had less fieldwork in some regions (M2, M3), so small gains may partly reflect better coverage; every species in these two lists lost about half its squares or more, or more than doubled them.
+
+The range-centre arrows (M3) are no longer shown on the site. Many arrows were within their margin of error, so the map overstated what they show.
+
+## P. Find your square by postcode or town
+
+GeoNames GB postcodes and places (CC-BY 4.0), downloaded 29 Nov 2026 (scripts/geo.py). Each postcode sector (for example ME14 5) is placed at the mean position of its postcodes; each district (ME14) at the postcode-weighted mean of its sectors; towns are GeoNames populated places with a population of at least 1,000, or county and district seats. Positions are converted to British National Grid (pyproj, EPSG:27700) and assigned to the 10 km square containing them. A full postcode is looked up by its sector. If the square has no bird-number model (mostly coastal slivers), the nearest square with one within 20 km is used. Northern Ireland, the Isle of Man and the Channel Islands are not on the British grid and are reported as not covered. A sector centroid can sit in a neighbouring square to a particular address near a square edge.
+
+## A2. Choosing the cleanest recording (from v6)
+
+Replaces the "most-voted clip" rule in S. For each species, up to 8 candidates (most-voted research-grade iNaturalist observations with an open licence; UK first, topped up from Europe only if fewer than 4 UK clips). Each is processed exactly as in S, then scored (scripts/audio_snr.py): energy between 300 Hz and 10 kHz in 46 ms frames; score = 95th-percentile frame level minus 20th-percentile level, in dB. The quiet frames measure steady background (wind, traffic, hum) and the loud frames the song, so a higher score means the bird stands out more. The highest-scoring candidate is kept (or the earlier most-voted clip, where that scored higher: 5 species); its score and the number of candidates are in credits.json. The score only compares clips of the same species: birds that sing without pause (Skylark, Nightjar) score low however clean the clip is. It cannot detect other birds singing in the background.
+
+## V7. Species cards, flock hero and layout changes (v7)
+
+- **Bird card** (tap a ring). Every figure is read from files already described above, nothing new is modelled. "Here" = months whose mean weekly value in the typical-year curve (Y, scaled so the peak week = 1) is at least 0.5. "Busiest" = the peak week of the typical-year curve, shown as the Monday of that week. "Arrives" = median across 2014–2025 of the GB first-arrival day (A). "Leaves" = departure week (Y). "Biggest winter" (irruptive species only) = the winter with the highest ratio to that species' 2014–2025 median, as in Y. "Breeding squares" = 10 km squares with breeding evidence in the 1968–72 and 2008–11 atlases (section B). "Birds per km²" = the mean BBS 2007–09 density over squares where it is modelled (section D). "Weighs, wing" = AVONET mass and wing length. "Since 2014" = the UK Breeding Bird Survey 10-year population trend (bbs_trends_2025.csv, section D), shown only where BTO publish one.
+- **Flower card** (tap a petal or name). "Flowers" = the flowering months already used in the flower clock (F). "Most often found" = peak week. "Squares recorded" = BSBI 10 km squares before 2000 and 2000–19 (M). The dot grid is the Frescalo frequency (ptrend.json, M7) in 1949 and 2019.
+- **Flock as the opening section.** Same data and motion rules as FL. Trails are drawn by fading the previous frame (alpha .16 for aerial species, .35 for others); trails are decoration, not data. Sound volume follows the share of the year's peak presence for migrants and is constant for residents; it is a cue, not a measurement.
+- **Temperature stripes** now sit inside "Spring arrivals" as context for the twelve springs charted; data and method unchanged (T).
+- **"The wave north" removed** because it repeated FL.
+- **Arrival years.** eBird 2014–2025; earlier eBird years are biased towards first sightings (A). 2026 comes from Birda, calibrated against eBird (A3), until eBird 2026 reaches GBIF.
+- **Illustrations.** Only public-domain plates, now from Internet Archive scans (I2); two older images came from Wikimedia Commons. Where no plate is available the card shows no picture rather than a photo. Sources are listed in `ill/_sources.json`.
+
+## A3. 2026 spring arrivals from Birda (v8)
+
+**Why.** eBird has not yet passed 2026 records to GBIF. Birda (GBIF dataset 6ff8b3b0-ef0f-4f79-a310-5a5615c6aa0b, CC-BY-NC 4.0; about 1 million UK records a year since 2023) has.
+**Steps.** `birda_fetch.py` (= `ebird_fetch.py` with DS and YEARS set) pulls daily counts per species, latitude band and month for Jan–Jun 2022–2026, plus all Birda records as the effort baseline. `birda_arrival.py` applies exactly the arrival rule of section A (half the settled level of the effort-corrected reporting rate). `birda_2026.py` then calibrates: offset = mean(Birda − eBird) over 2023–2025 for each species, and the 2026 value shown = Birda 2026 − offset (interval shifted the same way).
+**Checks (latest run).** Over 2022–2025 Birda and eBird arrival days correlate at r = 0.99 (median absolute difference 1.9 days); year-to-year anomalies correlate at r = 0.84. A species is added only if the SD of its 2023–25 offset is ≤ 3 days: House Martin (3.4) is left out. Only the GB line is extended; band-level (S/M/N/SC) 2026 values are not shown. The 2026 row is drawn with open dots and an asterisk.
+**Result.** Chiffchaff 2026 ≈ 4 March, the earliest of 2014–2026. CET March–April 2026 = 9.3 °C (HadCET).
+
+## F2. Was 2026 an early or late year for flowers? (v8)
+
+**Input.** Daily counts 2015–2026 (Jan–Oct) for each flower-clock plant from iNaturalist research-grade observations and iRecord verified vascular plants (GBIF; CC-BY-NC / CC-BY), plus all vascular-plant records from the same two datasets as the effort baseline (`plant_now_fetch.py`).
+**Steps** (`plant_now.py`). Reporting rate per 5-day pentad = plant records / all plant records (pentads with fewer than 200 records overall are skipped and interpolated), 3-pentad running mean. A year's "centre" = the day by which half of that year's summed rate has accrued. Usual = median centre over 2015–2025. Difference = 2026 centre − usual, with a 95% interval from a Poisson bootstrap (300 draws) of the 2026 counts. A plant is shown only if it had ≥ 40 records that year, ≥ 8 usable years, and a stable timing (10–90% range of its 2015–25 centres within 30 days: Heather, Himalayan Balsam and Bee Orchid fail). The card says "earlier/later" only when the interval excludes zero and the shift is ≥ 2 days.
+**Year strip** (`plant_years.py`). For each of the 14 kept plants, centre minus its own 2015–2026 median; the year's dot = median over plants.
+**Check.** Year values against Feb–May CET: r = −0.77, about 3.4 days earlier per °C, which matches the known response of UK spring flowering. 2020 and 2026 (warm springs) are the earliest; 2015–16 (cool) the latest.
+**Caveat.** Casual records measure when people photograph or log a plant, which tracks flowering for showy plants but is not a formal phenology survey.
+
+## M8. Birds per square "about 2024" (v8)
+
+Each species' 2007–09 density (M5) is multiplied, per country, by (1 + change 1995–2024)^(6/29) × (1 + change 2014–2024) from BBS-T: the long-run yearly rate for 2008–14, then the published 10-year change (the "alternative factor" of M6, chosen because it uses the most recent published change directly). Country falls back to the UK trend where the country has none. The range shown uses the same formula on the 95% limits. Pattern within each country stays as in 2007–09. Default view is "about 2024"; the toggle shows 2007–09.
+
+## G2. Recent numbers on the gains and losses cards (v8)
+
+Each card adds the UK BBS change 2014–2024 (BBS-T). "Not clear" = the 95% interval includes zero. Species not in the BBS tables say "too scarce for the yearly count". Atlas square counts are unchanged; no newer national atlas exists.
+
+## R1. Squares with recent records (v8)
+
+`recent_squares.py` pages through GBIF occurrences (GB, coordinates present, uncertainty ≤ 5 km or not given) and assigns each to its OSGB 10 km square (pyproj EPSG:27700). Winter birds: December–February, winters 2020/21–2025/26, eBird + Birda + iNaturalist + Observation.org; a square is marked with at least two records. Plants: 2020–2026, iNaturalist research grade + iRecord verified; a square is marked with at least one record. These are casual records, not a survey, so they are drawn as black dots on top of the atlas colours and labelled separately; missing dots do not mean absence.
+
+## I2. Plates from Internet Archive scans (v8)
+
+Wikimedia Commons refused almost all requests from this machine (HTTP 429), so plates come from Internet Archive scans of the same public-domain books, via iiif.archive.org. Thomé, Flora von Deutschland, Österreich und der Schweiz (1885, items profdrthomsflo01–04thom). Page OCR (`ia_text.py`) finds the footnote "Tafel N. <Latin name>"; plate pages within five pages are put on contact sheets (`ia_cands.py`, `ia_sheet.py`) and the right plate is picked by eye, checking the printed caption. Rejected: the nearest plate for Devil's-bit Scabious (it shows Knautia). Darnel shares its plate with Lyme-grass (plate 44). A second pass (`ia_targets2.json`, `thome_get.py`) added Pyramidal Orchid, Beech, Ash, Common Juniper, Fly Orchid and Man Orchid (one shared plate), Pedunculate Oak, Yew, Garden Lady's-mantle (plate of Alchemilla vulgaris in the broad sense) and Norway Maple. Rejected after checking by eye: Wild Service-tree and Red Valerian (only neighbouring species found). Not found: Common Poppy, Primrose, Bluebell, Lesser Celandine, Fox-and-cubs. A third pass (v10) used Sowerby, English Botany, 3rd edition (ed. Syme, 1863–86, items englishbotanyorc01sow–12sow): plate captions read e.g. "E. B. 410. Marrubium vulgare. White Horehound", found by OCR and checked by eye (`sow_get.py`). Added: White Horehound, Danish Scurvygrass, Three-cornered Garlic, Bluebell, Primrose, Lesser Celandine and Common Poppy. Not in Sowerby or Thomé: Spanish & Hybrid Bluebells, Himalayan Balsam (Sowerby has only the other three balsams) and New Zealand Pigmyweed (first found wild in 1956). At Matthew's request these three were taken out of the "Wild plants" cards and replaced with three plants that have plates, a Plant Atlas trend and the same story of spreading: Norway Maple (introduced; 6 → 42 of 100 suitable squares, 1949 → 2019), Pyramidal Orchid (native; 25 → 44) and Yew (native; 33 → 47). Their maps and trends are unchanged in the data files; only the selection changed. Plants with no plate keep no picture. Birds: Naumann, Naturgeschichte der Vögel Mitteleuropas (new edition, ed. Hennicke, 1897–1905, items Naumann1Naum–Naumann4Naum, plates mostly by Keulemans and Kleinschmidt). Each plate's printed caption is OCR'd and matched on the Latin or German name (`naum_find.py`), then every candidate is checked by eye on contact sheets (`naum_sheet.py`); egg plates are rejected. Many plates show several species together (e.g. Chaffinch, Brambling and Goldfinch), so the card shows the whole plate, cropped to remove the margins and printed caption (`naum_get.py`). Old names used for matching include Phylloscopus rufus (Chiffchaff), Pratincola rubicola (Stonechat), Anorthura troglodytes (Wren), Parus dresseri (Marsh Tit) and Parus salicarius (Willow Tit). The Swallow plate and the House Martin and Nightjar plate are printed sideways and are turned upright. Where a plate shows several of the site's birds, each bird's image is cut to the part of the plate that shows it, checked by eye (Song Thrush and Fieldfare; Brambling, Chaffinch and Goldfinch; Whinchat and Stonechat; House and Tree Sparrow; House Martin and Nightjar). Not found in volumes 1–4: Cuckoo (eggs only), Skylark, Meadow and Tree Pipit, Redstart, and the non-passerines in volumes 5–12, which could not be fetched. Birds still without a plate after Naumann (v11) come from Lilford, Coloured Figures of the Birds of the British Islands (1885–97, plates by Thorburn, Keulemans and others; items colouredfigureso01lilf–07lilf). Each Lilford plate carries the English name in its printed caption; the OCR of short pages is searched for it, also read backwards because sideways captions come out reversed (`lilf_find.py`), and where the caption OCR failed the plate is found next to the species' text heading (`lilf_sheet.py`). Every pick was checked by eye against its caption; one wrong first match (Little Crake instead of Corncrake) was caught this way. Pictures are cropped to the printed area (`lilf_get.py`), and 12 plates printed sideways are turned upright. Black Swan comes from Gould, The Birds of Australia vol. 7 (1848), also turned upright. The last introduced birds (`last_get.py`, crops picked by eye): Mandarin from Gould, The Birds of Asia vol. 7; Egyptian Goose from Naumann vol. 9 (plate 28); Collared Dove from Dresser, A History of the Birds of Europe vol. 7, figure 2 of the plate labelled Turtur risorius, the name then used for this dove; Ruddy Duck from Audubon, The Birds of America (octavo edition) vol. 7; Indian Peafowl from Beebe, A Monograph of the Pheasants vol. 4 (1922), plate LXXXVI. All 59 named birds and every bird card now have a plate. Sources per image: `ill/_sources.json`.
+
+## How to rerun everything
+
+```
+python3 -I scripts/load.py RAW WORK            # parse atlases and plant hectads, build grid
+python3 -I scripts/analyse.py WORK             # per-square summaries
+python3 -I scripts/bbs.py RAW/gov/bbs2025.xlsx WORK/bbs_trends_2025.csv
+python3 -I scripts/dens.py WORK RAW            # BBS density per 10 km square
+python3 -I scripts/robust.py WORK RAW          # M1-M6 checks + sensitivity tables -> WORK/v3
+python3 -I scripts/ebird_fetch.py RAW/ebird    # ~5,600 cached GBIF queries, about 45 minutes
+python3 -I scripts/ebird_arrival.py RAW/ebird/counts.csv WORK/v3
+python3 -I scripts/ebird_cet.py WORK/v3/ebird_arrival_by_year.csv RAW/clim/cet.txt WORK/v3
+python3 -I scripts/make_v3.py WORK RAW SITE    # site data files from the checked outputs only
+python3 -I scripts/make_v4.py WORK RAW SITE    # density, winter, flower clock, long temperature
+python3 -I scripts/ebird_fetch.py RAW/ebird full   # full-year run, about an hour
+python3 -I scripts/ebird_year.py RAW/ebird/counts_full.csv WORK/v4 SITE
+python3 -I scripts/plant_lat.py RAW/pa/PA2020_apparencyData WORK/v4   # tested, not shown
+python3 -I scripts/fetch_audio_inat.py RAW/audio         # recordings + credits, about 2 s per species
+python3 -I scripts/spectro.py RAW/audio SKETCH/spec.json
+python3 -I scripts/avonet.py RAW/avonet/AVONET1.xlsx SKETCH/traits.json
+python3 -I scripts/radar.py RAW/radar SKETCH/radar.json
+python3 -I scripts/names.py SKETCH
+python3 -I scripts/fetch_audio_best.py RAW/audio2      # cleanest of up to 8 clips per species, about an hour
+python3 -I scripts/geo.py RAW/geo SITE                  # postcode sectors, districts, towns -> 10 km squares
+```
+Random seeds are fixed (42 for M3/M6, 7 for E), so reruns give identical numbers.

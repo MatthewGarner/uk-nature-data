@@ -1,0 +1,538 @@
+{
+ "blue-tit": {
+  "latin": "Cyanistes caeruleus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Julie, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/201389101",
+  "place": 6857,
+  "snr": 28.2,
+  "candidates": 8
+ },
+ "wren": {
+  "latin": "Nannus troglodytes",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Amanda Cogan Barber, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/72378812",
+  "place": 6857,
+  "snr": 38.6,
+  "candidates": 8
+ },
+ "robin": {
+  "latin": "Erithacus rubecula",
+  "licence": "cc-by",
+  "attribution": "(c) Andrew Skotnicki, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/339203221",
+  "place": 6857,
+  "snr": 26.0,
+  "candidates": 8
+ },
+ "blackbird": {
+  "latin": "Turdus merula",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Sanne Appleby, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/377751579",
+  "place": 6857,
+  "snr": 26.1,
+  "candidates": 8
+ },
+ "song-thrush": {
+  "latin": "Turdus philomelos",
+  "licence": "cc-by",
+  "attribution": "(c) Paul Cook, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/85127017",
+  "place": 6857,
+  "snr": 21.1,
+  "candidates": 8
+ },
+ "chaffinch": {
+  "latin": "Fringilla coelebs",
+  "licence": "cc-by",
+  "attribution": "(c) Nigel Bentley, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/173610853",
+  "place": 6857,
+  "snr": 25.8,
+  "candidates": 8
+ },
+ "great-tit": {
+  "latin": "Parus major",
+  "licence": "cc-by-nc",
+  "attribution": "(c) emmasmith29, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/44581204",
+  "place": 6857,
+  "snr": 27.4,
+  "candidates": 8
+ },
+ "chiffchaff": {
+  "latin": "Phylloscopus collybita",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Daniel Seth Jackson, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/73743593",
+  "place": 6857,
+  "snr": 26.3,
+  "candidates": 8
+ },
+ "blackcap": {
+  "latin": "Sylvia atricapilla",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/214218124",
+  "place": 6857,
+  "snr": 23.3,
+  "candidates": 8
+ },
+ "willow-warbler": {
+  "latin": "Phylloscopus trochilus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) lutraheidi, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/160953578",
+  "place": 6857,
+  "snr": 29.5,
+  "candidates": 8,
+  "note": "earlier clip scored higher"
+ },
+ "skylark": {
+  "latin": "Alauda arvensis",
+  "licence": "cc-by",
+  "attribution": "(c) Rachel White, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/160409082",
+  "place": 6857,
+  "snr": 16.1,
+  "candidates": 8
+ },
+ "yellowhammer": {
+  "latin": "Emberiza citrinella",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Africa Gomez, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/340025064",
+  "place": 6857,
+  "snr": 26.6,
+  "candidates": 8
+ },
+ "cuckoo": {
+  "latin": "Cuculus canorus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Nick Wood, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/223716350",
+  "place": 6857,
+  "snr": 29.1,
+  "candidates": 8
+ },
+ "swift": {
+  "latin": "Apus apus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) LibProj, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/373040501",
+  "place": 6857,
+  "snr": 14.0,
+  "candidates": 8
+ },
+ "swallow": {
+  "latin": "Hirundo rustica",
+  "licence": "cc-by-nc",
+  "attribution": "(c) pirol03, einige Rechte vorbehalten (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/242101500",
+  "place": 6857,
+  "snr": 22.4,
+  "candidates": 8,
+  "note": "earlier clip scored higher"
+ },
+ "house-martin": {
+  "latin": "Delichon urbicum",
+  "licence": "cc-by-nc",
+  "attribution": "(c) saragzsea, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/153673658",
+  "place": 6857,
+  "snr": 20.1,
+  "candidates": 8
+ },
+ "turtle-dove": {
+  "latin": "Streptopelia turtur",
+  "licence": "cc-by",
+  "attribution": "(c) kenmoody, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/384604506",
+  "place": 6857,
+  "snr": 25.0,
+  "candidates": 8
+ },
+ "corn-bunting": {
+  "latin": "Emberiza calandra",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Richard, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/111772845",
+  "place": 6857,
+  "snr": 29.8,
+  "candidates": 8
+ },
+ "nightingale": {
+  "latin": "Luscinia megarhynchos",
+  "licence": "cc-by-nc",
+  "attribution": "(c) ro_lucy, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/114011537",
+  "place": 6857,
+  "snr": 23.9,
+  "candidates": 8
+ },
+ "curlew": {
+  "latin": "Numenius arquata",
+  "licence": "cc-by-nc",
+  "attribution": "(c) D Moore, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/390577107",
+  "place": 6857,
+  "snr": 27.2,
+  "candidates": 8
+ },
+ "lapwing": {
+  "latin": "Vanellus vanellus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) hayleynature, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/109293006",
+  "place": 6857,
+  "snr": 25.2,
+  "candidates": 8
+ },
+ "collared-dove": {
+  "latin": "Streptopelia decaocto",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/272960129",
+  "place": 6857,
+  "snr": 25.0,
+  "candidates": 8
+ },
+ "woodpigeon": {
+  "latin": "Columba palumbus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Miriam \u00d6ttl, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/334475487",
+  "place": 6857,
+  "snr": 23.6,
+  "candidates": 8
+ },
+ "goldfinch": {
+  "latin": "Carduelis carduelis",
+  "licence": "cc-by-nc",
+  "attribution": "(c) whalefalls, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/265532452",
+  "place": 6857,
+  "snr": 14.5,
+  "candidates": 8
+ },
+ "house-sparrow": {
+  "latin": "Passer domesticus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Moses Michelsohn, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/176253600",
+  "place": 6857,
+  "snr": 32.4,
+  "candidates": 8
+ },
+ "starling": {
+  "latin": "Sturnus vulgaris",
+  "licence": "cc-by",
+  "attribution": "(c) Andrew Skotnicki, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/269169812",
+  "place": 6857,
+  "snr": 20.4,
+  "candidates": 8
+ },
+ "redwing": {
+  "latin": "Turdus iliacus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Africa Gomez, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/407564232",
+  "place": 6857,
+  "snr": 28.0,
+  "candidates": 8
+ },
+ "waxwing": {
+  "latin": "Bombycilla garrulus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Jess Coatesworth, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/194355870",
+  "place": 6857,
+  "snr": 14.5,
+  "candidates": 8
+ },
+ "wood-warbler": {
+  "latin": "Phylloscopus sibilatrix",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/80472487",
+  "place": 6857,
+  "snr": 38.9,
+  "candidates": 8,
+  "note": "earlier clip scored higher"
+ },
+ "nuthatch": {
+  "latin": "Sitta europaea",
+  "licence": "cc-by-nc",
+  "attribution": "(c) tangshuttfriend, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/349821292",
+  "place": 6857,
+  "snr": 17.5,
+  "candidates": 8
+ },
+ "buzzard": {
+  "latin": "Buteo buteo",
+  "licence": "cc-by",
+  "attribution": "(c) Sean Frederick Tuck, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/186865791",
+  "place": 6857,
+  "snr": 23.6,
+  "candidates": 8
+ },
+ "red-kite": {
+  "latin": "Milvus milvus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) mothyfriend, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/139876235",
+  "place": 6857,
+  "snr": 26.7,
+  "candidates": 8
+ },
+ "dunnock": {
+  "latin": "Prunella modularis",
+  "licence": "cc-by-nc",
+  "attribution": "(c) bsteer, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/113094059",
+  "place": 6857,
+  "snr": 25.0,
+  "candidates": 8
+ },
+ "sand-martin": {
+  "latin": "Riparia riparia",
+  "licence": "cc-by",
+  "attribution": "(c) Susan Marley, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/175744598",
+  "place": 6857,
+  "snr": 31.9,
+  "candidates": 8
+ },
+ "wheatear": {
+  "latin": "Oenanthe oenanthe",
+  "licence": "cc-by",
+  "attribution": "(c) Heiko Weber, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/376682786",
+  "place": 6857,
+  "snr": 34.7,
+  "candidates": 6
+ },
+ "fieldfare": {
+  "latin": "Turdus pilaris",
+  "licence": "cc-by-nc",
+  "attribution": "(c) simon-ford, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/197058456",
+  "place": 6857,
+  "snr": 11.2,
+  "candidates": 8
+ },
+ "brambling": {
+  "latin": "Fringilla montifringilla",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/321907858",
+  "place": 6857,
+  "snr": 14.6,
+  "candidates": 4
+ },
+ "tree-sparrow": {
+  "latin": "Passer montanus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) wheretherosestwine, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/209213041",
+  "place": 6857,
+  "snr": 18.7,
+  "candidates": 8
+ },
+ "willow-tit": {
+  "latin": "Poecile montanus",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/149407031",
+  "place": 6857,
+  "snr": 22.2,
+  "candidates": 8
+ },
+ "corncrake": {
+  "latin": "Crex crex",
+  "licence": "cc-by-nc",
+  "attribution": "(c) neilward66, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/220862573",
+  "place": 6857,
+  "snr": 37.6,
+  "candidates": 8
+ },
+ "little-egret": {
+  "latin": "Egretta garzetta",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/219703521",
+  "place": 6857,
+  "snr": 15.7,
+  "candidates": 4
+ },
+ "cettis-warbler": {
+  "latin": "Cettia cetti",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Jo Roberts, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/345908739",
+  "place": 6857,
+  "snr": 16.5,
+  "candidates": 8,
+  "note": "earlier clip scored higher"
+ },
+ "firecrest": {
+  "latin": "Regulus ignicapilla",
+  "licence": "cc-by",
+  "attribution": "(c) Stuart Fisher, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/124936071",
+  "place": 6857,
+  "snr": 20.0,
+  "candidates": 8
+ },
+ "stonechat": {
+  "latin": "Saxicola rubicola",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Moses Michelsohn, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/176277278",
+  "place": 6857,
+  "snr": 30.5,
+  "candidates": 8
+ },
+ "meadow-pipit": {
+  "latin": "Anthus pratensis",
+  "licence": "cc-by-nc",
+  "attribution": "(c) thorleyc2, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/25076365",
+  "place": 6857,
+  "snr": 24.9,
+  "candidates": 8,
+  "note": "earlier clip scored higher"
+ },
+ "rook": {
+  "latin": "Corvus frugilegus",
+  "licence": "cc-by",
+  "attribution": "(c) olmagon, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/325373621",
+  "place": 6857,
+  "snr": 24.5,
+  "candidates": 8
+ },
+ "grasshopper-warbler": {
+  "latin": "Locustella naevia",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/278385974",
+  "place": 6857,
+  "snr": 28.9,
+  "candidates": 8
+ },
+ "grey-partridge": {
+  "latin": "Perdix perdix",
+  "licence": "cc0",
+  "attribution": "no rights reserved",
+  "url": "https://www.inaturalist.org/observations/281326919",
+  "place": 6857,
+  "snr": 26.5,
+  "candidates": 8
+ },
+ "hawfinch": {
+  "latin": "Coccothraustes coccothraustes",
+  "licence": "cc-by-nc",
+  "attribution": "(c) tcoldwell, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/256307050",
+  "place": 6857,
+  "snr": 23.7,
+  "candidates": 5
+ },
+ "wryneck": {
+  "latin": "Jynx torquilla",
+  "licence": "cc-by-nc",
+  "attribution": "(c) nicandra711ph, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/368904643",
+  "place": 97391,
+  "snr": 34.6,
+  "candidates": 8
+ },
+ "yellow-wagtail": {
+  "latin": "Motacilla flava",
+  "licence": "cc-by-nc",
+  "attribution": "(c) awillmott95, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/370277038",
+  "place": 6857,
+  "snr": 29.8,
+  "candidates": 8
+ },
+ "little-ringed-plover": {
+  "latin": "Thinornis dubius",
+  "licence": "cc-by-nc",
+  "attribution": "(c) tamaszeke, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/168240352",
+  "place": 97391,
+  "snr": 27.5,
+  "candidates": 8
+ },
+ "spotted-flycatcher": {
+  "latin": "Muscicapa striata",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Beth King, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/395267140",
+  "place": 6857,
+  "snr": 21.8,
+  "candidates": 8
+ },
+ "lesser-spotted-woodpecker": {
+  "latin": "Dryobates minor",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Mike King, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/273668289",
+  "place": 6857,
+  "snr": 14.4,
+  "candidates": 8
+ },
+ "marsh-tit": {
+  "latin": "Poecile palustris",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Africa Gomez, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/381997359",
+  "place": 6857,
+  "snr": 18.4,
+  "candidates": 8
+ },
+ "tree-pipit": {
+  "latin": "Anthus trivialis",
+  "licence": "cc-by",
+  "attribution": "(c) Clare Edwards, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/367561048",
+  "place": 6857,
+  "snr": 28.9,
+  "candidates": 8
+ },
+ "redstart": {
+  "latin": "Phoenicurus phoenicurus",
+  "licence": "cc-by-nc",
+  "attribution": "(c) jdannyo, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/278530611",
+  "place": 6857,
+  "snr": 31.2,
+  "candidates": 8
+ },
+ "whinchat": {
+  "latin": "Saxicola rubetra",
+  "licence": "cc-by-nc",
+  "attribution": "(c) Anna Delesmillieres, some rights reserved (CC BY-NC)",
+  "url": "https://www.inaturalist.org/observations/250987084",
+  "place": 97391,
+  "snr": 45.5,
+  "candidates": 8
+ },
+ "nightjar": {
+  "latin": "Caprimulgus europaeus",
+  "licence": "cc-by",
+  "attribution": "(c) Ollie Davis, some rights reserved (CC BY)",
+  "url": "https://www.inaturalist.org/observations/179803634",
+  "place": 6857,
+  "snr": 21.0,
+  "candidates": 8
+ }
+}
