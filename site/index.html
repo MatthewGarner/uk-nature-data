@@ -107,6 +107,41 @@ header{grid-column:1/-1}
 .info{all:unset;cursor:pointer;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.4px solid var(--ink);border-radius:52% 48% 50% 50% / 48% 52% 48% 52%;font-family:var(--f-display);font-style:italic;font-size:20px;color:var(--ink);margin-left:auto}
 .info:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 @media (min-width:761px){.mo{display:none!important}}
+.pill{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:20px;padding:3px 14px;border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;color:var(--ink);justify-self:start;white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pill:focus-visible,#robin:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+/* your square */
+.me{display:grid;gap:4px;margin-top:6px;max-width:62ch}
+.me-why{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.15;color:var(--ink-soft)}
+.me-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:19px}
+.me-row input{font-family:var(--f-hand);font-size:20px;padding:2px 12px;border:1.5px solid var(--ink);border-radius:14px 18px 12px 20px / 18px 12px 20px 14px;background:transparent;color:var(--ink);width:15ch;min-height:36px;box-sizing:border-box}
+.me-row button{all:unset;cursor:pointer;border:1.5px solid var(--ink);border-radius:18px;padding:1px 12px;min-height:32px;display:inline-flex;align-items:center}
+.me-row .msg{color:var(--ink-soft)}
+.me-on{font-family:var(--f-hand);font-size:20px;color:var(--ink);margin-top:4px}.me-on b{font-family:var(--f-display);font-weight:400;font-size:21px;color:var(--loss)}
+.me-on button{all:unset;cursor:pointer;padding:0 8px;color:var(--ink-soft)}
+/* chapter sound */
+.snd{all:unset;cursor:pointer;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.4px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;font-size:17px;color:var(--ink)}
+.plate-h .snd{margin-left:auto}.plate-h .snd+.info{margin-left:0}
+@media (min-width:761px){.plate-h .snd{margin-left:2px;align-self:center}.me-row input{width:22ch}}
+.snd[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.snd:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#pcBtn{margin-top:12px}
+/* chapter dots + robin guide */
+#dots{position:fixed;right:max(4px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column}
+#dots button{all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center}
+#dots button::after{content:'';width:6px;height:6px;border-radius:50%;border:1.2px solid var(--ink-soft);opacity:.6;transition:all .25s}
+#dots button[aria-current="true"]::after{background:var(--ink);border-color:var(--ink);opacity:1;transform:scale(1.25)}
+#guide{position:fixed;right:max(1px,env(safe-area-inset-right,0px));top:0;z-index:31;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+#robin{all:unset;cursor:pointer;display:block;width:46px;filter:drop-shadow(0 1px 1px rgba(42,33,25,.25))}
+#robin img{display:block;width:46px;height:auto;transform:scaleX(-1)}
+#robin.hop img{animation:hop .55s ease-out}
+@keyframes hop{0%{transform:scaleX(-1) translateY(0)}35%{transform:scaleX(-1) translateY(-14px) rotate(-6deg)}70%{transform:scaleX(-1) translateY(1px)}100%{transform:scaleX(-1) translateY(0)}}
+#bubble{position:absolute;right:52px;top:-6px;width:min(270px,calc(100vw - 80px));background:var(--paper);border:1.5px solid var(--ink);border-radius:16px 12px 18px 14px / 12px 18px 14px 16px;padding:10px 14px 12px;display:grid;gap:8px;box-shadow:0 6px 20px rgba(42,33,25,.16)}
+#bubble[hidden]{display:none}
+#bubble p{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.15}
+#bubble .fine{font-size:16px;color:var(--ink-soft)}
+#bubble::after{content:'';position:absolute;right:-8px;top:18px;width:12px;height:12px;background:var(--paper);border-right:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#robin.hop img{animation:none}#guide{transition:none}}
 
 /* ---------- Phones: one screen per visualisation, swipe up for the next ---------- */
 @media (max-width:760px){
@@ -133,9 +168,12 @@ header{grid-column:1/-1}
   /* opening screen */
   .fhero{display:flex;gap:8px;align-items:stretch}
   .fhero header{order:0;gap:2px;margin:0}
+  .me-why{font-size:17px}.me{margin-top:4px}.me-row{font-size:18px}.me-row input{flex:1 1 10ch;width:auto}
+  .fhero .sc{display:none}
+  #robin,#robin img{width:32px}#bubble{right:40px}
   .fh-side{display:contents}
   .fh-side>.plate-h{order:1}
-  .fh-map{order:2;flex:1 1 0;min-height:300px;position:relative;display:block}
+  .fh-map{order:2;flex:1 1 0;min-height:250px;position:relative;display:block}
   .fh-map canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
   .fh-date{z-index:1;right:0}.fh-date .big{font-size:34px}.fh-date .hand{font-size:18px;max-width:14ch}
   .fh-side>.ctrl,.fh-side>input{order:3}
@@ -198,17 +236,12 @@ header{grid-column:1/-1}
   @media (max-width:350px){.fhero .pk .vig{display:none}#fplay,#fsong{padding:4px 9px}}
   /* small phones */
   @media (max-height:640px),(max-width:350px){
-    .sc,header .hand,.cue{display:none!important}
+    .sc,header .hand,.cue{display:none!important}.me-why{font-size:15px}
     h1{font-size:34px}h2{font-size:22px}
     .hint{font-size:16px}
     section,footer{padding-top:calc(env(safe-area-inset-top,0px) + 10px);gap:8px}
     .fill,.fh-map{min-height:240px}.dens{min-height:260px}
   }
-  /* chapter dots */
-  #dots{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column}
-  #dots button{all:unset;cursor:pointer;width:18px;height:17px;display:grid;place-items:center}
-  #dots button::after{content:'';width:6px;height:6px;border-radius:50%;border:1.2px solid var(--ink-soft);opacity:.6;transition:all .25s}
-  #dots button[aria-current="true"]::after{background:var(--ink);border-color:var(--ink);opacity:1;transform:scale(1.25)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -219,6 +252,9 @@ header{grid-column:1/-1}
   <div class="sc">Britain's birds &amp; wild plants · ten-kilometre squares · 1968 to 2025</div>
   <h1>The <i>Shifting</i> Field</h1>
   <div class="hand">Which birds have gained and lost ground in Britain, how many live near you, and what they sound like</div>
+  <form class="me" id="meForm"><p class="me-why"><span class="dt">Optional: add your postcode and every chart opens on your own 10 km square, with its birds, its dawn chorus and the day the Swallows reach it. It stays on this device.</span><span class="mo">Optional: add your postcode and every chart opens on your own square. It stays on this device.</span></p>
+    <span class="me-row"><input id="meIn" list="towns" placeholder="your postcode or town" autocomplete="off" aria-label="Your postcode or town"><button>go</button><span class="msg"></span></span></form>
+  <div class="me-on" id="meOn" hidden>Your square: <b id="meLab"></b> <button id="meClr" type="button" aria-label="Forget my square">✕</button></div>
 </header>
   <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
     <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
@@ -257,7 +293,7 @@ header{grid-column:1/-1}
   <div class="periods mo ptabs" data-for="dpager" role="group" aria-label="View"><button aria-pressed="true">map</button><button>your square</button></div>
   <div class="watch dens" id="dpager">
     <div class="fig"><canvas id="dmap" aria-label="Stippled map of Britain: more dots where the chosen bird is more numerous"></canvas></div>
-    <div class="scrub"><div class="focus" id="dsq"></div><canvas id="tally" aria-label="Tally marks for the most numerous birds in the chosen square"></canvas></div>
+    <div class="scrub"><div class="focus" id="dsq"></div><canvas id="tally" aria-label="Tally marks for the most numerous birds in the chosen square"></canvas><button class="pill" id="pcBtn" type="button">✉ save a postcard of this square</button></div>
   </div>
 </section>
 
@@ -321,7 +357,9 @@ header{grid-column:1/-1}
 
 <div id="scrim"></div>
 <div id="about" class="sheet mo" role="dialog" aria-label="How to read this"></div>
-<nav id="dots" class="mo" aria-label="Chapters"></nav>
+<nav id="dots" aria-label="Chapters"></nav>
+<div id="guide"><button id="robin" type="button" aria-label="What is about today, and sound settings" aria-expanded="false"><img src="ill/robin-cut.png" alt="" width="46" height="24"></button>
+  <div id="bubble" role="dialog" aria-label="Today" hidden><p id="today"></p><button class="pill" id="follow" type="button" aria-pressed="false">♪ let birdsong follow me</button><p class="fine">Each chapter has its own ♪ too. Nothing plays until you choose.</p></div></div>
 
 <footer>
   <p>Range centre = the average position of every 10 km square where the bird bred. Arrows run from 1968–72 to 2008–11. Birds that arrived from the Continent have an arrow from the sea. Both atlases record where a species was found, not how many there were, so a bird found everywhere in both periods, such as the blue tit or the wren, barely moves. Plant recording was much more thorough after 2000, which inflates plant gains.</p>
@@ -359,9 +397,35 @@ function wobLine(ctx,x1,y1,x2,y2,seed,w,col){
   ctx.globalAlpha=1}
 function arrowHead(ctx,x,y,ang,s,col){ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();
   ctx.moveTo(x-Math.cos(ang-0.45)*s,y-Math.sin(ang-0.45)*s);ctx.lineTo(x,y);ctx.lineTo(x-Math.cos(ang+0.45)*s,y-Math.sin(ang+0.45)*s);ctx.stroke()}
-function setup(cv,w,h){const d=devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+/* Ink that draws itself: a chart drawn before its chapter is on screen is recorded, then replayed stroke by stroke when the chapter arrives */
+const INK_ON=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&typeof Proxy!=='undefined';
+const QUERY=new Set(['measureText','getTransform','isPointInPath','isPointInStroke','getImageData','createLinearGradient','createRadialGradient','createPattern','getLineDash']);
+function recorder(real,cv){const ops=cv._ops=[];const segs=cv._segs=[{at:0,wash:false}];
+  return new Proxy(real,{get(t,p){if(p==='__wash')return ()=>segs.push({at:ops.length,wash:true});if(p==='__end')return ()=>segs.push({at:ops.length,wash:false});
+      const v=t[p];if(typeof v!=='function')return v;if(QUERY.has(p))return v.bind(t);return (...a)=>{ops.push([p,a])}},
+    set(t,p,v){t[p]=v;ops.push(['=',p,v]);return true}})}
+function inkPlay(cv){const ops=cv._ops;cv._ops=null;if(!ops||!ops.length){cv._ink='done';return}cv._ink='play';const x=cv.getContext('2d');
+  // washes (the pale land) get 30% of the time, everything else shares the rest by number of strokes
+  const segs=cv._segs.map((g,i,a)=>({...g,end:i+1<a.length?a[i+1].at:ops.length})).filter(g=>g.end>g.at);const nw=segs.filter(g=>g.wash).length,other=segs.filter(g=>!g.wash).reduce((a,g)=>a+g.end-g.at,0);
+  let acc=0;const plan=segs.map(g=>{const w=g.wash?(other?.3/nw:1/nw):(nw?.7:1)*(g.end-g.at)/(other||1);const r={...g,t0:acc,t1:acc+w};acc+=w;return r});
+  const D=Math.min(2600,1100+ops.length/25);let i=0;const t0=performance.now();
+  const step=now=>{if(cv._ink!=='play')return;let f=Math.min(1,(now-t0)/D);f=1-Math.pow(1-f,1.6);let target=ops.length;
+    if(f<1){const g=plan.find(g=>f<g.t1)||plan[plan.length-1];target=Math.round(g.at+(g.end-g.at)*Math.max(0,(f-g.t0)/(g.t1-g.t0||1)))}
+    for(;i<target;i++){const o=ops[i];if(o[0]==='=')x[o[1]]=o[2];else x[o[0]](...o[1])}
+    if(i<ops.length)requestAnimationFrame(step);else cv._ink='done'};requestAnimationFrame(step)}
+function inkFlush(){document.querySelectorAll('section.inked canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
+function setup(cv,w,h){const d=devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  if(!INK_ON||cv.closest('.fhero')){cv._ink='done';return x}
+  if(cv._ink==='play')cv._ink='done';
+  if(cv._ink==='done'&&cv.isConnected&&cv.closest('section.inked'))return x;
+  const sec=cv.closest('section');if(sec&&sec.classList.contains('inked')&&cv._ink!=='wait'){cv._ink='done';return x}
+  cv._ink='wait';if(!cv.isConnected)queueMicrotask(inkFlush);return recorder(x,cv)}
 function maskMap(o){const m=new Map();for(let i=0;i<o.c.length;i+=2)m.set(o.c[i],o.c[i+1]);return m}
-function drawLand(ctx,s,ox,oy,alpha){for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}}
+function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end();meRing(ctx,s,ox,oy)}
+/* your square, ringed on every map */
+let ME=null;
+function meRing(ctx,s,ox,oy){if(!ME||!cells[ME.i])return;const c=cells[ME.i];const r=Math.max(4.5,s*1.4);ctx.__end&&ctx.__end();
+  ctx.save();ctx.globalAlpha=1;ctx.strokeStyle=C.loss;ctx.lineWidth=Math.max(1.2,Math.min(2,s*.3));ctx.beginPath();ctx.arc(ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,r,0,7);ctx.stroke();ctx.restore()}
 function drawRecent(ctx,s,list){if(!list)return;ctx.fillStyle=C.ink;for(const i of list){const c=cells[i];if(!c)continue;ctx.beginPath();ctx.arc((c.e+.5)*s,(ROWS-c.n-.5)*s,Math.max(.7,s*.28),0,7);ctx.fill()}}
 function drawSpecies(ctx,s,ox,oy,m,mode){
   for(const c of cells){const v=m.get(c.i)||0;let col=null,a=.85;
@@ -423,7 +487,7 @@ function dir(dn,de){const a=(Math.atan2(de,dn)*180/Math.PI+360)%360;return ['nor
 /* ---------- Small range maps ---------- */
 function vignette(name,latin){const v=document.createElement('div');v.className='vig';
   const im=new Image();im.alt='';im.src='ill/'+slug(name)+'.jpg';im.onerror=()=>{im.remove();v.insertAdjacentHTML('beforeend',`<span class="ini">${name.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2)}</span>`)};v.appendChild(im);return v}
-function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode)}
+function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode);meRing(x,s,0,0);return x}
 function buildPlate(){const names=["Red Kite","Cetti's Warbler","Little Egret","Avocet","Marsh Harrier","Dartford Warbler","Buzzard","Nuthatch","Blue Tit","Wren","Cuckoo","Wood Warbler","Nightingale","Turtle Dove","Willow Tit","Corn Bunting","Corncrake","Hawfinch","Red-backed Shrike"];
   const pl=$('#plate');names.filter(n=>B[n]).forEach(n=>{const o=B[n];const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',`${n}: ${o.a} to ${o.b} squares. Show it redrawn for each atlas`);
     b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);
@@ -434,7 +498,7 @@ function buildPlants(){const order=["Ranunculus arvensis","Scandix pecten-veneri
     b.appendChild(vignette(o.v));const cv=document.createElement('canvas');b.appendChild(cv);
     b.insertAdjacentHTML('beforeend',`<span class="nm">${o.v}</span>`);const t=PT[o.s];
     if(t){const sl=document.createElement('canvas');sl.className='slope';sl.setAttribute('aria-label',`${o.v}: found in ${Math.round(t[0]*100)} of 100 suitable squares in ${t[4]}, ${Math.round(t[1]*100)} in ${t[5]}, corrected for recording effort`);b.appendChild(sl);slope(sl,t)}
-    pl.appendChild(b);mini(cv,o,'plant');if(RC[o.s]){drawRecent(cv.getContext('2d'),120/COLS,RC[o.s]);b.insertAdjacentHTML('beforeend',`<span class="ct now">● seen in ${RC[o.s].length.toLocaleString()} squares 2020–26</span>`)}})}
+    pl.appendChild(b);const mx=mini(cv,o,'plant');if(RC[o.s]){drawRecent(mx,120/COLS,RC[o.s]);meRing(mx,120/COLS,0,0);b.insertAdjacentHTML('beforeend',`<span class="ct now">● seen in ${RC[o.s].length.toLocaleString()} squares 2020–26</span>`)}})}
 function slope(cv,t){const w=120,h=86;const x=setup(cv,w,h);const g=4.6,r=1.45;
   [[0,t[0],t[4]],[1,t[1],t[5]]].forEach(([k,f,y])=>{const n=Math.round(f*100);const ox=k?66:6,oy=4;
     for(let d=0;d<100;d++){const cx=ox+(d%10)*g+2,cy=oy+Math.floor(d/10)*g+2;x.beginPath();x.arc(cx,cy,d<n?r:r*.8,0,7);
@@ -492,7 +556,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
   const c18=AR.arr.chiffchaff.GB[2018];if(c18&&(!SP.hi||SP.hi==='chiffchaff')){const px=X(c18[0]),py=Y(YS.indexOf(2018));x.strokeStyle=C.ink;x.lineWidth=1;
     wobLine(x,px+10,py+2,px+46,py+26,5,1.2,C.ink);x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='top';x.fillText('the cold March of 2018',px+50,py+18)}
   const f=AR.cetfit[SP.hi];const k=$('#akey');
-  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for each °C warmer spring`:'no link with British spring warmth'}</span><span style="color:var(--ink-soft)">typical arrival ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`}}
+  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for each °C warmer spring`:'no link with British spring warmth'}</span><span style="color:var(--ink-soft)">typical arrival ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`+(ME&&AR.band[ME.i]!=null?(()=>{const A=AR.arr[SP.hi][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);return v.length?`<span style="color:var(--loss)">reaches your square around ${fmt(median(v))}</span>`:''})():'')}}
 function median(a){a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function buildSprings(){picker($('#apick'),SPP.map(([k,n])=>[k,n]),SP.hi,v=>{SP.hi=v;drawSprings()});drawSprings()}
 
@@ -546,7 +610,7 @@ function showSquare(){const pg=$('#dpager');if(MOB.matches&&pg.scrollLeft<10)pg.
 function buildWinter(){const pl=$('#winter');['Blackcap','Chiffchaff','Firecrest','Stonechat'].forEach(n=>{const o=WI[n];const b=document.createElement('div');b.className='card';b.style.cursor='default';
     b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);const m=new Map();for(let i=0;i<o.w.length;i+=2)m.set(o.w[i],o.w[i+1]);
     let a=0,z=0;m.forEach(v=>{if(v&1)a++;if(v&2)z++});b.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="ct">${a.toLocaleString()} → ${z.toLocaleString()} winter squares</span>${RC[n]?`<span class="ct now">● ${RC[n].length.toLocaleString()} with winter sightings 2020–26</span>`:''}`);pl.appendChild(b);
-    const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n])})}
+    const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n]);meRing(x,s,0,0)})}
 
 /* ---------- Flower clock ---------- */
 let FC={hi:null,geom:[]};
@@ -719,7 +783,7 @@ function monthsOver(v,th){const per=MONTHS.map((_,m)=>{const ws=v.filter((_,w)=>
   const on=per.map(x=>x>=th);if(on.every(Boolean))return 'all year';const st=on.findIndex((x,i)=>x&&!on[(i+11)%12]);if(st<0)return null;let en=st;while(on[(en+1)%12]&&(en+1)%12!==st)en=(en+1)%12;
   return st===en?MONTHS[st]:`${MONTHS[st]} to ${MONTHS[en]}`}
 const BYS={sel:null};
-function birdCard(k){const n=(YR.find(r=>r[0]===k)||[])[1];const box=$('#bcard');box.innerHTML='';box.appendChild(plateImg(n));
+let FCUR=null;function birdCard(k){const n=(YR.find(r=>r[0]===k)||[])[1];const box=$('#bcard');box.innerHTML='';box.appendChild(plateImg(n));
   const sk=slugOf(n);const lat=sk&&NM[sk]?NM[sk].latin:'';const v=BY.typ[k];const pk=v.indexOf(Math.max(...v))+1;const rows=[];
   const mo=monthsOver(v,.5);if(mo)rows.push(['Here',mo]);rows.push(['Busiest',`around ${wkDate(pk)}`]);
   if(AR.arr[k]){const m=median(YRS.map(y=>AR.arr[k].GB[y]&&AR.arr[k].GB[y][0]).filter(x=>x!=null));rows.push(['Arrives',`${dateOf(m)} (typical, 2014–25)`])}
@@ -727,12 +791,16 @@ function birdCard(k){const n=(YR.find(r=>r[0]===k)||[])[1];const box=$('#bcard')
   if(BY.irr[k]){const e=Object.entries(BY.irr[k]).sort((a,b)=>b[1]-a[1])[0];rows.push(['Biggest winter',`${e[0]}: ×${(+e[1]).toFixed(1)} the usual number`])}
   if(B[n]){const [a,b]=sq(B[n]);rows.push(['Breeding squares',`${a.toLocaleString()} → ${b.toLocaleString()} (1968–72 → 2008–11)`])}
   const di=DN.spp.indexOf(n);if(di>=0){rows.push(['Birds per km²',`${DN.avg[di].toFixed(1)} in an average square (2007–09)`]);const t=DN.t10[n]&&DN.t10[n].UK;if(t)rows.push(['Since 2014',`${t[0]>0?'+':''}${Math.round(t[0])}% (UK Breeding Bird Survey)`])}
+  if(ME){const bits=[];if(B[n]){const v=maskMap(B[n]).get(ME.i)||0;bits.push(v&2?(v&1?'bred there in both atlases':'bred there in 2008–11, not 1968–72'):v&1?'bred there in 1968–72, not 2008–11':'not breeding there')}
+    if(di>=0&&DN.cells[ME.i])bits.push(`${(DN.cells[ME.i][di]*dfac(n,ME.i)).toFixed(1)} per km² about 2024`);if(AR.arr[k]&&AR.band[ME.i]!=null){const A=AR.arr[k][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);if(v.length)bits.push(`arrives around ${fmt(median(v))}`)}
+    if(bits.length)rows.push(['Your square',bits.join(' · ')])}
   const tr=sk&&TR[sk];if(tr)rows.push(['Weighs',`${Math.round(tr.Mass)} g · wing ${Math.round(tr['Wing.Length'])} mm`]);
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${lat}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
   if(sk&&CRED[sk]){const b=document.createElement('button');b.className='btn';b.textContent='♪ hear it';b.style.cssText='all:unset;cursor:pointer;font-family:var(--f-hand);font-size:21px;border:1.5px solid var(--ink);border-radius:18px;padding:1px 14px';b.onclick=async()=>{const bb=await buf(sk);if(bb){stopAll();playBuf(bb,{gain:.9})}};box.appendChild(b)}}
-function plantCard(f){const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
+function plantCard(f){FCUR=f;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
   if(f.fm&&f.fm[0])rows.push(['Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Most often found',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual'])}
   const o=P[f.t];if(o){let a=0,b=0;for(let i=1;i<o.c.length;i+=2){const v=o.c[i];if((v&1)||(v&2))a++;if(v&4)b++}rows.push(['Squares recorded',`${a.toLocaleString()} before 2000 · ${b.toLocaleString()} in 2000–19`])}
+  if(ME&&o){const v=maskMap(o).get(ME.i)||0;const seen=RC[f.t]&&RC[f.t].includes(ME.i);rows.push(['Your square',(v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there')+(seen?' · seen there 2020–26':'')])}
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${f.t}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
   if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant')}
   if(PT[f.t]){const sl=document.createElement('canvas');sl.className='slope';box.insertAdjacentHTML('beforeend','<div class="hand" style="font-size:17px">of 100 squares that suit it, found in:</div>');box.appendChild(sl);slope(sl,PT[f.t])}}
@@ -795,15 +863,103 @@ function buildPhone(){$('#scrim').onclick=closeSheet;addEventListener('keydown',
   // chapter dots
   const secs=[...document.querySelectorAll('section,footer')];const nav=$('#dots');
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label')||'Sources and credits');b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))}}),{threshold:.55});secs.forEach(s=>io.observe(s));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));robinTo(i);if(e.target.tagName==='SECTION')sndArrive(e.target);else sndArrive(null)}}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
+  // ink: each chapter's charts draw themselves the first time it comes into view
+  const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
+  document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
+  addEventListener('resize',()=>robinTo([...nav.children].findIndex(b=>b.getAttribute('aria-current')==='true')));
   addEventListener('scroll',()=>document.documentElement.classList.toggle('moved',scrollY>40),{passive:true});
   MOB.addEventListener&&MOB.addEventListener('change',()=>{closeSheet();dispatchEvent(new Event('resize'))})}
+function setMe(i,label,save){ME={i,label};if(save){try{localStorage.setItem('sf-me',JSON.stringify(ME))}catch(e){}}
+  $('#meForm').hidden=true;$('#meOn').hidden=false;$('#meLab').textContent=`${cells[i].h} · ${label}`;refreshMe();setSquare(i)}
+function clearMe(){ME=null;try{localStorage.removeItem('sf-me')}catch(e){}$('#meForm').hidden=false;$('#meOn').hidden=true;$('#meIn').value='';refreshMe();drawDens();drawCMap()}
+function refreshMe(){['#plateUp','#plateDown','#plateIntro','#plants','#winter'].forEach(q=>$(q).innerHTML='');buildChanges();buildPlants();buildWinter();
+  FL.s=0;drawSprings();if(BYS.sel)birdCard(BYS.sel);if(FCUR)plantCard(FCUR);todayLine()}
+function buildMe(){$('#meForm').addEventListener('submit',ev=>{ev.preventDefault();const inp=$('#meIn'),msg=$('#meForm .msg');const r=findPlace(inp.value);
+    if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
+    const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, which has no bird-number model`;return}msg.textContent='';setMe(i,r.what,true)});
+  $('#meClr').onclick=clearMe;
+  try{const m=JSON.parse(localStorage.getItem('sf-me')||'null');if(m&&cells[m.i]&&DN.cells[m.i])setMe(m.i,m.label,false)}catch(e){}}
+
+/* ---------- Sound that is chosen: one ♪ per chapter, and an opt-in that follows you ---------- */
+const SND={sec:null,follow:false,run:0,h:null,t:0,cur:null};
+const au=n=>{const k=slugOf(n);return k&&CRED[k]?k:null};
+function bedList(sec){const L=sec.getAttribute('aria-label');let names=[];
+  if(L==='Breeding range maps'){const g=sec.dataset.g||'up';names=[...sec.querySelectorAll(`.grp[data-g="${MOB.matches?g:'up'}"] .nm`)].map(e=>e.textContent.replace(' ♪',''))}
+  else if(L==='Bird numbers per square')names=[DS.sp];
+  else if(L==='Winter birds')names=['Blackcap','Chiffchaff','Firecrest','Stonechat'];
+  else if(L==='Plants')names=['Skylark','Corn Bunting','Yellowhammer','Grey Partridge'];
+  else if(L==='Bird year'){const wk=Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/6048e5)+1);const sel=(YR.find(r=>r[0]===BYS.sel)||[])[1];names=[sel,...YR.filter(([k])=>BY.typ[k][wk-1]>.4).map(r=>r[1])]}
+  else if(L==='Flowering year')names=['Blackbird','Song Thrush','Robin','Wren','Chaffinch'];
+  else if(L==='Spring arrivals'){const sel=(SPP.find(r=>r[0]===SP.hi)||[])[1];names=[sel,...SPP.map(r=>r[1])]}
+  return [...new Set(names.map(au).filter(Boolean))]}
+function sndKind(sec){return sec.classList.contains('fhero')?'flock':sec.getAttribute('aria-label')==='Dawn chorus of a square'?'chorus':'bed'}
+function sndSync(){document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',String(b.closest('section')===SND.sec)));
+  $('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';
+  $('#follow').setAttribute('aria-pressed',String(SND.follow));$('#follow').textContent=SND.follow?'♪ birdsong follows you: on':'♪ let birdsong follow me'}
+function sndStop(){SND.run++;clearTimeout(SND.t);if(SND.h){try{SND.h.src.stop()}catch(e){}SND.h=null}
+  if(FL.soundOn){FL.soundOn=false;flockSound()}if(CH.on)stopChorus();SND.sec=null;sndSync()}
+function sndStart(sec){sndStop();actx();SND.sec=sec;const k=sndKind(sec);
+  if(k==='flock'){FL.soundOn=true;flockSound()}
+  else if(k==='chorus')playChorus();
+  else{const run=SND.run;let i=0;const next=async()=>{if(SND.run!==run)return;const list=bedList(sec);if(!list.length)return;const b=await buf(list[i++%list.length]);if(!b||SND.run!==run)return;
+      const h=playBuf(b,{gain:.42,dur:Math.min(b.duration,6+Math.random()*4),fadeIn:.8,fadeOut:1.4});SND.h=h;h.src.addEventListener('ended',()=>{if(SND.run===run)SND.t=setTimeout(next,1200+Math.random()*2600)})};next()}
+  sndSync()}
+function sndToggle(sec){SND.sec===sec?sndStop():sndStart(sec)}
+function sndArrive(sec){SND.cur=sec;if(!sec){if(SND.sec)sndStop();return}if(SND.follow){if(SND.sec!==sec)sndStart(sec)}else if(SND.sec&&SND.sec!==sec)sndStop()}
+function buildSound(){document.querySelectorAll('section').forEach(sec=>{const k=sndKind(sec);if(k!=='bed'||!bedList(sec).length)return;const head=sec.querySelector('.plate-h');
+    const b=document.createElement('button');b.className='snd';b.type='button';b.textContent='♪';b.setAttribute('aria-label','Play this chapter\'s birdsong');b.setAttribute('aria-pressed','false');b.onclick=()=>sndToggle(sec);
+    head.querySelector('h2').after(b)});
+  $('#fsong').onclick=()=>sndToggle($('.fhero'));$('#cplay').onclick=()=>CH.on?sndStop():sndStart($('section[aria-label="Dawn chorus of a square"]'));
+  $('#follow').onclick=()=>{SND.follow=!SND.follow;if(SND.follow&&SND.cur)sndStart(SND.cur);else if(!SND.follow)sndStop();sndSync()}}
+
+/* ---------- The robin: today's line, and the sound opt-in ---------- */
+function todayLine(){const now=new Date();const day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);const wk=Math.min(52,Math.floor(day/7)+1);const out=[];
+  const pl=n=>/s$/.test(n)?n:n+'s';const here=YR.filter(([k])=>BY.typ[k][wk-1]>.55).map(r=>pl(r[1]));if(here.length)out.push(`${here.slice(0,3).join(', ').replace(/, ([^,]*)$/,' and $1')} are here.`);
+  const arr=SPP.map(([k,n])=>({n,d:median(YRS.map(y=>AR.arr[k].GB[y]&&AR.arr[k].GB[y][0]).filter(v=>v!=null))})).sort((a,b)=>a.d-b.d);
+  const nx=arr.find(a=>a.d>day)||arr[0];const wks=Math.round(((nx.d-day+365)%365)/7);
+  const gone=YR.filter(([k])=>BY.dep[k]!=null&&BY.dep[k]*7<day&&BY.typ[k][wk-1]<.1).map(([k,n])=>({n,w:Math.round((day-BY.dep[k]*7)/7)})).sort((a,b)=>a.w-b.w)[0];
+  if(gone&&gone.w<20)out.push(`The ${pl(gone.n)} left ${gone.w} week${gone.w===1?'':'s'} ago.`);
+  out.push(wks<=1?`The first ${nx.n} is due this week.`:`The first ${nx.n} is due in about ${wks} weeks.`);
+  if(ME&&AR.band[ME.i]!=null){const A=AR.arr.swallow[BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);if(v.length)out.push(`Swallows usually reach ${cells[ME.i].h} around ${fmt(median(v))}.`)}
+  $('#today').textContent=out.join(' ')}
+function buildRobin(){const r=$('#robin'),bub=$('#bubble');todayLine();
+  r.onclick=()=>{const open=bub.hidden;bub.hidden=!open;r.setAttribute('aria-expanded',String(open))};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bub.hidden=true;r.setAttribute('aria-expanded','false')}});
+  document.addEventListener('click',e=>{if(!bub.hidden&&!e.target.closest('#guide')){bub.hidden=true;r.setAttribute('aria-expanded','false')}})}
+function robinTo(i){const d=$('#dots').children[i];if(!d)return;const r=d.getBoundingClientRect();const g=$('#guide');const y=r.top+r.height/2-30;
+  if(g._y!==undefined&&Math.abs(g._y-y)>2){const rb=$('#robin');rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}g._y=y;g.style.transform=`translate(${MOB.matches?-2:-14}px,${Math.round(y+(MOB.matches?10:0))}px)`}
+
+/* ---------- A postcard of a square ---------- */
+async function postcard(){const i=DS.sq;const c=cells[i];const v=DN.cells[i];if(!v)return;await (document.fonts?document.fonts.ready:Promise.resolve());
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const F=getComputedStyle(document.body);const fd=F.getPropertyValue('--f-display'),fh=hand(),fs=F.getPropertyValue('--f-sc');
+  x.fillStyle=C.paper;x.fillRect(0,0,W,H);for(let k=0;k<9000;k++){x.fillStyle=`rgba(90,70,45,${rnd(k)*.05})`;x.fillRect(rnd(k*3.1)*W,rnd(k*7.7)*H,1.5,1.5)}
+  x.strokeStyle=C.ink;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.lineWidth=.8;x.strokeRect(52,52,W-104,H-104);
+  const rows=DN.spp.map((n,k)=>({n,v:v[k]*dfac(n,i)})).sort((p,q)=>q.v-p.v);const top=rows[0].n;
+  const im=await new Promise(res=>{const m=new Image();m.onload=()=>res(m);m.onerror=()=>res(null);m.src='ill/'+slug(top)+'.jpg'});
+  x.fillStyle=C.ink;x.textBaseline='alphabetic';x.font=`30px ${fs}`;x.fillText('THE SHIFTING FIELD · A POSTCARD FROM',100,130);
+  x.font=`104px ${fd}`;x.fillText(c.h,100,250);if(ME&&ME.i===i){x.font=`42px ${fh}`;x.fillStyle=C.soft;x.fillText(`your square · ${ME.label}`,104,320)}
+  const PX=W-225,PY=310,PR=128;if(im){x.save();x.beginPath();x.arc(PX,PY,PR,0,7);x.clip();const sc=Math.max(2*PR/im.width,2*PR/im.height);x.globalCompositeOperation='multiply';x.drawImage(im,PX-im.width*sc/2,PY-im.height*sc/2,im.width*sc,im.height*sc);x.restore();
+    x.globalCompositeOperation='source-over';x.strokeStyle=C.ink;x.lineWidth=2.5;x.beginPath();x.arc(PX,PY,PR,0,7);x.stroke();x.fillStyle=C.soft;x.font=`28px ${fh}`;x.textAlign='center';x.fillText(top,PX,PY+PR+38);x.textAlign='left'}
+  x.fillStyle=C.soft;x.font=`34px ${fh}`;x.fillText(`its commonest bird: the ${top}`,100,ME&&ME.i===i?372:320);
+  x.fillStyle=C.ink;x.font=`40px ${fh}`;x.fillText('Birds per km², about 2024',100,500);const unit=[1,2,5,10,20].find(u=>rows[0].v/u<=60)||50;
+  rows.slice(0,8).forEach((r,j)=>{const y=560+j*50;x.font=`36px ${fh}`;x.textAlign='right';x.fillStyle=C.ink;x.fillText(r.n,380,y+12);x.textAlign='left';let px=405;x.strokeStyle=C.ink;x.lineWidth=2.2;
+    for(let m=0;m<Math.round(r.v/unit)&&px<W-120;m++){if(m%5<4){const jx=(rnd(j*31+m)-.5)*3;x.beginPath();x.moveTo(px+jx,y-14);x.lineTo(px-jx,y+16);x.stroke();px+=10}else{x.beginPath();x.moveTo(px-40,y+10);x.lineTo(px+2,y-10);x.stroke();px+=16}}});
+  x.fillStyle=C.soft;x.font=`28px ${fh}`;x.fillText(`one stroke = ${unit} birds per km²`,405,990);
+  const lost=[],gained=[];for(const n in B){const m=maskMap(B[n]).get(i)||0;if((m&1)&&!(m&2))lost.push(n);if((m&2)&&!(m&1))gained.push(n)}
+  const wrap=(t,y,col)=>{x.fillStyle=col;x.font=`36px ${fh}`;let line='';for(const w of t.split(' ')){const tt=line?line+' '+w:w;if(x.measureText(tt).width>W-200){x.fillText(line,100,y);y+=42;line=w}else line=tt}x.fillText(line,100,y);return y+58};
+  const lst=(a)=>a.length?a.slice(0,7).join(', ')+(a.length>7?` and ${a.length-7} more`:''):'none';
+  let yy=wrap(`Bred here in 1968–72, gone by 2008–11: ${lst(lost)}`,1040,C.loss);wrap(`New since then: ${lst(gained)}`,yy,C.gain);
+  x.fillStyle=C.soft;x.font=`26px ${fh}`;x.fillText('Birds per km²: BTO modelled densities 2007–09, scaled by BBS trends · bred here: BTO/BWI/SOC atlases · uk-nature-data.vercel.app',100,1280,W-200);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`shifting-field-${c.h}.png`;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&MOB.matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`A postcard from ${c.h}`});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function boot(){
   const [g,b,p,c,pt,ar,dn,wi,fw,cl,by]=await Promise.all(['grid.json','birds.json','plants.json','cent.json','ptrend.json','arrive.json','dens.json','winter.json','flowers.json','cetlong.json','birdyear.json'].map(f=>fetch(f).then(r=>r.json())));PT=pt;AR=ar;DN=dn;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);BY=by;
   [NM,CRED,TR,PLACES,BN,PN,RC]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildPhone();
+  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildPhone();buildSound();buildRobin();buildMe();$('#pcBtn').onclick=postcard;
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawChorus();drawTally()});
 }
