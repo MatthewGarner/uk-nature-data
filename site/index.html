@@ -254,6 +254,35 @@ header{grid-column:1/-1}
 .sheet .x{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;width:36px;height:36px;display:grid;place-items:center;font-size:22px;color:var(--ink-soft)}
 .side .sub h2{font-size:22px}
 .soft{color:var(--ink-soft);font-size:.85em}
+/* comebacks */
+.kk i{width:9px;height:9px}
+#kside .plate-img{width:min(140px,16vh);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);background:var(--paper-2)}
+#kside .plate-img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.2) contrast(1.05)}
+#kside h3{font-family:var(--f-display);font-weight:400;font-size:30px;margin:0;line-height:1}
+#kside .big{font-family:var(--f-display);font-size:24px}
+#kside .big small{font-family:var(--f-hand);font-size:16px;color:var(--ink-soft)}
+#kside canvas{display:block}
+#kside ul{list-style:none;margin:0;padding:0;font-family:var(--f-hand);font-size:17px;line-height:1.3;color:var(--ink-soft)}
+#kside li b{font-weight:400;color:var(--ink)}
+#kside .who{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft);margin:0}
+@media (min-width:761px){
+  .kb{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(280px,340px);flex:1 1 0;min-height:0;gap:40px;align-items:stretch}
+  .kb>.fig{position:relative;min-height:0}
+  .kb>.fig canvas{position:absolute;left:auto;right:max(0px,calc(50% - 480px));top:0;transform:none}
+  #kside{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;justify-content:center}
+  #kside>*{flex:none}
+}
+@media (max-width:760px){
+  .kb{display:flex!important;flex-direction:column;align-items:stretch;flex:1 1 0;min-height:0;gap:6px}
+  #kpick{flex:1 1 auto;min-width:0}
+  .kb>.fig{flex:1 1 0;min-height:220px;position:relative}
+  .kb>.fig canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+  #kside{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+  #kside .plate-img,#kside ul,#kside .who{display:none}
+  #kside h3{font-size:22px;grid-column:1/-1}
+  #kside .big{font-size:18px}
+}
+
 @media (max-width:760px){.ringwrap .fill,section[aria-label="Spring arrivals"] .fill{flex:none;min-height:0;position:static}.ringwrap .fill>canvas,section[aria-label="Spring arrivals"] .fill>canvas{position:static;transform:none}}
 footer details summary{cursor:pointer;font-family:var(--f-hand);font-size:20px;color:var(--ink)}
 footer details p{margin:8px 0 0}
@@ -448,6 +477,13 @@ footer details p{margin:8px 0 0}
 </section>
 
 
+<section aria-label="Comebacks">
+  <div class="plate-h"><h2>Comebacks</h2><span class="hand">Six animals that were lost from Britain or nearly so, now spreading again. Each blob is a 10 km square with at least one record on GBIF in that decade, coloured by the decade it was first recorded: dark ink 1990s, then 2000s, 2010s and green for 2020–26. ✚ marks where people released them, with the years; ○ marks where they came back on their own or turned up from unknown origins. Records include passing birds as well as breeding ones, and far more people record wildlife now than in the 1990s, so read this as where each animal has been seen, not where it lives. Every square in Britain had some bird records in each decade, so the spread is not just more squares being visited. The method and sources are in METHODS.md (K1).</span></div>
+  <p class="hint"><span class="dt">10 km squares with a record · </span>first seen <span class="mk kk"><i style="background:#3b2a1c"></i><span class="dt">19</span>90s <i style="background:#8a6a44"></i><span class="dt">20</span>00s <i style="background:#8fae8c"></i><span class="dt">20</span>10s <i style="background:#2f7a6a"></i><span class="dt">20</span>20s</span> · ✚ released<span class="dt"> · ○ came back alone</span></p>
+  <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button></div></div>
+  <div class="watch kb"><div class="fig fill"><canvas id="kmap" aria-label="Map of Britain showing where the chosen animal has been recorded in each decade since 1990, with release sites marked"></canvas></div><div class="side" id="kside" aria-live="polite"></div></div>
+</section>
+
 
 <div id="scrim"></div>
 <div id="about" class="sheet" role="dialog" aria-label="How to read this"></div>
@@ -516,6 +552,35 @@ function setup(cv,w,h){const d=devicePixelRatio||1;cv.style.width=w+'px';cv.styl
   if(cv._ink==='done'&&cv.isConnected&&cv.closest('section.inked'))return x;
   const sec=cv.closest('section');if(sec&&sec.classList.contains('inked')&&cv._ink!=='wait'){cv._ink='done';return x}
   cv._ink='wait';if(!cv.isConnected)queueMicrotask(inkFlush);return recorder(x,cv)}
+/* ---------- Comebacks ---------- */
+let KD=null,KB={sp:'White Stork',upto:3,timer:null};
+const KPL=()=>MOB.matches?'▶ play':'▶ watch them spread';
+const KCOL=['#3b2a1c','#8a6a44','#8fae8c','#2f7a6a'],KDEC=['1990s','2000s','2010s','2020s'];
+const KWHO={'Red Kite':'Down to a few pairs in mid Wales by the 1980s; released in England and Scotland from 1989.','White-tailed Eagle':'Gone from Britain by 1918; released in Scotland from 1975 and on the Isle of Wight from 2019.','Crane':'Gone for 400 years; a few came back to the Norfolk Broads by themselves in 1979.','White Stork':'Last bred here in 1416; released in Sussex from 2019, and wild chicks fledged in 2020.','Beaver':'Hunted out by the 1500s; back on Scottish and Devon rivers since the 2000s.','Pine Marten':'Clung on in the Scottish Highlands; moved to Wales and England since 2015.'};
+function kFirst(m){let k=0;while(k<4&&!(m>>k&1))k++;return k}
+function drawKb(){const cv=$('#kmap');if(!cv||!KD)return;kSide();const box=cv.parentElement;const s=Math.min(box.clientWidth/COLS,(box.clientHeight||600)/ROWS);const W=s*COLS,H=s*ROWS;const x=setup(cv,W,H);
+  drawLand(x,s,0,0,.55);const o=KD.sp[KB.sp];const L=[];for(let i=0;i<o.c.length;i+=2)L.push([o.c[i],kFirst(o.c[i+1])]);L.sort((a,b)=>a[1]-b[1]);
+  for(const [ci,k] of L){if(k>KB.upto)continue;const c=cells[ci];blob(x,(c.e+.5)*s,(ROWS-c.n-.5)*s,s*.5,ci+11,KCOL[k],k===3?.8:.88)}
+  const fs=Math.max(13,Math.min(17,s*2.6));x.font=`${fs}px ${hand()}`;x.textBaseline='middle';
+  const used=[];const r=Math.max(5,Math.min(9,s*1.3));
+  for(const [lab,e,n,yr,kd] of o.rel){const px=e*s,py=(ROWS-n)*s;
+    for(const w of [4,2]){x.lineWidth=w;x.strokeStyle=w===4?C.paper:C.loss;x.lineCap='round';
+      if(kd==='r'){x.beginPath();x.moveTo(px-r,py+.5);x.lineTo(px+r,py-.5);x.moveTo(px+.5,py-r);x.lineTo(px-.5,py+r);x.stroke()}else{x.beginPath();x.arc(px,py,r*.8,0,7);x.stroke()}}
+    if(s>=3.2){const t=`${lab} ${yr}`;const tw=x.measureText(t).width+6;let lx=px+r+4;if(lx+tw>W)lx=px-r-4-tw;let ly=py;
+      for(let k=0;k<12&&used.some(u=>Math.abs(u[1]-ly)<fs*1.15&&lx<u[0]+u[2]&&u[0]<lx+tw);k++)ly+=(k%2?-1:1)*fs*1.2*(k+1);
+      used.push([lx,ly,tw]);if(ly!==py){x.strokeStyle=C.loss;x.lineWidth=.8;x.beginPath();x.moveTo(px,py);x.lineTo(lx<px?lx+tw:lx,ly);x.stroke()}
+      x.fillStyle='rgba(242,236,223,.88)';x.fillRect(lx,ly-fs*.6,tw,fs*1.2);x.fillStyle=C.loss;x.textAlign='left';x.fillText(t,lx+3,ly)}}
+  meRing(x,s,0,0)}
+function kSide(){const o=KD.sp[KB.sp];const box=$('#kside');const a=o.n[0],b=o.n[3];
+  box.innerHTML='';box.appendChild(plateImg(KB.sp));
+  box.insertAdjacentHTML('beforeend',`<h3>${KB.sp}</h3><div class="big">${a.toLocaleString()} → ${b.toLocaleString()} <small>squares, 1990s → 2020s</small></div>`);
+  const cv=document.createElement('canvas');box.appendChild(cv);const W=MOB.matches?170:220,H=MOB.matches?44:70;const x=setup(cv,W,H);const mx=Math.max(...o.n,1);const bw=W/4;
+  o.n.forEach((v,k)=>{const h=(H-16)*v/mx;const on=k<=KB.upto;x.globalAlpha=on?1:.25;x.fillStyle=KCOL[k];x.beginPath();x.moveTo(k*bw+6,H-14);x.lineTo(k*bw+6+(rnd(k)-.5),H-14-h);x.lineTo(k*bw+bw-6,H-14-h+(rnd(k+9)-.5));x.lineTo(k*bw+bw-6,H-14);x.fill();
+    x.globalAlpha=1;x.fillStyle=C.soft;x.font=`12px ${hand()}`;x.textAlign='center';x.fillText("'"+KDEC[k].slice(2,4),k*bw+bw/2,H-3)});
+  box.insertAdjacentHTML('beforeend',`<p class="who">${KWHO[KB.sp]||''}</p><ul>${o.rel.map(([l,,,y,k])=>`<li>${k==='r'?'✚':'○'} <b>${l}</b> ${y}</li>`).join('')}</ul>`)}
+function kPlay(){const b=$('#kplay');if(KB.timer){clearInterval(KB.timer);KB.timer=null;KB.upto=3;b.textContent=KPL();drawKb();return}
+  KB.upto=0;b.textContent='❚❚ '+KDEC[0];drawKb();KB.timer=setInterval(()=>{KB.upto++;if(KB.upto>3){clearInterval(KB.timer);KB.timer=null;KB.upto=3;b.textContent=KPL();return}b.textContent='❚❚ '+KDEC[KB.upto];drawKb()},2200)}
+function buildKb(){if(!KD||!KD.sp)return;picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;drawKb()});$('#kplay').onclick=kPlay;$('#kplay').textContent=KPL();drawKb()}
 function maskMap(o){const m=new Map();for(let i=0;i<o.c.length;i+=2)m.set(o.c[i],o.c[i+1]);return m}
 function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end();meRing(ctx,s,ox,oy)}
 /* your square, ringed on every map */
@@ -987,6 +1052,7 @@ function bedList(sec){const L=sec.getAttribute('aria-label');let names=[];
   else if(L==='Plants')names=['Skylark','Corn Bunting','Yellowhammer','Grey Partridge'];
   else if(L==='Bird year'){const wk=Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/6048e5)+1);const sel=(YR.find(r=>r[0]===BYS.sel)||[])[1];names=[sel,...YR.filter(([k])=>BY.typ[k][wk-1]>.4).map(r=>r[1])]}
   else if(L==='Flowering year')names=['Blackbird','Song Thrush','Robin','Wren','Chaffinch'];
+  else if(L==='Comebacks')names=[KB.sp];
   else if(L==='Spring arrivals'){const sel=(SPP.find(r=>r[0]===SP.hi)||[])[1];names=[sel,...SPP.map(r=>r[1])]}
   return [...new Set(names.map(au).filter(Boolean))]}
 function sndKind(sec){return sec.classList.contains('fhero')?'flock':sec.getAttribute('aria-label')==='Dawn chorus of a square'?'chorus':'bed'}
@@ -1052,11 +1118,11 @@ async function postcard(){const i=DS.sq;const c=cells[i];const v=DN.cells[i];if(
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function boot(){
   const [g,b,p,c,pt,ar,dn,wi,fw,cl,by]=await Promise.all(['grid.json','birds.json','plants.json','cent.json','ptrend.json','arrive.json','dens.json','winter.json','flowers.json','cetlong.json','birdyear.json'].map(f=>fetch(f).then(r=>r.json())));PT=pt;AR=ar;DN=dn;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);BY=by;
-  [NM,CRED,TR,PLACES,BN,PN,RC]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
+  [NM,CRED,TR,PLACES,BN,PN,RC,KD]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json','comebacks.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildPhone();buildSound();buildRobin();buildMe();$('#pcBtn').onclick=postcard;
-  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();FL.s=0},150)});
+  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildKb();buildPhone();buildSound();buildRobin();buildMe();$('#pcBtn').onclick=postcard;
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawChorus();drawTally()});
 }
 boot().catch(e=>{document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The map data did not load. Reload the page to try again.</p>');console.error(e)});

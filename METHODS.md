@@ -417,6 +417,32 @@ No new data. These reuse figures already described above, for one 10 km square.
 - **Postcard.** Birds per km² about 2024 are the same values as the tally (M8). "Bred here in 1968–72, gone by 2008–11" and "New since then" list every species in the atlas data with that pattern in the square, including introduced and escaped birds, which is why a few odd names such as Harris's Hawk appear.
 - **Ink that draws itself.** Drawing order only; nothing about the figures changes.
 
+## K1. Comebacks (v14)
+
+**Question.** Where have six animals that were lost from Britain, or nearly lost, been seen in each decade since 1990, and where were they released?
+
+**Species.** Red Kite, White-tailed Eagle, Common Crane, White Stork, Eurasian Beaver and Pine Marten (GBIF backbone keys 5229168, 2480449, 2474950, 2481912, 4409131, 5218878).
+
+**Records.** GBIF occurrence density map tiles (`api.gbif.org/v2/map/occurrence/density`, zoom 6, EPSG:3857, 512-pixel tiles), `country=GB`, one request per tile per decade: 1990–99, 2000–09, 2010–19 and 2020–26. These tiles cover all GBIF datasets and record types (NBN Atlas partners, iRecord, iNaturalist, eBird, Birda, Observation.org and others). At zoom 6 a pixel is about 0.4 km across at British latitudes. Each pixel's centre is converted to OSGB (EPSG:27700) and placed in the site's 10 km square. A square counts for a decade if it holds one or more records. Script: `scripts/comebacks.py`; packed for the site by `scripts/comebacks_export.py`.
+
+**What the map shows.** Each square is coloured by the first decade it has a record. "268 → 2,081" is the number of squares with a record in the 1990s and in 2020–26. The bars show the squares per decade.
+
+**Checks and limits.**
+- **Effort.** Recording has grown hugely: GBIF bird records in Britain rose from about 4 million (1990s) to 21 million (2010s). The number of 10 km squares with any bird record barely changed (2,739 in the 1990s, 2,804 in the 2010s), and the same holds for mammals (2,720 in the 1990s). So new squares are not explained by new places being visited. Busier squares are more likely to catch a passing animal, though, so growth in the most recent decade is partly more watching.
+- **Passing birds.** One record is enough, so the maps include birds flying through. White Storks in particular were seen as wanderers, many probably from the continent or from captivity, long before the Sussex releases. Read the maps as where each animal has been seen, not where it breeds.
+- **Sensitive species.** Some providers blur or withhold exact places for rare breeders (cranes and eagles especially), so their maps can show fewer squares than the animals use.
+- **Places.** A pixel centre can fall in the next square when a record is within about 0.2 km of a square edge.
+
+**Release sites.** These were entered by hand from the projects' own accounts, with approximate places (sites shown as a region where the project keeps them private):
+- Red Kite: Natural England (2020) for the Chilterns (1990–94), Northamptonshire (1995), Yorkshire (1999), the Derwent valley (2004) and Grizedale (2010). The Scottish Raptor Study Group gives the Black Isle (1989–94), near Doune (1996–2001), Laurieston (2001–05) and Aberdeen (2007–09).
+- White-tailed Eagle: Roy Dennis Wildlife Foundation for Rum (1975–85), the east of Scotland (2007–12) and the Isle of Wight (2019 onwards). The 1993–98 Scottish phase is not marked because the source names no site.
+- Crane: the Norfolk Broads (1979) were a natural return, shown as ○. The Great Crane Project released birds on the Somerset Levels (2010–14).
+- White Stork: the White Stork Project, with releases at Knepp (2019 onwards) and Wadhurst Park (first birds 2018).
+- Beaver: Knapdale (2009–14, the Scottish Beaver Trial). The River Tay and River Otter populations are of unknown origin and shown as ○. The 2025 licence for wild release in England is not marked, because no release site is confirmed in the source.
+- Pine Marten: Devil's Bridge, mid Wales (2015–18, Vincent Wildlife Trust); the Forest of Dean (2019, Forestry England); Dartmoor (2024, Two Moors Pine Marten Project).
+
+**Plates.** Lilford, *Coloured Figures of the Birds of the British Islands* (1885–97), for eagle, crane and stork; Thorburn, *British Mammals* (1920–21; Thorburn died in 1935), for Pine Marten; Schreber, *Die Säugthiere* (plates from 1774), for Beaver. All are from Internet Archive scans and listed in `site/ill/_sources.json`. Script: `scripts/ill_comebacks.py`.
+
 ## How to rerun everything
 
 ```
@@ -438,6 +464,8 @@ python3 -I scripts/spectro.py RAW/audio SKETCH/spec.json
 python3 -I scripts/avonet.py RAW/avonet/AVONET1.xlsx SKETCH/traits.json
 python3 -I scripts/radar.py RAW/radar SKETCH/radar.json
 python3 -I scripts/names.py SKETCH
+python3 -I scripts/comebacks.py site/grid.json WORK/comebacks_raw.json   # ~880 map tiles, a few minutes
+python3 -I scripts/comebacks_export.py WORK/comebacks_raw.json site/comebacks.json
 python3 -I scripts/fetch_audio_best.py RAW/audio2      # cleanest of up to 8 clips per species, about an hour
 python3 -I scripts/geo.py RAW/geo SITE                  # postcode sectors, districts, towns -> 10 km squares
 ```
