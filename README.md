@@ -6,6 +6,8 @@ A static data-visualisation site on how Britain's birds and plants have shifted:
 - `METHODS.md` describes the sources, definitions and caveats behind every figure.
 - `scripts/` holds the Python used to fetch the raw data and produce the site JSON. Raw data is not included; the sources are listed in `METHODS.md`.
 
+The page loads `birds.min.json` and `dens.min.json`, lossless packed copies of `birds.json` and `dens.json` (the readable originals stay in the repo). After changing either original, run `python3 scripts/pack.py`. Round vignettes use the small copies in `ill/t/`; after adding an illustration, run `python3 scripts/thumbs.py`.
+
 To preview locally: `cd site && python3 -m http.server`.
 
 ## Licences
