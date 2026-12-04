@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>The Shifting Field</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap">
 <style>
 /* Layout: a field naturalist's notebook. One large inked map with drawn arrows, then a plate of small maps, then a map that redraws itself period by period. Deliberately one paper theme. */
@@ -530,7 +530,7 @@ footer details p{margin:8px 0 0}
 <div id="about" class="sheet" role="dialog" aria-label="How to read this"></div>
 <div id="sp" class="sppage" role="dialog" aria-modal="true" aria-label="About this bird"></div>
 <nav id="dots" aria-label="Chapters"></nav>
-<div id="guide"><button id="robin" type="button" aria-label="What is about today, and sound settings" aria-expanded="false"><img src="ill/robin-cut.png" alt="" width="46" height="24"></button>
+<div id="guide"><button id="robin" type="button" aria-label="What is about today, and sound settings" aria-expanded="false"><img src="ill/robin-cut-sm.png" alt="" width="46" height="24"></button>
   <div id="bubble" role="dialog" aria-label="Today" hidden><p id="today"></p><button class="pill" id="follow" type="button" aria-pressed="false">♪ let birdsong follow me</button><p class="fine">Each chapter has its own ♪ too. Nothing plays until you choose.</p></div></div>
 
 <footer>
@@ -552,10 +552,10 @@ const MOB=matchMedia('(max-width:760px)');
 const iw=el=>{const c=getComputedStyle(el);return el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)};
 /* compact picker: a drawn dropdown with the bird's picture beside it */
 function picker(box,items,sel,onChange){box.innerHTML='';const lab=document.createElement('label');lab.className='pk';
-  const v=document.createElement('span');v.className='vig';const im=new Image();im.alt='';im.onerror=()=>{im.style.visibility='hidden'};v.appendChild(im);
+  const v=document.createElement('span');v.className='vig';const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};v.appendChild(im);
   const s=document.createElement('select');s.setAttribute('aria-label',box.getAttribute('aria-label')||'Choose');let h='',g0;
   items.forEach(([val,label,g])=>{if(g!==g0){if(g0)h+='</optgroup>';if(g)h+=`<optgroup label="${g}">`;g0=g}h+=`<option value="${val}">${label}</option>`});if(g0)h+='</optgroup>';s.innerHTML=h;s.value=String(sel);
-  const pic=()=>{const it=items.find(i=>String(i[0])===s.value);im.style.visibility='';im.src='ill/'+slug(it[1])+'.jpg'};pic();
+  const pic=()=>{const it=items.find(i=>String(i[0])===s.value);im.style.visibility='';im.src='ill/t/'+slug(it[1])+'.jpg'};pic();
   s.onchange=()=>{pic();onChange(s.value)};lab.append(v,s);box.appendChild(lab);return s}
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'');
 function rnd(seed){let x=Math.sin(seed*999.13)*43758.5453;return x-Math.floor(x)}
@@ -689,7 +689,7 @@ function dir(dn,de){const a=(Math.atan2(de,dn)*180/Math.PI+360)%360;return ['nor
 
 /* ---------- Small range maps ---------- */
 function vignette(name,latin){const v=document.createElement('div');v.className='vig';
-  const im=new Image();im.alt='';im.src='ill/'+slug(name)+'.jpg';im.onerror=()=>{im.remove();v.insertAdjacentHTML('beforeend',`<span class="ini">${name.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2)}</span>`)};v.appendChild(im);return v}
+  const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src='ill/t/'+slug(name)+'.jpg';im.onerror=()=>{im.remove();v.insertAdjacentHTML('beforeend',`<span class="ini">${name.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2)}</span>`)};v.appendChild(im);return v}
 function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode);meRing(x,s,0,0);return x}
 function buildPlate(){const names=["Red Kite","Cetti's Warbler","Little Egret","Avocet","Marsh Harrier","Dartford Warbler","Buzzard","Nuthatch","Blue Tit","Wren","Cuckoo","Wood Warbler","Nightingale","Turtle Dove","Willow Tit","Corn Bunting","Corncrake","Hawfinch","Red-backed Shrike"];
   const pl=$('#plate');names.filter(n=>B[n]).forEach(n=>{const o=B[n];const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',`${n}: ${o.a} to ${o.b} squares. Show it redrawn for each atlas`);
@@ -980,7 +980,7 @@ function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer vis
 /* ---------- Species cards for the bird rings and the flower clock ---------- */
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const wkDate=w=>dateOf((w-1)*7+4);
-function plateImg(name){const d=document.createElement('div');d.className='plate-img';const im=new Image();im.alt=name;im.src='ill/'+slug(name)+'.jpg';
+function plateImg(name){const d=document.createElement('div');d.className='plate-img';const im=new Image();im.alt=name;im.loading='lazy';im.decoding='async';im.src='ill/'+slug(name)+'.jpg';
   im.onerror=()=>d.remove();d.appendChild(im);return d}
 function monthsOver(v,th){const per=MONTHS.map((_,m)=>{const ws=v.filter((_,w)=>Math.min(11,Math.floor(w*12/52))===m);return ws.reduce((a,b)=>a+b,0)/ws.length});
   const on=per.map(x=>x>=th);if(on.every(Boolean))return 'all year';const st=on.findIndex((x,i)=>x&&!on[(i+11)%12]);if(st<0)return null;let en=st;while(on[(en+1)%12]&&(en+1)%12!==st)en=(en+1)%12;
@@ -1039,8 +1039,8 @@ function findPlace(q){q=q.trim();if(!q)return null;const pc=q.toUpperCase().repl
   if(PLACES.dist[pc]!=null)return {i:PLACES.dist[pc],what:pc};
   const t=Object.keys(PLACES.town).find(n=>n.toLowerCase()===q.toLowerCase())||Object.keys(PLACES.town).find(n=>n.toLowerCase().startsWith(q.toLowerCase()));
   if(t)return {i:PLACES.town[t],what:t};return null}
-function buildFind(){const dl=$('#towns');dl.innerHTML=Object.keys(PLACES.town).slice(0,1500).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');
-  document.querySelectorAll('[data-find]').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();const inp=f.querySelector('input'),msg=f.querySelector('.msg');const r=findPlace(inp.value);
+function buildFind(){const dl=$('#towns');placesReady().then(()=>{dl.innerHTML=Object.keys(PLACES.town).slice(0,1500).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')});
+  document.querySelectorAll('[data-find]').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();const inp=f.querySelector('input'),msg=f.querySelector('.msg');await placesReady();const r=findPlace(inp.value);
     if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, which has no bird-number model`;return}
     msg.textContent=`${r.what} → ${cells[i].h}`;setSquare(i)}))}
@@ -1079,7 +1079,7 @@ function setMe(i,label,save){ME={i,label};if(save){try{localStorage.setItem('sf-
 function clearMe(){ME=null;try{localStorage.removeItem('sf-me')}catch(e){}$('#meForm').hidden=false;$('#meOn').hidden=true;$('#meIn').value='';refreshMe();drawDens();drawCMap()}
 function refreshMe(){['#plateUp','#plateDown','#plateIntro','#plants','#winter'].forEach(q=>$(q).innerHTML='');buildChanges();buildPlants();buildWinter();
   FL.s=0;drawSprings();if(BYS.sel)birdCard(BYS.sel);if(FCUR)plantCard(FCUR);todayLine()}
-function buildMe(){$('#meForm').addEventListener('submit',ev=>{ev.preventDefault();const inp=$('#meIn'),msg=$('#meForm .msg');const r=findPlace(inp.value);
+function buildMe(){$('#meForm').addEventListener('submit',async ev=>{ev.preventDefault();const inp=$('#meIn'),msg=$('#meForm .msg');await placesReady();const r=findPlace(inp.value);
     if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, which has no bird-number model`;return}msg.textContent='';setMe(i,r.what,true)});
   $('#meClr').onclick=clearMe;
@@ -1242,12 +1242,27 @@ function buildSpecies(){$('#scrim').addEventListener('click',closeSpecies);addEv
   const sp=$('#sp');let y0=null;sp.addEventListener('touchstart',e=>{y0=sp.scrollTop<=0?e.touches[0].clientY:null},{passive:true});sp.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSpecies();y0=null},{passive:true});
   document.querySelectorAll('.pick').forEach(box=>{const s=box.querySelector('select');if(!s)return;const get=()=>{const o=s.selectedOptions[0];return o?slugOf(o.textContent):null};const upd=spGo(box,get);s.addEventListener('change',()=>upd&&upd())});
   const hs=location.hash.match(/^#bird=([a-z-]+)$/);if(hs&&NM[hs[1]])openSpecies(hs[1])}
+/* Loading: every file is requested at once; the first screen (a year of one bird) is drawn as soon as its own
+   small files arrive, and the other chapters are built one at a time after it, letting the page paint in between. */
+const J=f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()});
+let placesP=null;const placesReady=()=>placesP||(placesP=J('places.json').then(d=>(PLACES=d)).catch(()=>(PLACES={sec:{},dist:{},town:{}})));
+function unpackBirds(a){const A='0123456789abcdefghijklmnopqrstuv';return a.map(o=>{const c=[],m=o.m;for(let i=0;i<m.length;i++){const ch=m.charCodeAt(i);if(ch!==48)c.push(i,A.indexOf(m[i]))}const r={...o,c};delete r.m;return r})}
+function unpackDens(d){const cs={};d.ids.forEach((id,j)=>{cs[id]=d.v.map(col=>col[j]/10)});const r={...d,cells:cs};delete r.ids;delete r.v;return r}
+const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function boot(){
-  const [g,b,p,c,pt,ar,dn,wi,fw,cl,by]=await Promise.all(['grid.json','birds.json','plants.json','cent.json','ptrend.json','arrive.json','dens.json','winter.json','flowers.json','cetlong.json','birdyear.json'].map(f=>fetch(f).then(r=>r.json())));PT=pt;AR=ar;DN=dn;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);BY=by;
-  [NM,CRED,TR,PLACES,BN,PN,RC,KD]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json','comebacks.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
-  cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);
+  const opt=f=>J(f).catch(()=>({}));
+  // the first screen's own files go first, so they are not sharing a slow connection with the rest
+  const first=Promise.all([J('grid.json'),J('dens.min.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
+  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
+    ...['names','credits','bbsnow','plantnow','recent','comebacks'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
+  const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
+  cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
+  buildFlock();performance.mark('sf-first');await nextFrame();
+  const [b,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd]=await after;
+  PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildKb();buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;
+  for(const f of [buildChanges,buildPlants,buildSprings,buildDens,buildWinter,buildClock,drawStripes,drawYear,drawWax,buildChorus,buildFind,buildCards,buildKb]){f();await nextFrame()}
+  buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;performance.mark('sf-built');
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawChorus();drawTally()});
 }
