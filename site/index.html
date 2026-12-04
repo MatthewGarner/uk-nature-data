@@ -367,6 +367,47 @@ footer details p{margin:8px 0 0}
   #winter>.card{zoom:1.2}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- One page per bird ---------- */
+.sppage{position:fixed;z-index:41;background:var(--paper);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .3s,transform .38s cubic-bezier(.2,.8,.2,1);
+  left:50%;top:50%;width:min(760px,94vw);max-height:94vh;transform:translate(-50%,-47%);border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;padding:22px 26px;box-shadow:0 14px 40px rgba(42,33,25,.22);
+  display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;align-content:start}
+.sppage.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.sppage>*{min-width:0}
+.sppage .x{all:unset;cursor:pointer;position:absolute;top:10px;right:14px;width:36px;height:36px;display:grid;place-items:center;font-size:22px;color:var(--ink-soft)}
+.sp-head{grid-column:1/-1;display:flex;gap:14px;align-items:center;margin-right:44px}
+.sp-head .wt span{white-space:nowrap}
+.sp-head .plate-img{flex:0 0 auto;width:84px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);background:var(--paper-2)}
+.sp-head .plate-img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.2) contrast(1.05)}
+.sp-head h3{font-family:var(--f-display);font-weight:400;font-size:34px;margin:0;line-height:1}
+.sp-head .lat{font-style:italic;color:var(--ink-soft);font-size:16px}
+.sp-head .wt{margin-left:auto;display:grid;justify-items:center;gap:0}
+.sppage .pan{display:grid;gap:2px;align-content:start;justify-items:start}
+.sppage .pan>.t{font-family:var(--f-sc);letter-spacing:.05em;color:var(--ink-soft);font-size:14px}
+.sppage .pan>.k{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft);line-height:1.05}
+.sppage .pan>.k i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 6px;vertical-align:1px}
+.sppage .song{grid-column:1/-1}
+.sppage .song .row{display:flex;gap:10px;align-items:center;width:100%}
+.sppage .song canvas{flex:0 0 auto}
+.sppage .song button{all:unset;cursor:pointer;flex:0 0 auto;font-family:var(--f-hand);font-size:21px;border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;padding:1px 12px}
+.sppage .song button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sppage .me{grid-column:1/-1;font-family:var(--f-hand);font-size:19px;line-height:1.1;color:var(--ink)}
+.sppage .me b{font-weight:400;color:var(--loss)}
+.sppage .cr{grid-column:1/-1;font-size:13px;color:var(--ink-soft);font-style:italic}
+.spgo{all:unset;cursor:pointer;flex:0 0 auto;font-family:var(--f-hand);font-size:19px;line-height:1;color:var(--ink);border:1.5px solid var(--ink);border-radius:14px 18px 12px 20px / 18px 12px 20px 14px;padding:3px 10px;white-space:nowrap}
+.spgo:focus-visible,.sppage button:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.pick{display:flex;align-items:center;gap:8px}
+@media (max-width:760px){
+  .sppage{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;height:100svh;height:100dvh;transform:translateY(105%);border-radius:0;border:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(14px + env(safe-area-inset-bottom,0px));gap:8px 14px;grid-template-columns:1fr 1fr}
+  .sppage.open{transform:none}
+  .sp-head .plate-img{width:min(68px,10vh)}
+  .sp-head h3{font-size:27px}
+  .sp-head .lat{font-size:14px}
+  .sppage .pan>.k{font-size:15px}
+  .sppage .pan>.t{font-size:12.5px}
+  .sppage .me{font-size:16.5px}
+  .sppage .cr{font-size:11.5px}
+  .spgo{font-size:17px;padding:3px 8px}
+}
 </style>
 
 <div class="wrap">
@@ -487,6 +528,7 @@ footer details p{margin:8px 0 0}
 
 <div id="scrim"></div>
 <div id="about" class="sheet" role="dialog" aria-label="How to read this"></div>
+<div id="sp" class="sppage" role="dialog" aria-modal="true" aria-label="About this bird"></div>
 <nav id="dots" aria-label="Chapters"></nav>
 <div id="guide"><button id="robin" type="button" aria-label="What is about today, and sound settings" aria-expanded="false"><img src="ill/robin-cut.png" alt="" width="46" height="24"></button>
   <div id="bubble" role="dialog" aria-label="Today" hidden><p id="today"></p><button class="pill" id="follow" type="button" aria-pressed="false">♪ let birdsong follow me</button><p class="fine">Each chapter has its own ♪ too. Nothing plays until you choose.</p></div></div>
@@ -495,8 +537,8 @@ footer details p{margin:8px 0 0}
   <div class="plate-h"><h2>Where this comes from</h2></div>
   <p class="hint">Bird atlases from the BTO, BirdWatch Ireland and SOC · the BSBI Plant Atlas · BTO bird densities and the Breeding Bird Survey · eBird, Birda, iNaturalist and iRecord via GBIF · Met Office Central England Temperature · AVONET · plates from Naumann and Thomé (Internet Archive) · recordings from iNaturalist. Every figure's method is in METHODS.md.</p>
   <details><summary>How the figures are made</summary><p>Both atlases record where a species was found, not how many there were, so a bird found everywhere in both periods, such as the Blue Tit or the Wren, barely changes on the maps. Plant recording was much more thorough after 2000, which inflates plant gains.</p>
-  <p>Arrival day = the day a species' share of all eBird records in that band reaches half its settled May level, which corrects for the growth in eBird use. Records before 2014 behave differently and are left out; 2026 will be added once eBird passes it to GBIF. Plant pictures are public-domain plates from Thomé's Flora von Deutschland (1885), and bird pictures from Naumann's Naturgeschichte der Vögel Mitteleuropas (1896–1905), both from Internet Archive scans. 2026 arrivals use Birda sightings (CC-BY-NC); 2026 flowering and recent squares use iNaturalist and iRecord; recent bird trends use the UK Breeding Bird Survey 2025 report (BTO/JNCC/RSPB). Every step and check is written up in METHODS.md beside the code.</p></details>
-  <details><summary>Data citations and licences</summary><p>Data: Gillings et al. (2019), BTO bird atlases 1968–2011, CC-BY-NC 4.0 · Stroh et al. (2023), BSBI Plant Atlas 2020 (incl. seasonal apparency), CC-BY 4.0 · Massimino, BTO (2023), modelled 1 km bird densities 2007–09, CC-BY-NC 4.0; BBS population trends 2025, OGL v3. The BTO/JNCC/RSPB Breeding Bird Survey is a partnership jointly funded by the BTO, RSPB and JNCC, with fieldwork conducted by volunteers · eBird Observation Dataset via GBIF, Cornell Lab of Ornithology, CC-BY 4.0 · Met Office Hadley Centre Central England Temperature, OGL v3. · AVONET bird traits, Tobias et al. (2022), CC-BY 4.0 · bird recordings from iNaturalist observers under the licences listed below. Prototype, November 2026.</p></details>
+  <p>Arrival day = the day a species' share of all eBird records in that band reaches half its settled May level, which corrects for the growth in eBird use. Records before 2014 behave differently and are left out; 2026 will be added once eBird passes it to GBIF. Plant pictures are public-domain plates from Thomé's Flora von Deutschland (1885), and bird pictures from Naumann's Naturgeschichte der Vögel Mitteleuropas (1896–1905), both from Internet Archive scans. 2026 arrivals use Birda sightings (CC-BY-NC); 2026 flowering and recent squares use iNaturalist and iRecord; recent bird trends use the UK Breeding Bird Survey 2025 report (BTO/JNCC/RSPB). Each bird's page adds Defra's long-term UK breeding trends from 1970. Every step and check is written up in METHODS.md beside the code.</p></details>
+  <details><summary>Data citations and licences</summary><p>Data: Gillings et al. (2019), BTO bird atlases 1968–2011, CC-BY-NC 4.0 · Stroh et al. (2023), BSBI Plant Atlas 2020 (incl. seasonal apparency), CC-BY 4.0 · Massimino, BTO (2023), modelled 1 km bird densities 2007–09, CC-BY-NC 4.0; BBS population trends 2025, OGL v3. Defra, Wild bird populations in the UK and England, 1970 to 2025 (RSPB, BTO, WWT, JNCC), OGL v3. The BTO/JNCC/RSPB Breeding Bird Survey is a partnership jointly funded by the BTO, RSPB and JNCC, with fieldwork conducted by volunteers · eBird Observation Dataset via GBIF, Cornell Lab of Ornithology, CC-BY 4.0 · Met Office Hadley Centre Central England Temperature, OGL v3. · AVONET bird traits, Tobias et al. (2022), CC-BY 4.0 · bird recordings from iNaturalist observers under the licences listed below. Prototype, November 2026.</p></details>
   <details><summary>Recording credits</summary><p id="credits" style="font-size:14px"></p></details>
 </footer>
 </div>
@@ -547,7 +589,7 @@ function inkPlay(cv){const ops=cv._ops;cv._ops=null;if(!ops||!ops.length){cv._in
     if(i<ops.length)requestAnimationFrame(step);else cv._ink='done'};requestAnimationFrame(step)}
 function inkFlush(){document.querySelectorAll('section.inked canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
 function setup(cv,w,h){const d=devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
-  if(!INK_ON||cv.closest('.fhero')){cv._ink='done';return x}
+  if(!INK_ON||cv._noink||cv.closest('.fhero')){cv._ink='done';return x}
   if(cv._ink==='play')cv._ink='done';
   if(cv._ink==='done'&&cv.isConnected&&cv.closest('section.inked'))return x;
   const sec=cv.closest('section');if(sec&&sec.classList.contains('inked')&&cv._ink!=='wait'){cv._ink='done';return x}
@@ -957,6 +999,7 @@ let FCUR=null;function birdCard(k){const n=(YR.find(r=>r[0]===k)||[])[1];const b
     if(bits.length)rows.push(['Your square',bits.join(' · ')])}
   const tr=sk&&TR[sk];if(tr)rows.push(['Weighs',`${Math.round(tr.Mass)} g · wing ${Math.round(tr['Wing.Length'])} mm`]);
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${lat}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
+  if(sk){const g=document.createElement('button');g.className='spgo';g.textContent='about this bird →';g.onclick=()=>openSpecies(sk);box.appendChild(g)}
   if(sk&&CRED[sk]){const b=document.createElement('button');b.className='btn';b.textContent='♪ hear it';b.style.cssText='all:unset;cursor:pointer;font-family:var(--f-hand);font-size:21px;border:1.5px solid var(--ink);border-radius:18px;padding:1px 14px';b.onclick=async()=>{const bb=await buf(sk);if(bb){stopAll();playBuf(bb,{gain:.9})}};box.appendChild(b)}}
 function plantCard(f){FCUR=f;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
   if(f.fm&&f.fm[0])rows.push(['Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Most often found',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual'])}
@@ -1116,12 +1159,95 @@ async function postcard(){const i=DS.sq;const c=cells[i];const v=DN.cells[i];if(
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`shifting-field-${c.h}.png`;const file=new File([blob],name,{type:'image/png'});
   if(navigator.canShare&&MOB.matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`A postcard from ${c.h}`});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* ---------- One page per bird (METHODS SP) ---------- */
+let SPX=null;const INK={};
+const spName=k=>NM[k]&&NM[k].name;
+const byKey=k=>k.replace(/-/g,'_');
+// a small drawn bird, facing right, about s px long; f<1 inks only that share of it
+function birdMark(x,cx,cy,s,col,f,seed){x.save();x.translate(cx,cy);x.scale(s/20,s/20);
+  const path=()=>{x.beginPath();x.moveTo(-9,1);x.quadraticCurveTo(-6,-5,1,-4);x.quadraticCurveTo(4,-8,7.5,-6);x.lineTo(10,-5.2);x.lineTo(7.6,-4.2);x.quadraticCurveTo(8,1,3,4.5);x.quadraticCurveTo(-3,6,-7,3);x.lineTo(-11,4.5);x.closePath()};
+  path();x.lineWidth=1.1;x.strokeStyle=col;x.globalAlpha=.75;x.stroke();x.globalAlpha=1;
+  if(f>0){x.save();x.beginPath();x.rect(-12,-10,24*Math.min(1,f),20);x.clip();path();x.fillStyle=col;x.fill();x.restore()}
+  x.restore()}
+// long-run numbers: one row per year; the biggest year has 20 birds and the rest are in proportion
+function spNumbers(k,n){const L=SPX[k]&&SPX[k].lt,b=BN[n];if(!L&&!b)return null;
+  const pts=[];if(L)pts.push([L[0],1/(1+L[2]/100)]);
+  if(b){if(b['95']&&(!L||L[0]<1993))pts.push([1995,1/(1+b['95'][0]/100)]);if(b['14'])pts.push([2014,1/(1+b['14'][0]/100)])}
+  if(!pts.length)return null;pts.push([2024,1]);const mx=Math.max(...pts.map(p=>p[1]));return pts.map(([y,v])=>[y,20*v/mx])}
+function drawNumbers(cv,rows,w){const per=10,cell=Math.min(15,(w-40)/per),lh=cell*.9,gap=6;const lines=rows.map(r=>Math.max(1,Math.ceil(r[1]/per-1e-9)));
+  const h=lines.reduce((a,l)=>a+l*lh+gap,0)+2;const x=setup(cv,w,h);let y=lh*.6;const first=rows[0][1],last=rows[rows.length-1][1];
+  const end=last>first*1.25?C.gain:last<first*.8?C.loss:C.ink;
+  rows.forEach(([yr,v],i)=>{x.fillStyle=C.soft;x.font=`15px ${hand()}`;x.textBaseline='middle';x.fillText(String(yr),0,y);
+    const col=i===rows.length-1?end:C.ink;let left=v;for(let j=0;j<Math.max(per*lines[i],0);j++){const f=Math.max(0,Math.min(1,left));left-=1;
+      if(f<=0&&j>0)break;const cx=40+(j%per)*cell+cell/2,cy=y+Math.floor(j/per)*lh;
+      if(f<=0){x.fillStyle=col;x.beginPath();x.arc(cx-cell*.3,cy+1,.9,0,7);x.fill();continue}
+      birdMark(x,cx,cy,cell*.95,col,f<.12?.12:f,j)}
+    y+=lines[i]*lh+gap});
+  return h}
+function spMap(cv,o,w){const s=w/COLS;const x=setup(cv,w,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),'bird');meRing(x,s,0,0)}
+// weight against £1 coins (8.75 g each), stacks of up to ten
+function drawCoins(cv,g){const n=Math.max(1,Math.round(g/8.75)),stacks=Math.ceil(n/10);const cw=MOB.matches?12:17,ch=MOB.matches?2.6:3.2;const w=Math.max(46,stacks*(cw+3)+4),h=10*ch+14;const x=setup(cv,w,h);
+  for(let s=0;s<stacks;s++){const k=Math.min(10,n-s*10);for(let j=0;j<k;j++){const cx=4+s*(cw+3)+cw/2,cy=h-6-j*ch;x.beginPath();x.ellipse(cx,cy,cw/2,cw/5.5,0,0,7);x.fillStyle='#d8c79a';x.fill();x.lineWidth=.9;x.strokeStyle=C.ink;x.stroke()}}}
+// the bird's own song, drawn as ink from its recording: time runs left to right, pitch rises upwards
+function drawInk(cv,d,w,at){const h=Math.round(MOB.matches?Math.min(110,Math.max(64,innerHeight-600)):Math.min(78,Math.max(54,w*.16)));const x=setup(cv,w,h);const cols=d.q.length/d.b,cw=w/cols,bh=h/d.b;
+  for(let c=0;c<cols;c++)for(let j=0;j<d.b;j++){const v=+d.q[c*d.b+j];if(!v)continue;const r=(.25+v*.16)*Math.min(cw,bh)*1.25;
+    x.globalAlpha=.25+v*.17;blob(x,(c+.5)*cw,h-(j+.5)*bh,r,c*31+j,at!=null&&(c+.5)/cols<=at?C.loss:C.ink,.25+v*.17)}
+  x.globalAlpha=1;if(at!=null){x.strokeStyle=C.loss;x.lineWidth=1;x.beginPath();x.moveTo(at*w,0);x.lineTo(at*w,h);x.stroke()}
+  const hz=d.hz||[1000,10000],kz=v=>v>=1000?`${v/1000} kHz`:`${v} Hz`;x.fillStyle=C.soft;x.font=`13px ${hand()}`;x.textBaseline='top';x.fillText(kz(hz[1]),2,1);x.textBaseline='bottom';x.fillText(kz(hz[0]),2,h-1)}
+// when it is here: the share of birdwatchers' lists with it, week by week (Y), for the 13 migrants and winter visitors
+function drawYearStrip(cv,v,w){const h=34;const x=setup(cv,w,h);const bw=w/52;x.fillStyle=C.ink;
+  for(let i=0;i<52;i++){const t=v[i];if(t<.08)continue;x.globalAlpha=.35+.6*t;const hh=4+t*16;x.fillRect(i*bw+.5,12-hh/2+5,bw-1,hh)}x.globalAlpha=1;
+  x.fillStyle=C.soft;x.font=`13px ${hand()}`;x.textBaseline='bottom';['J','F','M','A','M','J','J','A','S','O','N','D'].forEach((m,i)=>x.fillText(m,i*w/12+2,h))}
+async function openSpecies(k){const n=spName(k);if(!n)return;const box=$('#sp');
+  if(!SPX)SPX=await fetch('spp.json').then(r=>r.json()).catch(()=>({}));
+  stopAll();box.innerHTML='';const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=closeSpecies;box.appendChild(x);
+  const head=document.createElement('div');head.className='sp-head';box.appendChild(head);const pi=plateImg(n);if(pi)head.appendChild(pi);
+  head.insertAdjacentHTML('beforeend',`<div><h3>${n}</h3><div class="lat">${NM[k].latin||''}</div></div>`);
+  const tr=TR[k];if(tr&&tr.Mass){const wt=document.createElement('div');wt.className='wt';const cv=document.createElement('canvas');wt.appendChild(cv);drawCoins(cv,tr.Mass);
+    const nc=Math.max(1,Math.round(tr.Mass/8.75));wt.insertAdjacentHTML('beforeend',`<span class="hand" style="font-size:15px">weighs ${nc} × £1</span>`);cv.setAttribute('aria-label',`Weighs about ${Math.round(tr.Mass)} g, as much as ${nc} pound coins`);head.appendChild(wt)}
+  const pan=(t,cls)=>{const p=document.createElement('div');p.className='pan'+(cls?' '+cls:'');p.innerHTML=`<span class="t">${t}</span>`;box.appendChild(p);return p};
+  const yk=byKey(k),yr=!!(BY&&BY.typ[yk]);const mob=MOB.matches;const colW=Math.floor((box.clientWidth-(mob?32+14:52+26))/2);
+  // map then and now
+  if(B[n]){const p=pan('Where it bred');const cv=document.createElement('canvas');p.appendChild(cv);const vh=innerHeight;const w=Math.min(colW,mob?Math.max(96,(vh-(yr?470:400))*COLS/ROWS):Math.max(110,(vh*.94-(yr?470:410))*COLS/ROWS));spMap(cv,B[n],w);
+    const [a,b]=sq(B[n]);cv.setAttribute('aria-label',`Breeding map: ${a} squares in 1968–72, ${b} in 2008–11`);
+    p.insertAdjacentHTML('beforeend',`<span class="k"><i style="background:var(--stay)"></i>both<i style="background:var(--gain)"></i>new<i style="background:var(--loss)"></i>gone<br>1968–72 → 2008–11</span>`)}
+  // numbers since 1970
+  const rows=spNumbers(k,n);if(rows){const p=pan('How many breed in the UK');const cv=document.createElement('canvas');p.appendChild(cv);drawNumbers(cv,rows,colW);
+    const f=rows[rows.length-1][1]/rows[0][1];cv.setAttribute('aria-label',`UK breeding numbers: for every 100 in ${rows[0][0]} there were ${Math.round(f*100)} in 2024`);
+    p.insertAdjacentHTML('beforeend',`<span class="k">${rows[0][0]}: ${Math.round(rows[0][1])} birds · 2024: <b style="font-weight:400;color:${f>1.25?'var(--gain)':f<.8?'var(--loss)':'var(--ink)'}">${rows[rows.length-1][1]<1?'less than one':Math.round(rows[rows.length-1][1])}</b><br>UK breeding numbers, in proportion</span>`)}
+  else{const p=pan('How many breed in the UK');p.insertAdjacentHTML('beforeend',`<span class="k">Too few breed in the UK for the yearly count${B[n]?`; it bred in ${sq(B[n])[1].toLocaleString()} squares in 2008–11`:''}.</span>`)}
+  // its year
+  if(yr){const p=pan('When it is here','song');const cv=document.createElement('canvas');p.appendChild(cv);drawYearStrip(cv,BY.typ[yk],box.clientWidth-(mob?32:52));cv.setAttribute('aria-label',`Weeks of the year it is reported in Britain`)}
+  // its song
+  if(CRED[k]){const p=pan('Its song, drawn','song');const row=document.createElement('div');row.className='row';p.appendChild(row);const cv=document.createElement('canvas');row.appendChild(cv);
+    const bt=document.createElement('button');bt.textContent='♪ play';bt.setAttribute('aria-pressed','false');bt.setAttribute('aria-label',`Play the ${n}'s song`);row.appendChild(bt);
+    const W=box.clientWidth-(mob?32:52)-90;const d=INK[k]||(INK[k]=await fetch('ink/'+k+'.json').then(r=>r.json()).catch(()=>null));
+    if(d){drawInk(cv,d,W,null);cv.setAttribute('aria-label',`The ${n}'s song drawn as ink: time left to right, pitch upwards`)}else cv.remove();
+    let raf=0;bt.onclick=async()=>{if(bt.getAttribute('aria-pressed')==='true'){stopAll();cancelAnimationFrame(raf);bt.setAttribute('aria-pressed','false');bt.textContent='♪ play';d&&drawInk(cv,d,W,null);return}
+      const bb=await buf(k);if(!bb)return;stopAll();const dur=Math.min(bb.duration,d?d.t:bb.duration);const hnd=playBuf(bb,{gain:.9,dur});bt.setAttribute('aria-pressed','true');bt.textContent='■ stop';
+      const tick=()=>{cv._noink=true;const t=(actx().currentTime-hnd.t0)/(d?d.t:dur);if(t>=1||!LIVE.has(hnd)){bt.setAttribute('aria-pressed','false');bt.textContent='♪ play';d&&drawInk(cv,d,W,null);return}d&&drawInk(cv,d,W,Math.max(0,t));raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+    p.insertAdjacentHTML('beforeend',`<span class="k">higher notes sit higher · sound only if you tap</span>`)}
+  // your square
+  if(ME){const bits=[];if(B[n]){const v=maskMap(B[n]).get(ME.i)||0;bits.push(v&2?(v&1?'bred there in both atlases':'<b>new</b> there since 1968–72'):v&1?'<b>gone</b> from there since 1968–72':'not breeding there')}
+    const di=DN.spp.indexOf(n);if(di>=0&&DN.cells[ME.i])bits.push(`about ${(DN.cells[ME.i][di]*dfac(n,ME.i)).toFixed(1)} birds per km²`);
+    if(AR.arr[yk]&&AR.band[ME.i]!=null){const A=AR.arr[yk][BANDS[+AR.band[ME.i]]];const v=A?YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null):[];if(v.length)bits.push(`usually arrives ${fmt(median(v))}`)}
+    if(bits.length)box.insertAdjacentHTML('beforeend',`<div class="me">In ${cells[ME.i].h}: ${bits.join(' · ')}</div>`)}
+  const cr=CRED[k];box.insertAdjacentHTML('beforeend',`<div class="cr">BTO/BWI/SOC atlases · BTO/JNCC/RSPB Breeding Bird Survey and Defra bird statistics${SPX[k]&&SPX[k].lt?` from ${SPX[k].lt[0]}`:''} to 2024 · AVONET${cr?` · recording: ${cr.attribution.replace(/</g,'&lt;')}`:''}</div>`);
+  box.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden';box.scrollTop=0;x.focus({preventScroll:true});box.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
+function closeSpecies(){const b=$('#sp');if(!b.classList.contains('open'))return;b.classList.remove('open');stopAll();if(!SHEET){$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}}
+// a small "about this bird" button beside any bird picker
+function spGo(box,get){if(box.querySelector('.spgo'))return;const b=document.createElement('button');b.className='spgo';b.type='button';b.innerHTML='<span class="dt">about this bird →</span><span class="mo">more →</span>';
+  const upd=()=>{const k=get();b.hidden=!k||!NM[k];b.setAttribute('aria-label',k&&NM[k]?`About the ${NM[k].name}`:'About this bird')};upd();b.onclick=()=>{const k=get();if(k)openSpecies(k)};box.appendChild(b);return upd}
+function buildSpecies(){$('#scrim').addEventListener('click',closeSpecies);addEventListener('keydown',e=>{if(e.key==='Escape')closeSpecies()});
+  const sp=$('#sp');let y0=null;sp.addEventListener('touchstart',e=>{y0=sp.scrollTop<=0?e.touches[0].clientY:null},{passive:true});sp.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSpecies();y0=null},{passive:true});
+  document.querySelectorAll('.pick').forEach(box=>{const s=box.querySelector('select');if(!s)return;const get=()=>{const o=s.selectedOptions[0];return o?slugOf(o.textContent):null};const upd=spGo(box,get);s.addEventListener('change',()=>upd&&upd())});
+  const hs=location.hash.match(/^#bird=([a-z-]+)$/);if(hs&&NM[hs[1]])openSpecies(hs[1])}
 async function boot(){
   const [g,b,p,c,pt,ar,dn,wi,fw,cl,by]=await Promise.all(['grid.json','birds.json','plants.json','cent.json','ptrend.json','arrive.json','dens.json','winter.json','flowers.json','cetlong.json','birdyear.json'].map(f=>fetch(f).then(r=>r.json())));PT=pt;AR=ar;DN=dn;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);BY=by;
   [NM,CRED,TR,PLACES,BN,PN,RC,KD]=await Promise.all(['names.json','credits.json','traits.json','places.json','bbsnow.json','plantnow.json','recent.json','comebacks.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>({}))));
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildKb();buildPhone();buildSound();buildRobin();buildMe();$('#pcBtn').onclick=postcard;
+  buildChanges();buildPlants();buildSprings();buildDens();buildWinter();buildClock();drawStripes();drawYear();drawWax();buildChorus();buildFlock();buildFind();buildCards();buildKb();buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawSprings();drawDens();drawCMap();drawChorus();drawClock();drawFYears();drawStripes();drawYear();drawWax();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawChorus();drawTally()});
 }

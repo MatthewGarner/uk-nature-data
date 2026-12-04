@@ -443,6 +443,24 @@ No new data. These reuse figures already described above, for one 10 km square.
 
 **Plates.** Lilford, *Coloured Figures of the Birds of the British Islands* (1885–97), for eagle, crane and stork; Thorburn, *British Mammals* (1920–21; Thorburn died in 1935), for Pine Marten; Schreber, *Die Säugthiere* (plates from 1774), for Beaver. All are from Internet Archive scans and listed in `site/ill/_sources.json`. Script: `scripts/ill_comebacks.py`.
 
+## SP. One page for each bird (v15)
+
+Tap "about this bird →" beside any bird picker, or in a year-ring card, and a one-screen page opens. It can also be opened with a link such as `#bird=turtle-dove`. Everything on it is read from files described above, except the long-run trend and the song drawing, which are new (`scripts/species_page.py`).
+
+**Where it bred.** The same 10 km breeding map as M2: brown = bred in both 1968–72 and 2008–11, green = only 2008–11, red = only 1968–72.
+
+**How many breed in the UK (rows of little birds).** Sources: Defra *Wild bird populations in the UK and England, 1970 to 2025* (Accredited Official Statistics, OGL v3; worksheet 3, UK, "Long term" row: percentage change from the species' start year to 2024, from BTO/JNCC/RSPB/WWT smoothed indices) and the BBS 2025 trend tables already used in G2 (UK change 1995–2024 and 2014–2024). Each source gives a change *to 2024*, so each year's level is written relative to 2024: level(year) = 1 ÷ (1 + change(year→2024)). The year with the highest level is drawn as 20 birds and the others in proportion; a part-inked bird is a fraction. The 1995 row is drawn only when the long-term series starts before 1993, so the same years are not shown twice. Start years differ by species (1970 for most, 1975, 1989 or 1994 for some), and the page shows the start year. Example: Turtle Dove −99.3% 1970–2024 → 20 birds in 1970, 0.14 of a bird in 2024; Chiffchaff +219% → 6 birds in 1970, 20 in 2024.
+*Checks and caveats.* Only the "All species" rows of worksheet 3 are used: the same table also lists winter counts (Wetland Bird Survey) under "Wintering waterbirds", which are different birds (Lapwing: −72% as a breeder since 1970, +80% in winter since 1975), and an earlier draft of this page picked those up by mistake. The Defra long-term index for land birds joins the Common Birds Census (to 1994) with the BBS, while the 1995 and 2014 rows come from the BBS alone, so the rows are close but not one series. Of the 38 birds that have both a long-term change and a BBS 1995–2024 change, 27 have a clear change in both; 25 of those point the same way. The other two are real turns, not errors: Song Thrush fell until the mid-1990s and has risen since, and Collared Dove spread until the 1990s and has fallen since, and the rows show that. Only point estimates are drawn; the confidence intervals are in the source tables. Ten birds on the site (Redwing, Waxwing, Fieldfare, Brambling, Grasshopper Warbler, Hawfinch, Wryneck, Little Ringed Plover, Nightjar and Wheatear, whose long-term series is upland-only) have no long-term UK breeding series; their page says so instead of drawing rows, unless the BBS has a 1995 or 2014 change for them. The 2024 row is green if it is more than 25% above the first row and red if more than 20% below (a quarter up or a fifth down is the same ratio).
+
+**Its song, drawn.** From the same recording the page plays (A2/S). First 10 s, 512-sample Hann windows with hop 256 at 22.05 kHz, power in 24 log-spaced bands from 1 to 10 kHz (250 Hz to 4 kHz for Woodpigeon, Collared Dove, Turtle Dove, Cuckoo and Rook, which sing lower), loudest frame kept in each ~70 ms column so short notes survive. Ink weight = how far a band rises above its own quiet level (15th percentile over the clip): nothing below 8 dB, then four weights at 8, 12, 16 and 20 dB, ignoring anything more than 40 dB below the clip's loudest moment. Lit columns in the first or last ~0.2 s that cover most bands are dropped (clip start and end clicks).
+*Why this way.* Version one of this (the sketchbook recipe in S, 300 Hz–10 kHz, absolute levels) drew most clips mainly in the lowest bands, because wind, traffic and handling noise below 1 kHz are louder than song in field recordings: Great Tit and Skylark came out as low hums. Moving the floor to 1 kHz and measuring rise above each band's quiet level put each bird's ink where its song is known to sit (for example Blue Tit and Chaffinch about 3–6 kHz, Goldfinch and Swallow higher and wide, the doves and Cuckoo below 1 kHz). It is a drawing of one recording, not a measurement of the species' song: one clip can include other birds or noise.
+
+**Weight.** AVONET mass ÷ 8.75 g (a £1 coin), rounded, drawn in stacks of ten (as in S).
+
+**When it is here.** The typical-year weekly reporting rate (Y), drawn for the 13 species that have it; weeks below 8% are blank.
+
+**Your square** (only if a postcode is set): breeding in the two atlases (M2), birds per km² about 2024 (M8) and typical arrival in that latitude band (E).
+
 ## How to rerun everything
 
 ```
@@ -468,5 +486,7 @@ python3 -I scripts/comebacks.py site/grid.json WORK/comebacks_raw.json   # ~880 
 python3 -I scripts/comebacks_export.py WORK/comebacks_raw.json site/comebacks.json
 python3 -I scripts/fetch_audio_best.py RAW/audio2      # cleanest of up to 8 clips per species, about an hour
 python3 -I scripts/geo.py RAW/geo SITE                  # postcode sectors, districts, towns -> 10 km squares
+python3 -I scripts/ods_json.py RAW/gov/Wild_bird_populations_in_the_UK_and_England.ods RAW/gov/wild_birds_2025.json
+python3 -I scripts/species_page.py RAW/gov/wild_birds_2025.json SITE   # long-run trends + song ink for the bird pages (SP)
 ```
 Random seeds are fixed (42 for M3/M6, 7 for E), so reruns give identical numbers.
