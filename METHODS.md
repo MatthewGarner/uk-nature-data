@@ -247,8 +247,9 @@ regions.
 Map: an average square gets 4 dots; dot count scales with density and is capped at 30 so dense
 squares stay legible. Tally: one stroke per 1, 2, 5, 10 or 20 birds per km², whichever lets
 the most numerous species fit; "×" = this square divided by the GB average square.
-The country trend shown under the tally is the published BBS 2014–2024 change for the square's
-country (FC-GRID), with its 95% limits.
+The line under the tally ("Blue Tit in England: −8% since 2007–09") is the M8 scaling factor for the
+square's country (FC-GRID), shown as a percentage. (Before v16 this paragraph said it was the BBS
+2014–2024 change; the page has used the M8 factor since v8.)
 
 **Caveats.** These are model predictions from land cover and location, not counts. The
 metadata warns against using them to infer bird–habitat links (that would be circular), so the
@@ -369,7 +370,7 @@ Replaces the "most-voted clip" rule in S. For each species, up to 8 candidates (
 
 ## V7. Species cards, flock hero and layout changes (v7)
 
-- **Bird card** (tap a ring). Every figure is read from files already described above, nothing new is modelled. "Here" = months whose mean weekly value in the typical-year curve (Y, scaled so the peak week = 1) is at least 0.5. "Busiest" = the peak week of the typical-year curve, shown as the Monday of that week. "Arrives" = median across 2014–2025 of the GB first-arrival day (A). "Leaves" = departure week (Y). "Biggest winter" (irruptive species only) = the winter with the highest ratio to that species' 2014–2025 median, as in Y. "Breeding squares" = 10 km squares with breeding evidence in the 1968–72 and 2008–11 atlases (section B). "Birds per km²" = the mean BBS 2007–09 density over squares where it is modelled (section D). "Weighs, wing" = AVONET mass and wing length. "Since 2014" = the UK Breeding Bird Survey 10-year population trend (bbs_trends_2025.csv, section D), shown only where BTO publish one.
+- **Bird card** (tap a ring). Every figure is read from files already described above, nothing new is modelled. "Here" = months whose mean weekly value in the typical-year curve (Y, scaled so the peak week = 1) is at least 0.5. "Busiest" = the peak week of the typical-year curve, shown as the Monday of that week. "Arrives" = median across 2014–2025 of the GB arrival day (E: the day the reporting rate reaches half its settled level, i.e. the main arrival, not the first bird). "Leaves" = departure week (Y). "Biggest winter" (irruptive species only) = the winter with the highest ratio to that species' 2014–2025 median, as in Y. "Breeding squares" = 10 km squares with breeding evidence in the 1968–72 and 2008–11 atlases (section B). "Birds per km²" = the mean BBS 2007–09 density over squares where it is modelled (section D). "Weighs, wing" = AVONET mass and wing length. "Since 2014" = the UK Breeding Bird Survey 10-year population trend (bbs_trends_2025.csv, section D), shown only where BTO publish one.
 - **Flower card** (tap a petal or name). "Flowers" = the flowering months already used in the flower clock (F). "Most often found" = peak week. "Squares recorded" = BSBI 10 km squares before 2000 and 2000–19 (M). The dot grid is the Frescalo frequency (ptrend.json, M7) in 1949 and 2019.
 - **Flock as the opening section.** Same data and motion rules as FL. Trails are drawn by fading the previous frame (alpha .16 for aerial species, .35 for others); trails are decoration, not data. Sound volume follows the share of the year's peak presence for migrants and is constant for residents; it is a cue, not a measurement.
 - **Temperature stripes** now sit inside "Spring arrivals" as context for the twelve springs charted; data and method unchanged (T).
@@ -460,6 +461,47 @@ Tap "about this bird →" beside any bird picker, or in a year-ring card, and a 
 **When it is here.** The typical-year weekly reporting rate (Y), drawn for the 13 species that have it; weeks below 8% are blank.
 
 **Your square** (only if a postcode is set): breeding in the two atlases (M2), birds per km² about 2024 (M8) and typical arrival in that latitude band (E).
+
+## AU. What kind of number each figure is (number audit, v16)
+
+Every number on the page was traced to its data file and to the section above that makes it. The table says what kind of number it is, so the page can label it plainly. Short labels stay on screen; the rest is in each chapter's "i" sheet.
+
+| Where | Figure | Kind of number | Period | Source |
+|---|---|---|---|---|
+| Opening map | "typical year: N% of its summer birds here" | share of the drawn marks that have arrived (model of a typical year, not a count) | 2014–25 arrival and departure days | E, Y, FL |
+| Opening map | arrival and leaving dates, wing shape, grams | median dates; AVONET measurements | 2014–25 | E, Y, S |
+| Gains and losses cards | ×21, −56%, "new" | change in the **number of 10 km squares** with breeding evidence (how widespread, not how many) | 1968–72 → 2008–11 | G, M2 |
+| Gains and losses cards | "population 2014–24: +48%" | change in the UK **population index** (BBS), "not clear" if the 95% interval includes 0 | 2014–24 | G2 |
+| Birds per square | dots on the map | modelled **density**; 1 dot = a quarter of the species' average 2007–09 density (shown live: "1 dot ≈ 11 birds per km²"), capped at 30 dots | 2007–09 or about 2024 | D, M8 |
+| Birds per square | "949 birds per km²", tally strokes | modelled **density** summed over the 49 modelled species, not a count | 2007–09 or about 2024 | D, M8 |
+| Birds per square | "×2.2" | this square ÷ the average square **in the same view** | same | D |
+| Birds per square | "Blue Tit in England: −8% since 2007–09" | country scaling factor as a % | 2007–09 → 2024 | M8 |
+| Dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
+| Winter birds | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
+| Wild plants | dot grids "6 → 42" | Frescalo **relative frequency** × 100 ("of 100 squares that suit it"), effort-corrected | 1949 → 2019 | M7 |
+| Wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
+| Bird year rings | ring thickness | share of eBird records, scaled to the bird's own busiest week (compares weeks, not species) | typical year 2014–25 | Y |
+| Waxwing winters | "×8" | winter reporting rate ÷ median winter (a ratio of shares of records, not a count of birds) | Nov–Mar, 2013/14–2024/25 | Y |
+| Flower clock / early and late springs | petals; "6 d" | effort-corrected share of plant records; days from each plant's own median, median of 14 plants | 2000–19; 2015–26 | F, F2 |
+| Spring arrivals | dots, "4.7 days earlier for each °C" | day the reporting rate reaches half its settled level (main arrival, not first bird); Theil–Sen slope with 95% interval, "no clear link" otherwise | 2014–25 (+2026 Birda) | E, A3 |
+| Temperature stripes | colours | March–April CET, standard deviations from the 1659–1900 mean | 1659–2025 | T |
+| Comebacks | "268 → 2,081" and bars | 10 km squares with ≥ 1 GBIF record in the decade (the last "decade" is 2020–26, seven years) | 1990s → 2020–26 | K1 |
+| Bird page | rows of birds, "−85% 1970 to 2024" | UK breeding **population index** relative to 2024, drawn so the biggest year = 20 birds | start year → 2024 | SP |
+| Bird page | "49 g ≈ 6 £1 coins" | AVONET mass ÷ 8.75 g | – | SP |
+
+**Fixes made in this audit.**
+1. *Tally "×" compared different years.* In the "about 2024" view each square's 2024 value was divided by the 2007–09 national average, so a bird that had declined since (Swift, average now ×0.43 of 2007–09) looked scarce in every square, and one that had increased (Chiffchaff, ×2.07) looked common everywhere. The average is now taken in the same view as the square. 27 of the 49 species moved by more than 15%.
+2. *"Each dot ≈ birds per km²" was wrong.* A dot is a quarter of that species' average density, so it means a different number of birds for each species. The hint now shows the live value for the chosen bird.
+3. *Dawn chorus said "36 birds".* It was a count of species with a recording, not of birds. Now "36 of our 59 recorded birds bred here" (desktop) or "36 voices" (phone, with the meaning in the i sheet).
+4. *"The first Swallow is due in about N weeks."* The date is the main arrival (half the settled level), not the first bird. Now "Swallows usually arrive in about N weeks". The arrival chapter heading and hint now say what the dot marks.
+5. *Waxwing "Biggest winter: 2016"* meant the winter 2016/17, and "×7.6 the usual number" was a ratio of reporting rates, not birds. Now "2016/17: reported ×7.6 as often as usual".
+6. *Opening map: "N% of the summer population here"* read as a measured count. Now "typical year: N% of its summer birds here".
+7. *Gains and losses:* the big figure (range) and the population line (BBS) are now named as different things, with the Corn Bunting as the example where they disagree (−56% squares, +48% birds 2014–24). "No link with spring warmth" is now "no clear link", because an interval that includes zero means "not shown", not "none" (Cuckoo: −3.4 to +0.2 days per °C).
+8. *Bird page:* "1970: 20 birds · 2024: 3" read as counts. Now the change in % from the start year, with "drawn to scale: biggest year = 20 birds". Weight shows grams as well as coins.
+9. *Comebacks:* "2020s" is 2020–26, and "every square had bird records" is "nearly every" (2,739 of the site's squares in the 1990s).
+10. *Header* now says 1968 to 2026; the postcard's address is the live domain.
+
+No figure was found to be computed wrongly against its data apart from (1); the other changes are labelling.
 
 ## How to rerun everything
 
