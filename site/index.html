@@ -413,7 +413,7 @@ footer details p{margin:8px 0 0}
 <div class="wrap">
 <section aria-label="A year of birds over Britain" class="fhero">
 <header>
-  <div class="sc">Britain's birds &amp; wild plants · ten-kilometre squares · 1968 to 2025</div>
+  <div class="sc">Britain's birds &amp; wild plants · ten-kilometre squares · 1968 to 2026</div>
   <h1>The <i>Shifting</i> Field</h1>
   <div class="hand">Which birds have gained and lost ground in Britain, how many live near you, and what they sound like</div>
   <form class="me" id="meForm"><p class="me-why"><span class="dt">Optional: add your postcode and every chart opens on your own 10 km square, with its birds, its dawn chorus and the day the Swallows reach it. It stays on this device.</span><span class="mo">Optional: add your postcode and every chart opens on your own square. It stays on this device.</span></p>
@@ -435,8 +435,8 @@ footer details p{margin:8px 0 0}
 
 <section aria-label="Breeding range maps" class="gains" data-g="up">
   <div class="plate-h"><h2>The birds that gained and lost the most ground</h2></div>
-  <p class="cap">Numbers are 10 km squares in Britain where the bird was found breeding in each national bird atlas (BTO, BirdWatch Ireland and SOC; Gillings et al. 2019). Only birds that bred in at least 100 squares in one of the two atlases are ranked. Maps: brown, bred there both times · green, new · red, gone. The latest atlas is the most recent full map; the next one is still years away. So each card also gives how the bird's numbers changed from 2014 to 2024 in the UK Breeding Bird Survey (BTO/JNCC/RSPB, published April 2026), with “not clear” where the 95% range includes no change. Tap a bird with ♪ to hear it.</p>
-  <p class="hint">breeding squares, 1968–72 → 2008–11 · <span class="mk"><i class="s"></i>both <i class="g"></i>new <i class="l"></i>gone</span> · ♪ tap to hear</p>
+  <p class="cap">The big figure on each card is the change in the number of 10 km squares in Britain where the bird was found breeding, between two national bird atlases (BTO, BirdWatch Ireland and SOC; Gillings et al. 2019). It measures how widespread a bird is, not how many there are. Only birds that bred in at least 100 squares in one of the two atlases are ranked. Maps: brown, bred there both times · green, new · red, gone. The latest atlas is the most recent full map; the next one is still years away. So each card also gives how the bird's numbers changed from 2014 to 2024 in the UK Breeding Bird Survey (BTO/JNCC/RSPB, published April 2026), with “not clear” where the 95% range includes no change. The two can disagree: the Corn Bunting bred in 56% fewer squares by 2008–11, yet its numbers rose 48% from 2014 to 2024. Tap a bird with ♪ to hear it.</p>
+  <p class="hint"><span class="dt">big figure = change in squares where it bred, </span><span class="mo">× or % = breeding squares, </span>1968–72 → 2008–11 · <span class="mk"><i class="s"></i>both <i class="g"></i>new <i class="l"></i>gone</span><span class="dt"> · ♪ tap to hear</span></p>
   <div class="periods" id="gtabs" role="group" aria-label="Which birds"><button data-g="up" aria-pressed="true">spread most</button><button data-g="down">lost most</button><button data-g="intro">introduced</button></div>
   <div class="grp" data-g="up"><div class="plate-h"><h2 style="font-size:28px">Spread the most</h2></div>
   <div class="plate" id="plateUp"></div></div>
@@ -448,8 +448,8 @@ footer details p{margin:8px 0 0}
 
 
 <section aria-label="Bird numbers per square">
-  <div class="plate-h"><h2>How many birds live in each 10 km square</h2><span class="hand">modelled from Breeding Bird Survey counts in 2007–09, then scaled to about 2024 with each country's BBS trend · each dot ≈ birds per km² · tap a square to count its birds</span></div>
-  <p class="hint">each dot ≈ birds per km² · tap a square to count its birds</p>
+  <div class="plate-h"><h2>How many birds live in each 10 km square</h2><span class="hand">modelled from Breeding Bird Survey counts in 2007–09, then scaled to about 2024 with each country's BBS trend. These are estimates, not counts. Each dot stands for the same number of birds per km² everywhere on the map (a typical square has 4 dots; the busiest are capped at 30) · tap a square to count its birds</span></div>
+  <p class="hint">estimate · 1 dot ≈ <span id="dper">–</span> birds per km² · tap a square to count its birds</p>
   <form class="find" data-find><label for="find1">Find your square:</label><input id="find1" list="towns" placeholder="postcode or town" autocomplete="off"><button class="play" style="all:unset;cursor:pointer;border:1.5px solid var(--ink);border-radius:18px;padding:1px 12px">go</button><span class="msg"></span></form>
   <datalist id="towns"></datalist>
   <div class="ctrl"><div class="pick" id="dpick" aria-label="Bird to map"></div>
@@ -462,7 +462,7 @@ footer details p{margin:8px 0 0}
 </section>
 
 <section aria-label="Dawn chorus of a square">
-  <div class="plate-h"><h2>The dawn chorus of one 10 km square</h2><span class="hand">every bird that bred in the square sings at once, louder where it is more numerous · green: bred here only in 2008–11 · red: only in 1968–72 · sound on</span></div>
+  <div class="plate-h"><h2>The dawn chorus of one 10 km square</h2><span class="hand">every bird that bred in the square sings at once, louder where it is more numerous · green: bred here only in 2008–11 · red: only in 1968–72 · the count under the chorus is how many of the site's recorded birds bred in the square (species, not individual birds) · sound on</span></div>
   <p class="hint">1968–72 and 2008–11 · tap a square, then play it · <span class="mk"><i class="g"></i>new since 1968–72 <i class="l"></i>gone since</span> · sound on</p>
   <div class="watch chorus">
     <div class="fig"><canvas id="cmap" aria-label="Small map of Britain: tap a square to hear it"></canvas></div>
@@ -484,16 +484,16 @@ footer details p{margin:8px 0 0}
 
 <section aria-label="Plants">
   <div class="plate-h"><h2>Wild plants: where recorded, and how common they became</h2></div>
-  <div class="key"><span><i style="background:var(--stay)"></i>both periods</span><span><i style="background:var(--gain)"></i>new since 2000</span><span><i style="background:var(--loss);opacity:.5"></i>gone since 1930–69</span><span><b style="font-size:18px">●</b> seen 2020–26</span></div>
+  <div class="key"><span><i style="background:var(--stay)"></i><span class="dt">recorded before 2000 and 2000–19</span><span class="mo">before &amp; since 2000</span></span><span><i style="background:var(--gain)"></i>only 2000–19</span><span><i style="background:var(--loss);opacity:.5"></i><span class="dt">1930–69, not refound</span><span class="mo">1930–69 only</span></span><span><b style="font-size:18px">●</b> seen 2020–26</span></div>
   <div class="key ab"><span><svg width="46" height="12" aria-hidden="true"><g fill="#2a2119"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/></g><g fill="none" stroke="#2a2119" stroke-width=".8"><circle cx="26" cy="6" r="1.6"/><circle cx="33" cy="6" r="1.6"/><circle cx="40" cy="6" r="1.6"/></g></svg>of every 100 squares with surroundings that suit the plant, how many it is found in, 1949 and 2019 (Plant Atlas estimate, corrected for how hard botanists looked)</span></div>
   <div class="plate" id="plants"></div>
 </section>
 
 <section aria-label="Bird year">
-  <div class="plate-h"><h2>When each bird is here, through the year</h2><span class="hand">one ring per species · thicker ink = a larger share of all birdwatchers' records that week · typical year, 2014–2025 · tap a ring to see the bird</span></div>
-  <p class="hint">one ring per bird · thicker ink = more of the year's sightings · tap a ring</p>
+  <div class="plate-h"><h2>When each bird is here, through the year</h2><span class="hand">one ring per species · thicker ink = a larger share of all birdwatchers' eBird records that week · each ring is scaled to its own busiest week, so thickness compares weeks, not one bird with another · typical year, 2014–2025 · tap a ring to see the bird</span></div>
+  <p class="hint">one ring per bird · thickest in its own busiest week · tap a ring</p>
   <div class="ringwrap"><div class="fig flower fill"><canvas id="byear" aria-label="Concentric rings, one per species, thick in the weeks that bird is in Britain. Winter thrushes are thick from October to April, Swifts only from May to early August. Tap a ring to see that bird."></canvas></div><div class="side"><div class="spcard sheet" id="bcard" aria-live="polite"></div>
-  <div class="plate-h sub"><h2>Waxwing winters</h2><span class="hand">how many more Waxwings than in a usual winter, November to March</span></div>
+  <div class="plate-h sub"><h2>Waxwing winters</h2><span class="hand">how often Waxwings were reported, November to March, compared with a usual winter (×1 = usual; their share of all eBird records)</span></div>
   <div class="fig"><canvas id="wax" aria-label="One mark per winter from 2013/14 to 2024/25, larger in invasion winters"></canvas></div></div></div>
 </section>
 
@@ -508,8 +508,8 @@ footer details p{margin:8px 0 0}
 
 
 <section aria-label="Spring arrivals">
-  <div class="plate-h"><h2>The day each migrant arrived in Britain, 2014–2026</h2><span class="hand">one row per year, tinted by that year's March–April temperature · one line per species · *2026 (open dots) from Birda app sightings, matched to eBird over 2023–25; House Martin left out because the two disagreed</span></div>
-  <p class="hint">one row per spring · warmer springs tinted orange</p>
+  <div class="plate-h"><h2>When each migrant arrived in Britain, 2014–2026</h2><span class="hand">each dot is the day that bird's share of eBird sightings reached half its usual summer level, so it marks the main arrival, not the first bird seen · one row per year, tinted by that year's March–April temperature · one line per species · *2026 (open dots) from Birda app sightings, matched to eBird over 2023–25; House Martin left out because the two disagreed</span></div>
+  <p class="hint"><span class="dt">dot = day sightings reach half their summer level</span><span class="mo">dot = main arrival day</span> · warmer springs orange</p>
   <div class="pick" id="apick" aria-label="Migrant to follow"></div>
   <div class="fig"><canvas id="stripes" aria-label="Every March–April since 1659, one thin line per year, coloured from cool to warm; a bracket marks 2014–2025"></canvas></div>
   <div class="hand ab" style="margin-top:-6px">every spring since 1659 for scale: blue cooler, red warmer than the 1659–1900 average (Central England Temperature) · bracket: the twelve springs in the chart below</div>
@@ -519,7 +519,7 @@ footer details p{margin:8px 0 0}
 
 
 <section aria-label="Comebacks">
-  <div class="plate-h"><h2>Comebacks</h2><span class="hand">Six animals that were lost from Britain or nearly so, now spreading again. Each blob is a 10 km square with at least one record on GBIF in that decade, coloured by the decade it was first recorded: dark ink 1990s, then 2000s, 2010s and green for 2020–26. ✚ marks where people released them, with the years; ○ marks where they came back on their own or turned up from unknown origins. Records include passing birds as well as breeding ones, and far more people record wildlife now than in the 1990s, so read this as where each animal has been seen, not where it lives. Every square in Britain had some bird records in each decade, so the spread is not just more squares being visited. The method and sources are in METHODS.md (K1).</span></div>
+  <div class="plate-h"><h2>Comebacks</h2><span class="hand">Six animals that were lost from Britain or nearly so, now spreading again. Each blob is a 10 km square with at least one record on GBIF in that decade, coloured by the decade it was first recorded: dark ink 1990s, then 2000s, 2010s and green for 2020–26. ✚ marks where people released them, with the years; ○ marks where they came back on their own or turned up from unknown origins. Records include passing birds as well as breeding ones, and far more people record wildlife now than in the 1990s, so read this as where each animal has been seen, not where it lives. Nearly every 10 km square in Britain had some bird records in each decade (2,739 in the 1990s, 2,804 in the 2010s), so the spread is not just more squares being visited. The method and sources are in METHODS.md (K1).</span></div>
   <p class="hint"><span class="dt">10 km squares with a record · </span>first seen <span class="mk kk"><i style="background:#3b2a1c"></i><span class="dt">19</span>90s <i style="background:#8a6a44"></i><span class="dt">20</span>00s <i style="background:#8fae8c"></i><span class="dt">20</span>10s <i style="background:#2f7a6a"></i><span class="dt">20</span>20s</span> · ✚ released<span class="dt"> · ○ came back alone</span></p>
   <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button></div></div>
   <div class="watch kb"><div class="fig fill"><canvas id="kmap" aria-label="Map of Britain showing where the chosen animal has been recorded in each decade since 1990, with release sites marked"></canvas></div><div class="side" id="kside" aria-live="polite"></div></div>
@@ -615,7 +615,7 @@ function drawKb(){const cv=$('#kmap');if(!cv||!KD)return;kSide();const box=cv.pa
   meRing(x,s,0,0)}
 function kSide(){const o=KD.sp[KB.sp];const box=$('#kside');const a=o.n[0],b=o.n[3];
   box.innerHTML='';box.appendChild(plateImg(KB.sp));
-  box.insertAdjacentHTML('beforeend',`<h3>${KB.sp}</h3><div class="big">${a.toLocaleString()} → ${b.toLocaleString()} <small>squares, 1990s → 2020s</small></div>`);
+  box.insertAdjacentHTML('beforeend',`<h3>${KB.sp}</h3><div class="big">${a.toLocaleString()} → ${b.toLocaleString()} <small>10 km squares with a record, 1990s → 2020–26</small></div>`);
   const cv=document.createElement('canvas');box.appendChild(cv);const W=MOB.matches?170:220,H=MOB.matches?44:70;const x=setup(cv,W,H);const mx=Math.max(...o.n,1);const bw=W/4;
   o.n.forEach((v,k)=>{const h=(H-16)*v/mx;const on=k<=KB.upto;x.globalAlpha=on?1:.25;x.fillStyle=KCOL[k];x.beginPath();x.moveTo(k*bw+6,H-14);x.lineTo(k*bw+6+(rnd(k)-.5),H-14-h);x.lineTo(k*bw+bw-6,H-14-h+(rnd(k+9)-.5));x.lineTo(k*bw+bw-6,H-14);x.fill();
     x.globalAlpha=1;x.fillStyle=C.soft;x.font=`12px ${hand()}`;x.textAlign='center';x.fillText("'"+KDEC[k].slice(2,4),k*bw+bw/2,H-3)});
@@ -759,7 +759,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
   const c18=AR.arr.chiffchaff.GB[2018];if(c18&&(!SP.hi||SP.hi==='chiffchaff')){const px=X(c18[0]),py=Y(YS.indexOf(2018));x.strokeStyle=C.ink;x.lineWidth=1;
     wobLine(x,px+10,py+2,px+46,py+26,5,1.2,C.ink);x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='top';x.fillText('the cold March of 2018',px+50,py+18)}
   const f=AR.cetfit[SP.hi];const k=$('#akey');
-  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for each °C warmer spring`:'no link with British spring warmth'}</span><span style="color:var(--ink-soft)">typical arrival ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`+(ME&&AR.band[ME.i]!=null?(()=>{const A=AR.arr[SP.hi][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);return v.length?`<span style="color:var(--loss)">reaches your square around ${fmt(median(v))}</span>`:''})():'')}}
+  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for each °C warmer spring`:'no clear link with spring warmth'}</span><span style="color:var(--ink-soft)">typical arrival ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`+(ME&&AR.band[ME.i]!=null?(()=>{const A=AR.arr[SP.hi][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);return v.length?`<span style="color:var(--loss)">reaches your square around ${fmt(median(v))}</span>`:''})():'')}}
 function median(a){a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function buildSprings(){picker($('#apick'),SPP.map(([k,n])=>[k,n]),SP.hi,v=>{SP.hi=v;drawSprings()});drawSprings()}
 
@@ -789,12 +789,13 @@ const hand=()=>getComputedStyle(document.body).getPropertyValue('--f-hand');
 function drawDens(){const cv=$('#dmap');const box=cv.parentElement;const w=box.clientWidth;const s=Math.min(w/COLS,(box.clientHeight||620)/ROWS);DS.s=s;const x=setup(cv,s*COLS,s*ROWS);
   drawLand(x,s,0,0,.3);const k=DN.spp.indexOf(DS.sp);const per=DN.avg[k]/4;   // an average square gets 4 dots; dots scale with density, capped at 30
   x.fillStyle=C.ink;
+  const dp=$('#dper');if(dp)dp.textContent=per>=10?Math.round(per):per>=1?per.toFixed(1).replace(/\.0$/,''):per.toFixed(2).replace(/0$/,'');
   for(const [i,v] of Object.entries(DN.cells)){const c=cells[+i];const n=Math.min(30,Math.round(v[k]*dfac(DS.sp,i)/per));const cx=c.e*s,cy=(ROWS-c.n-1)*s;
     for(let j=0;j<n;j++){const px=cx+rnd(+i*97+j)*s,py=cy+rnd(+i*53+j*7+1)*s;x.globalAlpha=.8;x.beginPath();x.arc(px,py,Math.max(.55,s*.06),0,7);x.fill()}}
   x.globalAlpha=1;const c=cells[DS.sq];x.strokeStyle=C.loss;x.lineWidth=2;x.strokeRect(c.e*s-2,(ROWS-c.n-1)*s-2,s+4,s+4);drawTally()}
 function drawTally(){const v=DN.cells[DS.sq];const cv=$('#tally');const W=iw(cv.parentElement);const c=cells[DS.sq];
   if(!v){setup(cv,W,40);$('#dsq').innerHTML=`<b>${c.h}</b> no survey model here`;return}
-  const rows=DN.spp.map((n,k)=>({n,v:v[k]*dfac(n,DS.sq),a:DN.avg[k]})).sort((p,q)=>q.v-p.v).slice(0,14);
+  const rows=DN.spp.map((n,k)=>({n,v:v[k]*dfac(n,DS.sq),a:davg(k)})).sort((p,q)=>q.v-p.v).slice(0,14);
   const nameW0=Math.min(150,W*.38);const room=Math.max(10,Math.floor((W-nameW0-50)/5.6));const unit=[1,2,5,10,20].find(u=>rows[0].v/u<=room)||50;const lh=MOB.matches?30:Math.max(21,Math.min(30,(cv.parentElement.clientHeight-140)/14));const H=rows.length*lh+10;const x=setup(cv,W,H);const nameW=Math.min(150,W*.38);
   x.font=`20px ${hand()}`;x.textBaseline='middle';
   rows.forEach((r,i)=>{const y=8+i*lh+lh/2;x.fillStyle=r.n===DS.sp?C.loss:C.ink;x.textAlign='right';x.fillText(r.n,nameW-8,y);
@@ -804,7 +805,10 @@ function drawTally(){const v=DN.cells[DS.sq];const cv=$('#tally');const W=iw(cv.
     if(r.v>=r.a*1.6||r.v<=r.a*.6){x.fillStyle=C.soft;x.textAlign='left';x.font=`16px ${hand()}`;x.fillText(`×${(r.v/r.a).toFixed(1)}`,px+6,y);x.font=`20px ${hand()}`}});
   const ct={'E':'England','S':'Scotland','W':'Wales','EW':'England','ES':'England'}[DN.ctry[DS.sq]]||'UK';const t=DN.t10[DS.sp]&&(DN.t10[DS.sp][ct]||DN.t10[DS.sp].UK);
   const tot=Math.round(v.reduce((a,b,k)=>a+b*dfac(DN.spp[k],DS.sq),0));const fs=DN.f&&DN.f[DS.sp]&&(DN.f[DS.sp][ct]||DN.f[DS.sp].UK);
-  const pc=fs?Math.round((fs[0]-1)*100):null;$('#dsq').innerHTML=`<b>${c.h}</b> ${tot.toLocaleString()} birds per km² <span class="soft">· one stroke = ${unit}</span>`+(pc!=null&&DS.now?`<br><span class="soft">${DS.sp} in ${ct}: ${pc>0?'+':''}${pc}% since 2007–09</span>`:'')}
+  const pc=fs?Math.round((fs[0]-1)*100):null;const anyX=rows.some(r=>r.v>=r.a*1.6||r.v<=r.a*.6);
+  $('#dsq').innerHTML=`<b>${c.h}</b> ${tot.toLocaleString()} birds per km² <span class="soft">(estimate, ${DS.now?'about 2024':'2007–09'}, all ${DN.spp.length} species modelled) · one stroke = ${unit} per km²${anyX?' · ×2 = twice an average square':''}</span>`+(pc!=null&&DS.now?`<br><span class="soft">${DS.sp} in ${ct}: ${pc>0?'+':''}${pc}% since 2007–09 (BBS trend)</span>`:'')}
+/* average square for each species in the view shown (2007–09 or about 2024), so ×n compares like with like */
+const AVG={};function davg(k){const key=k+'_'+DS.now;if(AVG[key]==null){let s=0,n=0;for(const i in DN.cells){s+=DN.cells[i][k]*dfac(DN.spp[k],i);n++}AVG[key]=s/n}return AVG[key]}
 function buildDens(){picker($('#dpick'),['Blue Tit','Wren','Robin','House Sparrow','Starling','Skylark','Swallow','Swift','Cuckoo','Curlew','Lapwing','Meadow Pipit','Nuthatch','Goldfinch','Yellowhammer','Rook'].map(n=>[n,n]),DS.sp,v=>{DS.sp=v;drawDens()});$('#dwhen').querySelectorAll('button').forEach(b=>b.onclick=()=>{DS.now=+b.dataset.w;$('#dwhen').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));drawDens()});const cv=$('#dmap');
   cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect();const e=Math.floor((ev.clientX-r.left)/DS.s),n=ROWS-1-Math.floor((ev.clientY-r.top)/DS.s);const i=cells.findIndex(c=>c.e===e&&c.n===n);if(i>=0&&DN.cells[i]){setSquare(i);showSquare()}});drawDens()}
 function showSquare(){const pg=$('#dpager');if(MOB.matches&&pg.scrollLeft<10)pg.scrollTo({left:pg.clientWidth,behavior:'smooth'})}
@@ -918,7 +922,7 @@ function drawChorus(){const cv=$('#chorus');const W=cv.parentElement.clientWidth
   x.textAlign='center';x.textBaseline='middle';const P=place(x,DS.sq+'_'+CH.era,L.map(v=>({label:v.n,fs:(26+v.g*26)*k1})),W,H);
   L.forEach((v,i)=>{const lv=v.an?Math.min(1,level(v.an)*6):0;x.font=`${(16+v.g*26+lv*10)*k1}px ${hand()}`;x.globalAlpha=CH.on?.3+.7*lv:.85;
     x.fillStyle=v.only?(CH.era===2?C.gain:C.loss):C.ink;x.fillText(v.n,P[i][0],P[i][1])});x.globalAlpha=1;
-  const c=cells[DS.sq];$('#cnote').innerHTML=L.length?`<b>${c.h}</b> <span class="soft">${R.total} birds in ${CH.era===1?'1968–72':'2008–11'}`+(R.nOnly?` · ${R.nOnly} ${CH.era===1?'gone since':'new'}`:'')+'</span>':`<b>${c.h}</b> <span class="soft">no recordings for this square</span>`}
+  const c=cells[DS.sq];$('#cnote').innerHTML=L.length?`<b>${c.h}</b> <span class="soft">${MOB.matches?`${R.total} voices`:`${R.total} of our ${Object.keys(CRED).length} recorded birds bred here in ${CH.era===1?'1968–72':'2008–11'}`}`+(R.nOnly?` · ${R.nOnly} ${CH.era===1?'gone since':'new'}`:'')+'</span>':`<b>${c.h}</b> <span class="soft">no recordings for this square</span>`}
 async function playChorus(){stopAll();CH.on=true;const R=chorusList(DS.sq,CH.era);CH.voices=R.list.map(v=>({...v}));CH.total=R.total;CH.nOnly=R.nOnly;$('#cplay').textContent='■ stop';
   for(const v of CH.voices){const b=await buf(v.k);if(!b||!CH.on)continue;const loop=()=>{if(!CH.on)return;const h=playBuf(b,{gain:v.g*.5,at:Math.random()*1.5,dur:Math.min(b.duration,6+Math.random()*5)});v.an=h.an;
       h.src.addEventListener('ended',()=>{if(CH.on)setTimeout(loop,800+Math.random()*3500)})};loop()}
@@ -948,7 +952,7 @@ function seedFlock(){const [n,ak,sk]=FSP[FL.i];const k=DN.spp.indexOf(n);const e
     FL.p.push({hx:c.e+rnd(j*1.7),hy:c.n+rnd(j*2.9),x:c.e+rnd(j*1.7),y:c.n+rnd(j*2.9),a:rnd(j)*7,ph:rnd(j*5)*7,arr,dep:dep!=null?dep+(rnd(j*4.3)-.5)*14:null,flying:false,ft:0})}
   const t=TR[sk];FL.st=flockStyle(t);
   const mv={Aerial:'on the wing almost all the time',Insessorial:'short flits between perches',Terrestrial:'walks and runs on the ground, with the odd flight',Generalist:'hops on the ground and flits up into cover'}[t['Primary.Lifestyle']];
-  $('#fhow').innerHTML=`${n}: hand-wing index ${Math.round(t['Hand-Wing.Index'])} (${t['Hand-Wing.Index']>50?'long, pointed wings: fast':t['Hand-Wing.Index']>32?'medium wings':'short, rounded wings: slow'}) · ${mv} · ${Math.round(t.Mass)} g`+(ak?`<br>arrives ${fmt(median(YRS.map(y=>AR.arr[ak].S[y]&&AR.arr[ak].S[y][0]).filter(v=>v!=null)))} in the south, ${fmt(median(YRS.map(y=>AR.arr[ak].N[y]&&AR.arr[ak].N[y][0]).filter(v=>v!=null)))} in the north of England · leaves around ${dateOf(BY.dep[ak]*7-3)}`:'<br>here all year')}
+  $('#fhow').innerHTML=`${n}: wing shape (hand-wing index) ${Math.round(t['Hand-Wing.Index'])} (${t['Hand-Wing.Index']>50?'long, pointed wings: fast':t['Hand-Wing.Index']>32?'medium wings':'short, rounded wings: slow'}) · ${mv} · ${Math.round(t.Mass)} g`+(ak?`<br>arrives ${fmt(median(YRS.map(y=>AR.arr[ak].S[y]&&AR.arr[ak].S[y][0]).filter(v=>v!=null)))} in the south, ${fmt(median(YRS.map(y=>AR.arr[ak].N[y]&&AR.arr[ak].N[y][0]).filter(v=>v!=null)))} in the north of England · leaves around ${dateOf(BY.dep[ak]*7-3)}`:'<br>here all year')}
 const dateOf=d=>new Date(2026,0,Math.round(d)).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=box.clientHeight||Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
   if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);drawLand(b,s,0,0,.42);FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
@@ -966,7 +970,7 @@ function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last
     const px=p.x*s,py=(ROWS-p.y)*s;const k=s/9;x.globalAlpha=.85;
     if(p.flying&&st.life==='Aerial'||gone>0){const a=-p.a,w=(1.6+st.size*1.4)*Math.max(1,k);x.lineWidth=Math.max(1,k*.9);x.beginPath();x.moveTo(px-Math.cos(a+.9)*w,py-Math.sin(a+.9)*w);x.quadraticCurveTo(px,py,px-Math.cos(a-.9)*w,py-Math.sin(a-.9)*w);x.stroke()}
     else{x.beginPath();x.arc(px,py,Math.max(.8,st.size*(p.flying?.9:.7)*Math.max(1,k)),0,7);x.fill()}}
-  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FSP[FL.i][1]?(here?`${Math.round(frac*100)}% of the summer population here`:'away for the winter · faint dots: where they will be'):'here all year';
+  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FSP[FL.i][1]?(here?`typical year: ${Math.round(frac*100)}% of its summer birds here`:'away for the winter · faint dots: where they will be'):'here all year';
   if(FL.snd&&AC){const target=FSP[FL.i][1]?.05+.75*frac:.45;FL.snd.g.gain.setTargetAtTime(here?target:0,AC.currentTime,.3)}
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
@@ -991,9 +995,9 @@ let FCUR=null;function birdCard(k){const n=(YR.find(r=>r[0]===k)||[])[1];const b
   const mo=monthsOver(v,.5);if(mo)rows.push(['Here',mo]);rows.push(['Busiest',`around ${wkDate(pk)}`]);
   if(AR.arr[k]){const m=median(YRS.map(y=>AR.arr[k].GB[y]&&AR.arr[k].GB[y][0]).filter(x=>x!=null));rows.push(['Arrives',`${dateOf(m)} (typical, 2014–25)`])}
   if(BY.dep[k]!=null)rows.push(['Leaves',`around ${wkDate(BY.dep[k])}`]);
-  if(BY.irr[k]){const e=Object.entries(BY.irr[k]).sort((a,b)=>b[1]-a[1])[0];rows.push(['Biggest winter',`${e[0]}: ×${(+e[1]).toFixed(1)} the usual number`])}
+  if(BY.irr[k]){const e=Object.entries(BY.irr[k]).sort((a,b)=>b[1]-a[1])[0];rows.push(['Biggest winter',`${e[0]}/${String(+e[0]+1).slice(2)}: reported ×${(+e[1]).toFixed(1)} as often as usual`])}
   if(B[n]){const [a,b]=sq(B[n]);rows.push(['Breeding squares',`${a.toLocaleString()} → ${b.toLocaleString()} (1968–72 → 2008–11)`])}
-  const di=DN.spp.indexOf(n);if(di>=0){rows.push(['Birds per km²',`${DN.avg[di].toFixed(1)} in an average square (2007–09)`]);const t=DN.t10[n]&&DN.t10[n].UK;if(t)rows.push(['Since 2014',`${t[0]>0?'+':''}${Math.round(t[0])}% (UK Breeding Bird Survey)`])}
+  const di=DN.spp.indexOf(n);if(di>=0){rows.push(['Birds per km²',`${DN.avg[di].toFixed(1)} in an average square (2007–09)`]);const t=DN.t10[n]&&DN.t10[n].UK;if(t)rows.push(['Numbers 2014–24',`${t[0]>0?'+':''}${Math.round(t[0])}% (UK Breeding Bird Survey)`])}
   if(ME){const bits=[];if(B[n]){const v=maskMap(B[n]).get(ME.i)||0;bits.push(v&2?(v&1?'bred there in both atlases':'bred there in 2008–11, not 1968–72'):v&1?'bred there in 1968–72, not 2008–11':'not breeding there')}
     if(di>=0&&DN.cells[ME.i])bits.push(`${(DN.cells[ME.i][di]*dfac(n,ME.i)).toFixed(1)} per km² about 2024`);if(AR.arr[k]&&AR.band[ME.i]!=null){const A=AR.arr[k][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);if(v.length)bits.push(`arrives around ${fmt(median(v))}`)}
     if(bits.length)rows.push(['Your square',bits.join(' · ')])}
@@ -1017,7 +1021,7 @@ function buildCards(){const cv=$('#byear');cv.addEventListener('click',ev=>{cons
 /* ---------- Biggest gains and losses ---------- */
 const INTRO=new Set(['Ruddy Duck','Egyptian Goose','Mandarin Duck','Black Swan','Indian Peafowl','Canada Goose','Red-legged Partridge','Pheasant','Golden Pheasant',"Lady Amherst's Pheasant",'Ring-necked Parakeet','Rose-ringed Parakeet','Little Owl','Wood Duck','Muscovy Duck','Feral Pigeon',"Reeves's Pheasant",'Bar-headed Goose','Snow Goose','Swan Goose','Greylag Goose','Barnacle Goose']);
 function sq(o){let a=0,b=0;const c=o.c;for(let i=1;i<c.length;i+=2){if(c[i]&1)a++;if(c[i]&2)b++}return [a,b]}
-function bbsLine(n){const t=BN&&BN[n]&&BN[n]['14'];if(!t)return '<span class="ct now">too scarce for the yearly count</span>';const sig=t[1]>0||(t[2]!=null&&t[2]<0);return `<span class="ct now">numbers 2014–24: <b class="${t[0]>=0?'up':'down'}">${t[0]>0?'+':''}${t[0]}%</b>${sig?'':' (not clear)'}</span>`}
+function bbsLine(n){const t=BN&&BN[n]&&BN[n]['14'];if(!t)return '<span class="ct now">too scarce for the yearly count</span>';const sig=t[1]>0||(t[2]!=null&&t[2]<0);return `<span class="ct now">population 2014–24: <b class="${t[0]>=0?'up':'down'}">${t[0]>0?'+':''}${t[0]}%</b>${sig?'':' (not clear)'}</span>`}
 function changeCard(n,o,a,b){const k=slugOf(n);const hasSong=k&&CRED[k];const el=document.createElement(hasSong?'button':'div');el.className='card';if(!hasSong)el.style.cursor='default';
   el.appendChild(vignette(n));const cv=document.createElement('canvas');el.appendChild(cv);
   const pc=!a?'new':(b>=2*a?'×'+(b/a).toFixed(b>=10*a?0:1):(b>=a?'+':'−')+Math.abs(Math.round((b-a)/a*100))+'%');
@@ -1125,7 +1129,7 @@ function todayLine(){const now=new Date();const day=Math.floor((now-new Date(now
   const nx=arr.find(a=>a.d>day)||arr[0];const wks=Math.round(((nx.d-day+365)%365)/7);
   const gone=YR.filter(([k])=>BY.dep[k]!=null&&BY.dep[k]*7<day&&BY.typ[k][wk-1]<.1).map(([k,n])=>({n,w:Math.round((day-BY.dep[k]*7)/7)})).sort((a,b)=>a.w-b.w)[0];
   if(gone&&gone.w<20)out.push(`The ${pl(gone.n)} left ${gone.w} week${gone.w===1?'':'s'} ago.`);
-  out.push(wks<=1?`The first ${nx.n} is due this week.`:`The first ${nx.n} is due in about ${wks} weeks.`);
+  out.push(wks<=1?`${pl(nx.n)} usually arrive this week.`:`${pl(nx.n)} usually arrive in about ${wks} weeks.`);
   if(ME&&AR.band[ME.i]!=null){const A=AR.arr.swallow[BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);if(v.length)out.push(`Swallows usually reach ${cells[ME.i].h} around ${fmt(median(v))}.`)}
   $('#today').textContent=out.join(' ')}
 function buildRobin(){const r=$('#robin'),bub=$('#bubble');todayLine();
@@ -1146,7 +1150,7 @@ async function postcard(){const i=DS.sq;const c=cells[i];const v=DN.cells[i];if(
   x.font=`104px ${fd}`;x.fillText(c.h,100,250);if(ME&&ME.i===i){x.font=`42px ${fh}`;x.fillStyle=C.soft;x.fillText(`your square · ${ME.label}`,104,320)}
   const PX=W-225,PY=310,PR=128;if(im){x.save();x.beginPath();x.arc(PX,PY,PR,0,7);x.clip();const sc=Math.max(2*PR/im.width,2*PR/im.height);x.globalCompositeOperation='multiply';x.drawImage(im,PX-im.width*sc/2,PY-im.height*sc/2,im.width*sc,im.height*sc);x.restore();
     x.globalCompositeOperation='source-over';x.strokeStyle=C.ink;x.lineWidth=2.5;x.beginPath();x.arc(PX,PY,PR,0,7);x.stroke();x.fillStyle=C.soft;x.font=`28px ${fh}`;x.textAlign='center';x.fillText(top,PX,PY+PR+38);x.textAlign='left'}
-  x.fillStyle=C.soft;x.font=`34px ${fh}`;x.fillText(`its commonest bird: the ${top}`,100,ME&&ME.i===i?372:320);
+  x.fillStyle=C.soft;x.font=`34px ${fh}`;x.fillText(`its commonest bird (of ${DN.spp.length} modelled): the ${top}`,100,ME&&ME.i===i?372:320);
   x.fillStyle=C.ink;x.font=`40px ${fh}`;x.fillText('Birds per km², about 2024',100,500);const unit=[1,2,5,10,20].find(u=>rows[0].v/u<=60)||50;
   rows.slice(0,8).forEach((r,j)=>{const y=560+j*50;x.font=`36px ${fh}`;x.textAlign='right';x.fillStyle=C.ink;x.fillText(r.n,380,y+12);x.textAlign='left';let px=405;x.strokeStyle=C.ink;x.lineWidth=2.2;
     for(let m=0;m<Math.round(r.v/unit)&&px<W-120;m++){if(m%5<4){const jx=(rnd(j*31+m)-.5)*3;x.beginPath();x.moveTo(px+jx,y-14);x.lineTo(px-jx,y+16);x.stroke();px+=10}else{x.beginPath();x.moveTo(px-40,y+10);x.lineTo(px+2,y-10);x.stroke();px+=16}}});
@@ -1155,7 +1159,7 @@ async function postcard(){const i=DS.sq;const c=cells[i];const v=DN.cells[i];if(
   const wrap=(t,y,col)=>{x.fillStyle=col;x.font=`36px ${fh}`;let line='';for(const w of t.split(' ')){const tt=line?line+' '+w:w;if(x.measureText(tt).width>W-200){x.fillText(line,100,y);y+=42;line=w}else line=tt}x.fillText(line,100,y);return y+58};
   const lst=(a)=>a.length?a.slice(0,7).join(', ')+(a.length>7?` and ${a.length-7} more`:''):'none';
   let yy=wrap(`Bred here in 1968–72, gone by 2008–11: ${lst(lost)}`,1040,C.loss);wrap(`New since then: ${lst(gained)}`,yy,C.gain);
-  x.fillStyle=C.soft;x.font=`26px ${fh}`;x.fillText('Birds per km²: BTO modelled densities 2007–09, scaled by BBS trends · bred here: BTO/BWI/SOC atlases · uk-nature-data.vercel.app',100,1280,W-200);
+  x.fillStyle=C.soft;x.font=`26px ${fh}`;x.fillText('Birds per km²: BTO modelled densities 2007–09, scaled by BBS trends · bred here: BTO/BWI/SOC atlases · nature.matthewgarner.me',100,1280,W-200);
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`shifting-field-${c.h}.png`;const file=new File([blob],name,{type:'image/png'});
   if(navigator.canShare&&MOB.matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`A postcard from ${c.h}`});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -1204,7 +1208,7 @@ async function openSpecies(k){const n=spName(k);if(!n)return;const box=$('#sp');
   const head=document.createElement('div');head.className='sp-head';box.appendChild(head);const pi=plateImg(n);if(pi)head.appendChild(pi);
   head.insertAdjacentHTML('beforeend',`<div><h3>${n}</h3><div class="lat">${NM[k].latin||''}</div></div>`);
   const tr=TR[k];if(tr&&tr.Mass){const wt=document.createElement('div');wt.className='wt';const cv=document.createElement('canvas');wt.appendChild(cv);drawCoins(cv,tr.Mass);
-    const nc=Math.max(1,Math.round(tr.Mass/8.75));wt.insertAdjacentHTML('beforeend',`<span class="hand" style="font-size:15px">weighs ${nc} × £1</span>`);cv.setAttribute('aria-label',`Weighs about ${Math.round(tr.Mass)} g, as much as ${nc} pound coins`);head.appendChild(wt)}
+    const nc=Math.max(1,Math.round(tr.Mass/8.75));wt.insertAdjacentHTML('beforeend',`<span class="hand" style="font-size:15px">${Math.round(tr.Mass)} g ≈ ${nc} £1 coin${nc>1?'s':''}</span>`);cv.setAttribute('aria-label',`Weighs about ${Math.round(tr.Mass)} g, as much as ${nc} pound coins`);head.appendChild(wt)}
   const pan=(t,cls)=>{const p=document.createElement('div');p.className='pan'+(cls?' '+cls:'');p.innerHTML=`<span class="t">${t}</span>`;box.appendChild(p);return p};
   const yk=byKey(k),yr=!!(BY&&BY.typ[yk]);const mob=MOB.matches;const colW=Math.floor((box.clientWidth-(mob?32+14:52+26))/2);
   // map then and now
@@ -1214,7 +1218,7 @@ async function openSpecies(k){const n=spName(k);if(!n)return;const box=$('#sp');
   // numbers since 1970
   const rows=spNumbers(k,n);if(rows){const p=pan('How many breed in the UK');const cv=document.createElement('canvas');p.appendChild(cv);drawNumbers(cv,rows,colW);
     const f=rows[rows.length-1][1]/rows[0][1];cv.setAttribute('aria-label',`UK breeding numbers: for every 100 in ${rows[0][0]} there were ${Math.round(f*100)} in 2024`);
-    p.insertAdjacentHTML('beforeend',`<span class="k">${rows[0][0]}: ${Math.round(rows[0][1])} birds · 2024: <b style="font-weight:400;color:${f>1.25?'var(--gain)':f<.8?'var(--loss)':'var(--ink)'}">${rows[rows.length-1][1]<1?'less than one':Math.round(rows[rows.length-1][1])}</b><br>UK breeding numbers, in proportion</span>`)}
+    const pct=Math.round((f-1)*100);p.insertAdjacentHTML('beforeend',`<span class="k"><b style="font-weight:400;color:${f>1.25?'var(--gain)':f<.8?'var(--loss)':'var(--ink)'}">${pct>0?'+':pct<0?'−':''}${Math.abs(pct)}%</b> ${rows[0][0]} to 2024<br>drawn to scale: biggest year = 20 birds</span>`)}
   else{const p=pan('How many breed in the UK');p.insertAdjacentHTML('beforeend',`<span class="k">Too few breed in the UK for the yearly count${B[n]?`; it bred in ${sq(B[n])[1].toLocaleString()} squares in 2008–11`:''}.</span>`)}
   // its year
   if(yr){const p=pan('When it is here','song');const cv=document.createElement('canvas');p.appendChild(cv);drawYearStrip(cv,BY.typ[yk],box.clientWidth-(mob?32:52));cv.setAttribute('aria-label',`Weeks of the year it is reported in Britain`)}
