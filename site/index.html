@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>The Shifting Field</title>
+<link rel="icon" type="image/png" href="icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap">
@@ -92,6 +93,12 @@ input[type=range]{width:100%;accent-color:#2a2119}
 #byear,#clock{cursor:pointer}
 footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:8px;font-size:15px;color:var(--ink-soft)}
 footer p{margin:0;max-width:80ch}
+/* The way back to Matthew's other sites, in this notebook's own hand. */
+.by{font-family:var(--f-sc);letter-spacing:.04em;font-size:20px;line-height:1;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -6px}
+.sites{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px;border-top:1px solid var(--rule);padding-top:6px;font-family:var(--f-sc);letter-spacing:.04em;font-size:17px}
+.sites a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.by:hover,.sites a:hover,.sites a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.by:focus-visible,.sites a:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 
 /* ---------- Pickers (replace rows of pills) ---------- */
 .ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
@@ -413,6 +420,7 @@ footer details p{margin:8px 0 0}
 <div class="wrap">
 <section aria-label="A year of birds over Britain" class="fhero">
 <header>
+  <a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a>
   <div class="sc">Britain's birds &amp; wild plants · ten-kilometre squares · 1968 to 2026</div>
   <h1>The <i>Shifting</i> Field</h1>
   <div class="hand">Which birds have gained and lost ground in Britain, how many live near you, and what they sound like</div>
@@ -540,6 +548,7 @@ footer details p{margin:8px 0 0}
   <p>Arrival day = the day a species' share of all eBird records in that band reaches half its settled May level, which corrects for the growth in eBird use. Records before 2014 behave differently and are left out; 2026 will be added once eBird passes it to GBIF. Plant pictures are public-domain plates from Thomé's Flora von Deutschland (1885), and bird pictures from Naumann's Naturgeschichte der Vögel Mitteleuropas (1896–1905), both from Internet Archive scans. 2026 arrivals use Birda sightings (CC-BY-NC); 2026 flowering and recent squares use iNaturalist and iRecord; recent bird trends use the UK Breeding Bird Survey 2025 report (BTO/JNCC/RSPB). Each bird's page adds Defra's long-term UK breeding trends from 1970. Every step and check is written up in METHODS.md beside the code.</p></details>
   <details><summary>Data citations and licences</summary><p>Data: Gillings et al. (2019), BTO bird atlases 1968–2011, CC-BY-NC 4.0 · Stroh et al. (2023), BSBI Plant Atlas 2020 (incl. seasonal apparency), CC-BY 4.0 · Massimino, BTO (2023), modelled 1 km bird densities 2007–09, CC-BY-NC 4.0; BBS population trends 2025, OGL v3. Defra, Wild bird populations in the UK and England, 1970 to 2025 (RSPB, BTO, WWT, JNCC), OGL v3. The BTO/JNCC/RSPB Breeding Bird Survey is a partnership jointly funded by the BTO, RSPB and JNCC, with fieldwork conducted by volunteers · eBird Observation Dataset via GBIF, Cornell Lab of Ornithology, CC-BY 4.0 · Met Office Hadley Centre Central England Temperature, OGL v3. · AVONET bird traits, Tobias et al. (2022), CC-BY 4.0 · bird recordings from iNaturalist observers under the licences listed below. Prototype, November 2026.</p></details>
   <details><summary>Recording credits</summary><p id="credits" style="font-size:14px"></p></details>
+  <nav class="sites" aria-label="Sites by Matthew Garner"><a href="https://www.matthewgarner.me/">Matthew Garner</a><a href="https://tools.matthewgarner.me/">Tools</a><a href="https://energy.matthewgarner.me/">Energy</a><a href="https://tools.matthewgarner.me/volvelle/">Volvelle</a><a href="./" aria-current="page">The Shifting Field</a></nav>
 </footer>
 </div>
 
