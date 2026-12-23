@@ -1,10 +1,10 @@
-<!doctype html><html lang="en-GB"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en-GB" class="walking"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>The Shifting Field</title>
 <meta name="description" content="Maps, old drawings and birdsong showing which birds, plants and insects have gained and lost ground in Britain, and which live near you.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="modulepreload" href="3d/three.min.js"><link rel="modulepreload" href="3d/paper.js"><link rel="modulepreload" href="3d/wood.js"><link rel="modulepreload" href="3d/walk.js"><link rel="preload" as="fetch" crossorigin href="3d/wood.json">
+<link rel="modulepreload" href="3d/three.min.js"><link rel="modulepreload" href="3d/paper.js"><link rel="modulepreload" href="3d/wood.js"><link rel="modulepreload" href="3d/walk.js"><link rel="modulepreload" href="3d/walk-ui.js"><link rel="preload" as="fetch" crossorigin href="3d/wood.json">
 <style>
 /* Fonts are kept on this site (Latin letters only, SIL Open Font Licence, see fonts/) */
 @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -434,10 +434,11 @@ footer details p{margin:8px 0 0}
 /* ---------- The paper scenes: edge to edge ---------- */
 section.full{padding:0!important;gap:0;display:block;position:relative}
 section.full>.host{min-height:100vh;min-height:100svh}
-#wood{scroll-snap-align:none}#wood.plain{min-height:0}#wood.plain>.host{min-height:0;padding:28px max(24px,4vw)}#wood.plain .on{display:none}
+#wood>.host{min-height:1100vh}#wood.set>.host{min-height:0}#wood.plain{min-height:0}#wood.plain>.host{min-height:0;padding:28px max(24px,4vw)}#wood.plain .on{display:none}
 html.walking{scroll-snap-type:none}
-.site{margin:0;gap:2px;color:var(--ink)}.site .by{color:var(--ink)}.site h1{font-size:clamp(38px,5vw,66px)}.site p{margin:2px 0 0;font:500 clamp(20px,1.7vw,24px)/1.15 var(--f-hand);max-width:25ch}
-.on{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:500 21px/1 var(--f-hand);color:var(--ink);background:var(--paper);border-radius:4px 3px 6px 4px;box-shadow:0 3px 9px #0005}.on:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.site{margin:0 0 12px;gap:2px;color:var(--ink);background:var(--paper);padding:14px 20px 12px 18px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:0 3px 9px #0005;width:max-content;max-width:100%;box-sizing:border-box}.site .by{min-height:32px;margin:-6px 0 -2px;pointer-events:auto}.site .by{color:var(--ink)}.site h1{font-size:clamp(38px,5vw,66px)}.site p{margin:2px 0 0;font:500 clamp(20px,1.7vw,24px)/1.15 var(--f-hand);max-width:30ch;text-wrap:pretty}@media (max-width:760px){.site h1{font-size:36px}.site p{font-size:19px}}@media (max-width:350px){.site{padding:10px 14px 9px}.site h1{font-size:32px}.site p{font-size:18px}}
+.on{all:unset;white-space:nowrap;flex:none;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:500 21px/1 var(--f-hand);color:var(--ink);background:var(--paper);border-radius:4px 3px 6px 4px;box-shadow:0 3px 9px #0005}.on:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+@media (max-width:350px){#wood .on[slot=skip]{padding:0 9px;font-size:18px}}
 /* the maps and cards, one tap behind the paper scenes */
 #maps{position:fixed;inset:0;z-index:38;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 #maps.open{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -449,7 +450,7 @@ html.maps #dots,html.maps #guide{visibility:hidden}
 
 <section aria-label="A wood through the year" class="full" id="wood"><div class="host">
   <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
-  <button slot="skip" class="on" type="button" data-next>skip the walk ↓</button>
+  <button slot="skip" class="on" type="button" data-next aria-label="Skip the walk">skip<span class="dt">&nbsp;the walk</span>&nbsp;↓</button>
   <button slot="after" class="on" type="button" data-next>on to the birds ↓</button>
 </div></section>
 
@@ -1411,12 +1412,18 @@ async function boot(){
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{showSpring();drawDens();if(CH.on)drawChorus();drawClock();drawStripes();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawTally()});
 }
-/* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 3 seconds, or as soon as someone moves on. */
+/* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 8 seconds, or as soon as someone moves on. */
 const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
 document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>nextUp.scrollIntoView({behavior:'smooth'}));
 /* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
 const freely=()=>document.documentElement.classList.toggle('walking',nextUp.getBoundingClientRect().top>2);addEventListener('scroll',freely,{passive:true});addEventListener('resize',freely);freely();
-let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',r,{once:true});setTimeout(r,3000);if(location.hash.startsWith('#bird='))r()});
+/* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
+const loosen=()=>{if(Math.abs(nextUp.getBoundingClientRect().top)<4)document.documentElement.classList.add('walking')};let ty=0,touching=false,idle;
+addEventListener('wheel',e=>{if(e.deltaY<0)loosen()},{passive:true});addEventListener('keydown',e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,select,dialog'))loosen()});
+addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',e=>{if(e.touches[0].clientY>ty+3)loosen()},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{touching=false;settle()},{passive:true});
+/* and never rest half in the wood and half on the next screen */
+function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoundingClientRect().top,h=innerHeight;if(touching||t<=2||t>=h-2)return;scrollBy({top:t<h*.6?t:t-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},260)}addEventListener('scroll',settle,{passive:true});
+let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(location.hash.startsWith('#bird='))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
 new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
 import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
