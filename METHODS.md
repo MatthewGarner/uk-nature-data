@@ -705,9 +705,11 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 **Speed.** A finished picture of the current week (`site/3d/poster/`, made by `scripts/wood_posters.js` from the wood itself, in daylight, for the whole UK) is shown first, and the 3D fades in over the same view. The wood is made in stretches of 20 units just ahead of the walker and thrown away behind. When you stand still the wood is drawn once and then only the birds, butterflies and falling leaves are drawn over it, 30 times a second at most. Nothing is drawn off screen or while the page is hidden, and slow devices get a softer picture. Measured on 23 December 2026 in a headless browser (390 x 664, 1.6 Mbps, 150 ms, processor slowed four times), before and after: something to look at 6.6 s and 1.6 to 1.8 s; the living wood 6.6 s and 4.1 to 4.4 s; longest freeze 2.3 s and 0.5 s; first download 742 and 502 kB. Drawing without a graphics chip at twice the pixels, middle of four dates: about 400 and 250 ms a picture while walking, 400 and 28 ms while standing still. Risers and fallers, the same way: first picture 2.3 s and 1.4 s, living scene 2.3 s and 3.4 s, longest freeze 1.0 s and 0.4 s, download 483 and 458 kB. No real phone has been measured.
 
+**The path** is one strip of paper. Its edges depend only on the place (`verge` in `site/3d/wood.js`), so the pieces it is made in meet exactly; the ground sheets under it show their cream tear only here and there, well away from it. `#first` in `site/index.html` repeats the same sums. A name is shown only while its subject is in view and nothing of another kind stands just in front of it.
+
 **Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
 
-**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` and `check_first.js` (see their first lines) after any change to how the wood looks.
 
 ## HE. Want to help? (the ending, `site/help/`)
 

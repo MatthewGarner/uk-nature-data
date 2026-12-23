@@ -11,6 +11,8 @@ const CHUNK = 20, SEE = 62; export const WALK = 1;       // WALK: the layer of t
 export const path = z => 2.3 * Math.sin(z * .043) + 1.1 * Math.sin(z * .101 + 1);
 const bank = P.wobble(12), lump = P.wobble(31), smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x) };
 const ground = (x, z) => { const d = Math.abs(x - path(z)); return smooth(1, 9, d) * (.75 + .5 * bank((x + z * .6) * .11 + 60)) + smooth(.9, 2.2, d) * .1 * lump(x * .8 + z * .37 + 300) - .06 * (1 - smooth(.6, 1.2, d)) };
+// the two edges of the path, as distances from its middle (e: -1 left, 1 right). They depend only on the place, so the path runs on unbroken from one stretch to the next
+const bends = [P.wobble(431), P.wobble(432)], tears = [P.wobble(433), P.wobble(434)], verge = (e, z) => .82 + .08 * Math.sin(z * 1.3) + .08 * bends[e > 0 ? 1 : 0](z * .9 + 1e4) + .022 * tears[e > 0 ? 1 : 0](z * 5 + 1e4);
 
 // ---- the look of each part of the year. Colours in between are mixed
 const LOOK = [
@@ -112,14 +114,15 @@ export function makeWood(W, data) {
     const jobs = [], each = (size, seed, f) => { for (let k = Math.ceil(CHUNK * c / size - 1e-9); k * size < CHUNK * (c + 1) - 1e-9; k++) jobs.push(() => { r = P.dice(seed * 7919 + k * 104729 + 17); f(k, -k * size) }) };      // the k-th place along the whole path, whichever stretch it falls in. The work is cut into small jobs, so that it fits between two pictures
     const note = (k, x, y, z, rank, top) => list.push({ k, x, y, z, rank, top });
     const spray = (x, y, z, s) => sprays.add(0, 'spray', x, y, z, s * (r() < .5 ? -1 : 1), s, FULL, r(), r(), (r() - .5) * 1.2, .5);
-    // ground: overlapping sheets, each torn along its far edge, with the path laid over them
+    // ground: overlapping sheets, each torn along its far edge. The cream of the tear shows here and there, and not beside the path, so that no line runs out from it
     each(2.7, 1, (k, z) => {
-      const tear = P.wobble(200 + k), fine = P.wobble(700 + k), far = x => z - 3.1 - .55 * tear((x + 40) * .33) - .14 * fine((x + 40) * 2.1), mid = path(z - 1.5), row = (f, up) => xs.map(x => [x + mid, ground(x + mid, f(x)) + up, f(x)]), key = k % 2 ? 'a' : 'b';
-      H.quads(key, z, [row(() => z + .6, -.06), row(() => z - 1.2, .02), row(far, .1)], [0, .9, .43]); H.quads('cream', z, [row(x => far(x) + .3, .06), row(x => far(x) - .07 - .035 * fine(x * 3 + 90), .092)], [0, .8, .6]);
-      const w = z => .82 + .1 * Math.sin(z * 1.3), pr = P.wobble(400 + k), ps = [-1, -.6, -.2, .2, .6, 1], pf = q => far(q) + .2 + .1 * pr(q * 4 + 50), prow = (f, up, g = 0) => ps.map(q => { const Z = f(q), X = path(Z) + q * (w(Z) + g + .1 * pr(q * 2 + Z + 1e4)); return [X, ground(path(Z), Z) + up + .05 * (1 - Math.abs(q)), Z] });
-      H.quads('path', z, [prow(() => z + .6, .02), prow(() => z - .7, .07), prow(() => z - 1.9, .1), prow(pf, .15)], [0, .9, .43]); H.quads('cream', z, [prow(() => z + .6, 0, .05), prow(() => z - .7, .05, .05), prow(() => z - 1.9, .08, .05), prow(q => pf(q) - .06, .13, .05)], [0, .9, .43]);
+      const tear = P.wobble(200 + k), fine = P.wobble(700 + k), lip = x => (.07 + .035 * fine(x * 3 + 90)) * smooth(2, 4.5, Math.abs(x)) * smooth(-.1, .35, fine(x * .5 + 200)), far = x => z - 3.1 - .55 * tear((x + 40) * .33) - .14 * fine((x + 40) * 2.1), mid = path(z - 1.5), row = (f, up) => xs.map(x => [x + mid, ground(x + mid, f(x)) + up, f(x)]), key = k % 2 ? 'a' : 'b';
+      H.quads(key, z, [row(() => z + .6, -.06), row(() => z - 1.2, .02), row(far, .1)], [0, .9, .43]); H.quads('cream', z, [row(x => far(x) + .3, .06), row(x => far(x) - lip(x), .092)], [0, .8, .6]);
+      // the path: one long strip of paper over the sheets, made a piece at a time. Neighbouring pieces share their end points
+      const strip = (up, more) => Array.from({ length: 19 }, (_, j) => { const Z = -(k * 18 + j) * .15; return [-1, -.6, -.2, .2, .6, 1].map(q => { const X = path(Z) + q * (verge(q, Z) + more(q, Z)); return [X, ground(X, Z) + up, Z] }) });
+      H.quads('path', z, strip(.165, () => 0), [0, .9, .43]); H.quads('cream', z, strip(.155, (q, Z) => .055 + .025 * tears[q > 0 ? 0 : 1](Z * 3.1 + 2e4)), [0, .9, .43]);
       // grass and ferns standing along the torn edge
-      const blade = (key, x, z, h) => { const y = ground(x, z) - .05, d = (r() - .45) * h * .8; H.ribbon(key, [[x, y], [x + d * .25, y + h * .5], [x + d, y + h]], t => .085 * (1 - t) + .008, z) };
+      const blade = (key, x, z, h) => { const y = ground(x, z) - .05, d = (r() - .45) * h * .8; if (Math.abs(x - path(z)) > 1.08) H.ribbon(key, [[x, y], [x + d * .25, y + h * .5], [x + d, y + h]], t => .085 * (1 - t) + .008, z) };
       for (let i = 0; i < 46; i++) { const s = r() < .5 ? -1 : 1, d = 1.05 + Math.pow(r(), 1.6) * 9, x = mid + s * d, Z = z - 2.9 + r() * .5; for (let j = 0; j < 3; j++) blade('grass', x + (r() - .5) * .35, Z, .16 + r() * .3) }
       if (r() < .8) for (const s of [-1, 1]) if (r() < .6) { const x = mid + s * (1.9 + r() * 4), Z = z - 2.5, y = ground(x, Z) - .05; for (let f = -2; f <= 2; f++) { const L = .75 + r() * .5, a = f * .42 + (r() - .5) * .2, at = t => [x + Math.sin(a) * L * t + f * .1 * t * t, y + Math.cos(a) * L * t - .14 * Math.abs(f) * t * t]; H.ribbon('grass2', [0, .33, .66, 1].map(at), t => .03, Z + f * .02); for (let q = 1; q < 11; q++) for (const e of [-1, 1]) { const [X, Y] = at(q / 11), l = .24 * Math.sin((1 - q / 11.5) * 2.2 + .35); H.ribbon('grass2', [[X, Y], [X + Math.cos(a) * e * l, Y - Math.sin(a) * e * l + l * .35]], t => .055 * (1 - t) + .006, Z + f * .02) } } }
     });
@@ -149,7 +152,7 @@ export function makeWood(W, data) {
         if (c.clump) { const want = c.n / SPREAD / c.clump, groups = Math.floor(want) + (r() < frac(want) ? 1 : 0); for (let g = 0; g < groups; g++) { const zc = z0 - r() * STEP, s = r() < .5 ? -1 : 1, d0 = c.near + Math.pow(r(), 1.5) * (c.far - c.near); for (let j = 0; j < c.clump; j++) { const z = zc + (r() - .5) * 1.8, d = Math.max(c.near, d0 + (r() - .5) * (c.far > 6 ? 3.5 : 1.7)), x = path(z) + s * d, h = c.h * (.78 + r() * .4), y = ground(x, z) - .03, rank = frac((cell * 31 + g * c.clump + j) * .618 + id * .37); still.add(id, 'stand', x, y, z, wide(k, h) * (r() < .5 ? -1 : 1), h, uvOf(k), rank, r()); if (d < 2.6) note(k, x, y + h, z, rank, h) } } }
         else for (let i = 0; i < c.n / SPREAD * 1.1; i++) { const z = z0 - r() * STEP, x = path(z) + (r() - .5) * 3.6, y = 1 + r() * 1.5, rank = frac((cell * 7 + i) * .618 + id * .37); moving.add(id, 'fly', x, y, z, wide(k, c.h), c.h, uvOf(k), rank, r(), (r() - .5) * .5, .5); note(k, x, y + .35, z, rank, .3) }
       });
-      r = P.dice(cell * 193 + 77); for (let i = 0; i < 14; i++) { const z = z0 - r() * STEP, x = path(z) + (r() < .5 ? -1 : 1) * Math.pow(r(), 1.3) * 5; still.add(LIT, 'litter', x, ground(x, z) + .1, z, .17 + r() * .08, .3 + r() * .1, uvOf('oak'), r(), r(), r() * 6.3, .5) }
+      r = P.dice(cell * 193 + 77); for (let i = 0; i < 14; i++) { const z = z0 - r() * STEP, x = path(z) + (r() < .5 ? -1 : 1) * Math.pow(r(), 1.3) * 5; still.add(LIT, 'litter', x, ground(x, z) + .165, z, .17 + r() * .08, .3 + r() * .1, uvOf('oak'), r(), r(), r() * 6.3, .5) }
     });
     // birds: each has a branch reaching in over the path, placed where it will be passed while the bird is here
     each(6.4, 4, (i, z0) => {
@@ -189,7 +192,7 @@ export function makeWood(W, data) {
     guests: [], comes: null,
     invite(z, w, broad) {
       wood.leave(); const q = P.dice(Math.round(-z * 7) + 11), c = new Cards(), out = f => names.filter(k => f(CAST[k]) && on(k, w) > .35), any = a => a[Math.floor(q() * a.length)], s = q() < .5 ? 1 : -1, d = broad ? 7.6 : 5.9, n = [];
-      const birds = out(c => c.foot !== undefined).filter(k => k !== 'robin'), b = !birds.length || q() < .6 ? 'robin' : any(birds), B = CAST[b], zb = z - d, xb = path(zb) + s * .5, yb = ground(xb, zb) + .02, h = B.h * 1.1; c.add(BIRD, 'perch', xb, yb, zb, wide(b, h) * -s * B.face, h, uvOf(b), 0, q(), 0, B.foot); n.push({ k: b, slot: BIRD, x: xb, y: yb + h * (1 - B.foot), z: zb, rank: 0 });
+      const birds = out(c => c.foot !== undefined).filter(k => k !== 'robin'), b = !birds.length || q() < .6 ? 'robin' : any(birds), B = CAST[b], zb = z - d, xb = path(zb) + s * .5, yb = ground(xb, zb) + .15, h = B.h * 1.1; c.add(BIRD, 'perch', xb, yb, zb, wide(b, h) * -s * B.face, h, uvOf(b), 0, q(), 0, B.foot); n.push({ k: b, slot: BIRD, x: xb, y: yb + h * (1 - B.foot), z: zb, rank: 0 });
       const caps = out(c => c.clump).filter(k => ['elfcup', 'pennybun', 'flyagaric', 'amethyst'].includes(k)), pl = caps.length ? any(caps) : any(out(c => c.clump)); if (pl) for (let i = 0; i < 5; i++) { const Z = z - d - .9 + q() * 1.5, X = path(Z) - s * (1.02 + i * .17 + q() * .1), y = ground(X, Z) - .03, h = CAST[pl].h * (.75 + q() * .45); c.add(PLANT, 'stand', X, y, Z, wide(pl, h) * (q() < .5 ? -1 : 1), h, uvOf(pl), i * .12, q()); if (i === 1) n.push({ k: pl, slot: PLANT, x: X, y: y + h, z: Z, rank: 0 }) }
       const fl = any(out(c => c.fly)); if (fl) { const Z = z - d + .8, x = path(Z) - s * .3; c.add(FLY, 'fly', x, 1.35, Z, wide(fl, CAST[fl].h), CAST[fl].h, uvOf(fl), 0, q(), 0, .5); n.push({ k: fl, slot: FLY, x, y: 1.7, z: Z, rank: 0 }) }
       const m = c.mesh(cardMat, CARD, 9e3 - 1); m.layers.set(WALK); scene.add(m); wood.comes = m; wood.guests = n; wood.arrive(0, 0, 0);
