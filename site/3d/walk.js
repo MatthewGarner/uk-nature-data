@@ -7,7 +7,9 @@
 // This file is only the page parts, so it is small and quick. A finished picture of the wood in the right week (poster/) is shown first; the 3D
 // (stage.js, wood.js, three.min.js) is fetched behind it and fades in over the same view. The walk starts on today's date and lasts a year.
 import { CSS, HTML } from './walk-ui.js';
-import { rest } from '../slowly.js';
+import { rest, slowly } from '../slowly.js';
+import { WOOD, strokes } from './strokes.js';
+import { drew, spare } from './spare.js';
 import { alive } from './alive.js';
 
 const WEEKS = 52, STEP = 5;
@@ -140,15 +142,20 @@ if (!calm && st.to < .3 && !document.hidden) life = alive(stage, poster, $('#tag
   const row = ([n, v]) => { const p = v.map((x, i) => `${i ? 'L' : 'M'}${i + .5} ${(10 - 9 * x).toFixed(2)}`).join(''); return `<div class="r"><span>${n}</span><svg viewBox="0 0 52 10.4" preserveAspectRatio="none" aria-hidden="true"><path d="${p}L51.5 10.2L.5 10.2Z"/></svg></div>` };
   $('#chart').innerHTML = $('#flat').innerHTML = `<div class="cal"><div class="r ms"><span></span><div>${M.map(m => `<i>${m[0]}</i>`).join('')}</div></div>${['Flowers', 'Trees', 'Birds', 'Butterflies', 'Fungi'].map(h => `<h3>${h}</h3>` + g[h].map(row).join('')).join('')}</div>` }
 
+// the papers are drawn while the 3D is on its way
+const papers = (async () => { const t = {}; for (const k in WOOD) { t[k] = document.createElement('canvas'); await slowly(strokes(t[k], WOOD[k])) } return t })();
+const no3d = () => { W = wood = null; life?.(true); box.classList.remove('ready'); box.classList.add('no3d'); sign(); ready(false) };
+let came = false;
 try {
   for (const n of files(Math.round(W0), 0)) early.set(n, fetchOne(n));
-  const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();
-  for (let done = false; !done;) { done = wd.grow(-(st.o + st.w) * STEP, 12); await rest() }
-  W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.compile(); seen = true;
-} catch (e) { console.warn(e); W = wood = null; life?.(true); box.classList.add('no3d'); sign(); ready(false) }
+  const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); came = true; const w3 = A.makeStage(canvas), wd = B.makeWood(w3, data, await papers); await rest(); let shaders;
+  for (let done = false; !done;) { done = wd.grow(-(st.o + st.w) * STEP, 12); if (wd.fresh) shaders ??= w3.compile(); await rest() }      // the shaders are made ready beside the rest of the wood
+  W = w3; wood = wd; seen = false; await pictures(true); await shaders; await W.compile();
+  st.w = st.to; shown = ''; tell(); fit(); st.redo = false; seen = true; if (size) drew(W.ren).then(ok => { if (!ok) { console.warn('nothing drawn'); if (!spare(null, true)) no3d() } });
+} catch (e) { console.warn(e); if (!(came || e instanceof SyntaxError) || !spare(e, true)) no3d(); else W = null }
 if (W) {
-  st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); life?.(); ready(true); wake(); if (calm) visitStill();
-  new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
+  box.classList.add('ready'); life?.(); ready(true); requestAnimationFrame(wake); if (calm) visitStill();
+  new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); box.classList.remove('ready') }); canvas.addEventListener('webglcontextrestored', () => { box.classList.add('ready'); got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
   if (ask.has('test')) Object.assign(self, { root, wood, W, st, draw, level, where, pictures, stop() { seen = false; cancelAnimationFrame(run); run = 1 } });
 }
 }
