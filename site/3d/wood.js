@@ -91,7 +91,7 @@ export const CAST = {
 
 const SPREAD = 22;      // CAST.n is how many stand along this many weeks of path
 export function makeWood(W, data) {
-  const names = Object.keys(CAST), N = names.length + 1, LIT = names.length, scene = W.scene, OUT = Object.fromEntries(names.map(k => [k, 1])); let r = P.dice(1);
+  const names = Object.keys(CAST), N = names.length + 4, LIT = names.length, BIRD = LIT + 1, PLANT = LIT + 2, FLY = LIT + 3, scene = W.scene, OUT = Object.fromEntries(names.map(k => [k, 1])); let r = P.dice(1);
   const curve = (v, w) => { const i = Math.floor(w), f = w - i; return v[((i % 52) + 52) % 52] * (1 - f) + v[(((i + 1) % 52) + 52) % 52] * f };
   const on = (k, w) => (data.on[k] ? curve(data.on[k], w) : 1) * OUT[k];      // OUT: how much of each to show here, 1 unless a place has been chosen
 
@@ -183,7 +183,18 @@ export function makeWood(W, data) {
   const greens = [[10, '#aab45a'], [16, '#93ac52'], [22, '#6d9047'], [32, '#5b7d40'], [40, '#74863a'], [52, '#8c8440']];
   const wood = {
     u, on, scene, sheet, names, OUT, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
-    up(n, w) { return on(n.k, w) > n.rank * .86 + .1 },
+    up(n, w) { if (n.slot) return u.uOn.value[n.slot] > .13; return on(n.k, w) > n.rank * .86 + .1 },
+    // ---- visitors. Stand still and a bird lands close by, something pushes up beside the path, a butterfly comes over: only things that are out now
+    guests: [], comes: null,
+    invite(z, w, broad) {
+      wood.leave(); const q = P.dice(Math.round(-z * 7) + 11), c = new Cards(), out = f => names.filter(k => f(CAST[k]) && on(k, w) > .35), any = a => a[Math.floor(q() * a.length)], s = q() < .5 ? 1 : -1, d = broad ? 7.6 : 5.9, n = [];
+      const birds = out(c => c.foot !== undefined).filter(k => k !== 'robin'), b = !birds.length || q() < .6 ? 'robin' : any(birds), B = CAST[b], zb = z - d, xb = path(zb) + s * .5, yb = ground(xb, zb) + .02, h = B.h * 1.1; c.add(BIRD, 'perch', xb, yb, zb, wide(b, h) * -s * B.face, h, uvOf(b), 0, q(), 0, B.foot); n.push({ k: b, slot: BIRD, x: xb, y: yb + h * (1 - B.foot), z: zb, rank: 0 });
+      const caps = out(c => c.clump).filter(k => ['elfcup', 'pennybun', 'flyagaric', 'amethyst'].includes(k)), pl = caps.length ? any(caps) : any(out(c => c.clump)); if (pl) for (let i = 0; i < 5; i++) { const Z = z - d - .9 + q() * 1.5, X = path(Z) - s * (1.02 + i * .17 + q() * .1), y = ground(X, Z) - .03, h = CAST[pl].h * (.75 + q() * .45); c.add(PLANT, 'stand', X, y, Z, wide(pl, h) * (q() < .5 ? -1 : 1), h, uvOf(pl), i * .12, q()); if (i === 1) n.push({ k: pl, slot: PLANT, x: X, y: y + h, z: Z, rank: 0 }) }
+      const fl = any(out(c => c.fly)); if (fl) { const Z = z - d + .8, x = path(Z) - s * .3; c.add(FLY, 'fly', x, 1.35, Z, wide(fl, CAST[fl].h), CAST[fl].h, uvOf(fl), 0, q(), 0, .5); n.push({ k: fl, slot: FLY, x, y: 1.7, z: Z, rank: 0 }) }
+      const m = c.mesh(cardMat, CARD, 9e3 - 1); m.layers.set(WALK); scene.add(m); wood.comes = m; wood.guests = n; wood.arrive(0, 0, 0);
+    },
+    arrive(bird, plant, fly) { const e = x => Math.max(0, Math.min(1, x)); u.uOn.value[BIRD] = e(bird) * .14; u.uOn.value[PLANT] = e(plant) * .62; u.uOn.value[FLY] = e(fly) * .14 },
+    leave() { if (wood.comes) { scene.remove(wood.comes); wood.comes.geometry.dispose(); wood.comes = null } wood.guests = []; wood.arrive(0, 0, 0) },
     // put one of the picture files in its place on the sheet
     put(name, img) {
       const f = data.files[name], t = new T.CanvasTexture(img); t.colorSpace = T.SRGBColorSpace; t.flipY = true; W.ren.copyTextureToTexture(t, sheet, null, new T.Vector2(f.x, f.y)); t.dispose();

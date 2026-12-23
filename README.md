@@ -14,7 +14,7 @@ Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per gro
 
 `site/flocks.html` is a 3D paper prototype: eleven kinds of UK wildlife that are rising or falling, one scene each (METHODS.md, section MU). Its code is in `site/3d/`, and the main page does not link to it or load it.
 
-`site/wood.html` is a paper wood to walk through from January to December (prototype, METHODS section WD).
+`site/wood.html` is a paper wood to walk through for a year, starting today (prototype, METHODS section WD).
 
 Fonts are served from `site/fonts/` rather than Google Fonts.
 
