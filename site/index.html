@@ -152,6 +152,7 @@ header{grid-column:1/-1}
 #dots button{all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center}
 #dots button::after{content:'';width:6px;height:6px;border-radius:50%;border:1.2px solid var(--ink-soft);opacity:.6;transition:all .25s}
 #dots button[aria-current="true"]::after{background:var(--ink);border-color:var(--ink);opacity:1;transform:scale(1.25)}
+#dots.over-wood button::after{border-color:#f6eedc;opacity:1;box-shadow:0 0 0 1px #2a211966,0 0 5px #2a2119}#dots.over-wood button[aria-current="true"]::after{background:#f6eedc}
 #guide{position:fixed;right:max(1px,env(safe-area-inset-right,0px));top:0;z-index:31;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
 #robin{all:unset;cursor:pointer;display:block;width:46px;filter:drop-shadow(0 1px 1px rgba(42,33,25,.25))}
 #robin img{display:block;width:46px;height:auto;transform:scaleX(-1)}
@@ -434,6 +435,13 @@ html.walking{scroll-snap-type:none}
 #wood{--f-sc:'SC First','IM Fell English SC',Georgia,serif;--f-hand:'Caveat First','Caveat','Segoe Print',cursive;--f-display:'IM Fell First','IM Fell English',Georgia,serif}
 .site{margin:0 0 12px;gap:2px;color:var(--ink);background:var(--paper);padding:14px 20px 12px 18px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:0 3px 9px #0005;width:max-content;max-width:100%;box-sizing:border-box}.site .by{min-height:32px;margin:-6px 0 -2px;pointer-events:auto}.site .by{color:var(--ink)}.site h1{font-size:clamp(38px,5vw,66px)}.site p{margin:2px 0 0;font:500 clamp(20px,1.7vw,24px)/1.15 var(--f-hand);max-width:30ch;text-wrap:pretty}@media (max-width:760px){.site h1{font-size:36px}.site p{font-size:19px}}@media (max-width:350px){.site{padding:10px 14px 9px}.site h1{font-size:32px}.site p{font-size:18px}}
 .on{all:unset;white-space:nowrap;flex:none;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:500 21px/1 var(--f-hand);color:var(--ink);background:var(--paper);border-radius:4px 3px 6px 4px;box-shadow:0 3px 9px #0005}.on:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.more{display:block}
+/* boards on the signpost, pointing one way and then the other */
+.arms{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 4px #0006)}.arms p{margin:0 0 5px;padding:6px 16px 7px;background:var(--ink);color:#f6eedc;border-radius:4px 6px 3px 5px;font:500 21px/1.1 var(--f-hand);white-space:nowrap}
+.arms button{all:unset;box-sizing:border-box;cursor:pointer;height:44px;width:228px;display:grid;place-items:center;font:400 20px/1 var(--f-display);color:#2a2119;white-space:nowrap;background:linear-gradient(#f6eedc,#f6eedc) content-box;padding:2px 0;--x:14px;transform:translateX(var(--x)) rotate(-.8deg);clip-path:polygon(0 7%,92% 3%,100% 50%,92% 96%,1% 93%)}
+.arms button:nth-of-type(even){--x:-14px;transform:translateX(var(--x)) rotate(.7deg);clip-path:polygon(8% 4%,100% 6%,99% 94%,8% 97%,0 50%)}.arms button:first-of-type{background-image:linear-gradient(#f3c07c,#f3c07c)}.arms button:hover{background-image:linear-gradient(#ffe2b0,#ffe2b0)}.arms button:focus-visible{outline:2px dashed #2a2119;outline-offset:-8px}
+@media (max-height:600px){.arms button{height:38px;font-size:18px}.arms p{font-size:19px;padding-block:3px 4px}}@media (max-height:460px){.arms{display:grid;grid-template-columns:auto auto;gap:0 6px}.arms p{grid-column:1/-1;justify-self:center}.arms button{--x:0px;width:200px}}
+#wood.plain .arms{align-items:start}
 @media (max-width:350px){#wood .on[slot=skip]{padding:0 9px;font-size:18px}}
 /* the maps and cards, one tap behind the paper scenes */
 #maps{position:fixed;inset:0;z-index:38;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
@@ -488,8 +496,10 @@ all.sort((a,b)=>a[0]-b[0]);for(const[z,d]of all)if(z<z0-.6)d();
 if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76ad':'#f7c49c';x.fillRect(0,0,W,H)}}
 </script>
   <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
-  <button slot="skip" class="on" type="button" data-next aria-label="Skip the walk">skip<span class="dt">&nbsp;the walk</span>&nbsp;↓</button>
-  <button slot="after" class="on" type="button" data-next>on to the birds ↓</button>
+  <button slot="skip" class="on" type="button" data-next aria-label="Next scene: one bird’s year in Britain">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
+  <span slot="more" class="more">the first of seven scenes</span>
+  <!-- the signpost where the path ends: a board for each scene that follows. Keep it in step with the sections below -->
+  <nav slot="after" class="arms" aria-label="The other scenes"><p>six more scenes this way ↓</p><button type="button" data-next>One bird’s year</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#wheel">When flowers are out</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
 </div></section>
 
 <div class="wrap">
@@ -533,7 +543,7 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
 </section>
 
 
-<section aria-label="Early and late springs">
+<section aria-label="Early and late springs" id="early">
   <div class="plate-h"><h2>How early spring came, 2014 to 2026</h2></div>
   <div class="cap" data-for="birds">Each row is a year. The dark line follows one bird, and each dot is the day it arrived in force: the day when its share of birdwatchers’ sightings reached half its summer level. The very first bird will have come earlier.<br><br>The short bar through a dot shows how sure we are of the date. The pale lines are the other migrants.<br><br>A row is orange when March and April were warm, and blue when they were cool. The strip above goes back further: one thin line for every spring since 1659, bluer or redder than the average for 1659–1900.<br><br>2026* has open dots. eBird’s records for that spring are not out yet, so they come from another app, Birda, matched to eBird over 2023–25. House Martin is left out for 2026 because the two did not agree.<br><br>Sources: eBird; Birda; Met Office Central England Temperature. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (E).</div>
   <div class="cap" data-for="flowers">Each dot is a year. It shows how many days earlier or later than usual 14 spring and summer flowers were found. It is the middle one of the 14. The dotted line is “usual”, the middle of 2015–26.<br><br>A column is orange when February to May was warm, and blue when it was cool. Flowers come about 3 days earlier for every extra 1 °C. The red dot is 2026.<br><br>The strip above has one thin line for every spring since 1659, bluer or redder than the average for 1659–1900.<br><br>Sources: iNaturalist and iRecord; Met Office Central England Temperature. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F2).</div>
@@ -1152,7 +1162,7 @@ function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll
   // chapter dots
   const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');import('./seams.js').then(m=>m.seams(secs));
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));crossTo(i);nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));crossTo(i);nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));nav.classList.toggle('over-wood',e.target===WOOD);robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
   const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
   document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
@@ -1342,7 +1352,7 @@ async function boot(){
 }
 /* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 8 seconds, or as soon as someone moves on. */
 const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
-document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>nextUp.scrollIntoView({behavior:'smooth'}));
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>(b.dataset.next?$(b.dataset.next):nextUp).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 /* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
 let upAt=0;const upTop=()=>upAt-scrollY,freely=()=>document.documentElement.classList.toggle('walking',upTop()>2),measure=()=>{upAt=nextUp.getBoundingClientRect().top+scrollY;freely()};new ResizeObserver(measure).observe(WOOD);addEventListener('scroll',freely,{passive:true});measure();
 /* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
