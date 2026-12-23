@@ -3,4 +3,5 @@
 export { WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, Shape, Path, ShapeGeometry, BufferGeometry, BufferAttribute,
   InstancedBufferGeometry, InstancedBufferAttribute, PlaneGeometry, CircleGeometry, MeshLambertMaterial, MeshBasicMaterial, MeshDepthMaterial, ShaderMaterial,
   CanvasTexture, TextureLoader, DirectionalLight, HemisphereLight, Vector2, Vector3, DoubleSide, RepeatWrapping, SRGBColorSpace,
-  PCFShadowMap, RGBADepthPacking } from 'three';
+  PCFShadowMap, RGBADepthPacking, WebGLRenderTarget, DataTexture, RGBAFormat, FloatType, NearestFilter,
+  CustomBlending, NoBlending, OneFactor, OneMinusSrcAlphaFactor, GLSL3 } from 'three';

@@ -70,14 +70,41 @@ export function reed(s, plume, r, x, y, h, bend) {
   plume.line([at(.9), [tx + g * .12 * size, ty + .65 * size], [tx + g * .55 * size, ty + 1.35 * size]], .09, .02);
 }
 
-// ---- the world: renderer, camera and one lamp whose shadows are worked out once
-export function world(canvas) {
+// ---- the world: renderer, camera and one lamp. Paper that stands still is drawn once into two pictures, one for what lies
+// behind the moving things and one for what lies in front (layer FRONT). Each frame then only draws back, movers, front.
+// The pictures are redrawn when the camera moves or the size changes.
+export const FRONT = 1;
+export function world(canvas, sky = '#f8e3b4') {
   const ren = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap; ren.shadowMap.autoUpdate = false;
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 5, 400);
-  scene.add(new T.HemisphereLight('#ffdfe0', '#e0a3a8', 2.15));
-  const sun = new T.DirectionalLight('#fff3d2', 1.6); sun.position.set(-26, 46, 60); sun.target.position.set(0, 8, -8); sun.castShadow = true;
+  ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap; ren.shadowMap.autoUpdate = false; ren.autoClear = false;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 5, 400), stage = new T.Scene();
+  const hemi = new T.HemisphereLight('#ffdfe0', '#e0a3a8', 2.15), sun = new T.DirectionalLight('#fff3d2', 1.6);
+  sun.position.set(-26, 46, 60); sun.target.position.set(0, 8, -8); sun.castShadow = true; hemi.layers.enableAll(); sun.layers.enableAll();
   const s = sun.shadow; s.mapSize.set(2048, 2048); Object.assign(s.camera, { left: -58, right: 58, top: 42, bottom: -34, near: 5, far: 180 }); s.radius = 5; s.bias = -.0008; s.normalBias = .02;
-  scene.add(sun, sun.target);
-  return { ren, scene, cam, sun, redrawShadows() { ren.shadowMap.needsUpdate = true } };
+  scene.add(hemi, sun, sun.target);
+  const target = () => { const t = new T.WebGLRenderTarget(4, 4, { samples: 4, colorSpace: T.SRGBColorSpace, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); return t }, back = target(), front = target();
+  const quad = (t, order, clear) => {
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+    const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: { t: { value: t.texture } }, depthTest: false, depthWrite: false, transparent: true, blending: clear ? T.CustomBlending : T.NoBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
+      vertexShader: 'varying vec2 v; void main(){ v=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }',
+      fragmentShader: 'uniform sampler2D t; varying vec2 v; void main(){ vec4 c=texture2D(t,v); vec3 k=c.a>0.?c.rgb/c.a:vec3(0.); k=mix(k*12.92,1.055*pow(k,vec3(1./2.4))-.055,step(.0031308,k)); gl_FragColor=vec4(k*c.a,c.a); }' }));
+    m.frustumCulled = false; m.renderOrder = order; stage.add(m); return m;
+  };
+  quad(back, 0, false); quad(front, 9, true);
+  const size = new T.Vector2(), skyc = new T.Color(sky), none = new T.Color(0); let stale = true, shade = true;
+  const W = {
+    ren, scene, cam, sun, hemi, stage,
+    sky(c) { skyc.set(c); stale = true }, touch(shadows) { stale = true; if (shadows) shade = true },
+    resize(w, h, ratio) { ren.setPixelRatio(ratio); ren.setSize(w, h, false); ren.getDrawingBufferSize(size); back.setSize(size.x, size.y); front.setSize(size.x, size.y); stale = true },
+    draw() {
+      if (stale) {
+        const put = (t, layer, c, a) => { ren.setRenderTarget(t); ren.setClearColor(c, a); ren.clear(); layer < 0 ? cam.layers.enableAll() : cam.layers.set(layer); ren.render(scene, cam) };
+        if (shade) { ren.shadowMap.needsUpdate = true; put(back, -1, skyc, 1); shade = false }     // every sheet throws its shadow, front ones too
+        put(back, 0, skyc, 1); put(front, FRONT, none, 0); ren.setRenderTarget(null); cam.layers.set(0); stale = false;
+      }
+      ren.setClearColor(skyc, 1); ren.clear(); ren.render(stage, cam);
+    }
+  };
+  return W;
 }
+export const inFront = o => { o.traverse(m => m.layers.set(FRONT)); return o };
