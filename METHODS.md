@@ -19,6 +19,7 @@ excludes "no change". Anything else is shown, if at all, as "uncertain", never a
 | ATLAS-CH | Same release, `distribution_changes.csv` (BTO's own gain/loss/stable per square) | CC-BY-NC 4.0 | authoritative 1970→2010 presence |
 | ATLAS-PB | Same release, `percent_benchmark_species_detected.csv` | CC-BY-NC 4.0 | survey coverage per square |
 | BBS-D | BBS modelled 1 km densities 2007–09 (Zenodo 10402542) | CC-BY-NC | abundance surface |
+| BBS-C | BBS counts for every survey visit, 1994–2024 (Zenodo 18598453) | CC-BY-NC | paper landscape |
 | BBS-T | BTO/JNCC/RSPB BBS trends 2025 workbook (published 9 Apr 2026) | OGL v3 | country trends to 2024/25 |
 | PA | BSBI Plant Atlas 2020 hectad data, Frescalo trends, status | CC-BY | plant change |
 | FC-GRID | Forestry Commission 10 km grid attribute table (country per square) | OGL v3 | country lookup only |
@@ -701,6 +702,59 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 **Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
 
 **Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
+
+## PL. Britain as a paper landscape (`site/land.html`)
+
+A preview, not linked from the main site yet. It is meant to be judged against "How many birds live in each square" (D, M8), which it could replace. Hills are as high as a bird is common, in six periods from 1994–98 to 2019–24, for 17 birds. **The heights come from survey counts. The torn paper, colours, light and flying are invented.**
+
+**Input.** *The Breeding Bird Survey of the United Kingdom*, 1994–2024 (BTO/JNCC/RSPB, doi 10.5281/zenodo.18598453, CC BY-NC, described in Massimino and others 2025, Global Ecology and Biogeography 34:e13943). It holds every count on every survey: 1 km squares drawn at random within each region, walked twice each spring along two 1 km lines. This is new to the site. Section D uses the BTO's modelled map for 2007–09 and moves whole countries up or down; here each place has its own counts in each period.
+
+**Steps.**
+1. `land_prep.py`. Birds of one kind are added up over all distances and sections of a visit, and the higher of the two visits is kept, as the BTO does. A square walked that year with none seen is a nought. The extra upland and woodland squares and the squares next to others are left out, because they were not part of the random draw.
+2. Great Britain and the Isle of Man only: 5,486 squares and 78,002 square-years. Northern Ireland had 17 to 85 squares a year in 1994–98, too few for local hills.
+3. For each species, counts above its 99.5th percentile are lowered to that value, so that one huge flock does not make a mountain.
+4. `land_fit.py`. Near each point, a Poisson model says: count = square × period. Every square is compared with itself, so a change in which squares were walked does not look like a change in birds. Squares are weighted by distance with a bell curve (standard deviation 25 km), widened until every period has the weight of 40 squares, 60 km at most. Half of Great Britain needs 38 km or more, and the Highlands and islands need 60.
+5. The height is the model's average count for one square in one year, taken over all squares ever walked near there.
+6. `land_pack.py` works this out every 20 km, keeps it as one byte (square root scale) and `land-field.js` draws a smooth curve through the points. The hills fall to nothing over the last 10 km before the sea, so that each strip ends on the ground. That is drawing, not data. The label and a tap read the figure before this is done.
+7. "On an average survey walk" is the plain average of the model over all 10 km squares of Great Britain. The percentage compares it with 1994–98.
+
+**Fixed parameters.** 25 km, 40 squares, 60 km, 99.5th percentile, six periods (five years each, the last six).
+
+**Checks.**
+1. *Do the hills add up to the BTO's own trends?* (`land_check.py`) The model was added up by country and its change from the first period to the last set against the BTO's published 1995–2024 change, brought to the same 25.5 years at a steady rate. The typical (median) gap is 7% in England (103 species), 14% in Scotland (66) and 9% in Wales (58), and the correlation of the logs is 0.95 to 0.97. Where the BTO change is over 10%, the direction agrees for 99%, 88% and 93%. For the 17 birds shown, the median gap is 9%, and 41 of the 42 changes over 10% agree in direction. The Cuckoo's rise in Scotland is ×1.64 here and ×1.57 in the BTO's figures. The largest gap among the 17 is the Curlew in England (×0.41 here, ×0.70 there).
+2. *Could a change be chance?* The squares were drawn again at random 100 times and the model fitted each time. A local change is called clear if at least 98 of the 100 go the same way. Otherwise the label says "too close to call". Results:
+
+| Bird | Birds on an average walk, 1994–98 → 2019–24 | Change, with 95% range | Share of land where the change is clear |
+|---|---|---|---|
+| Cuckoo | 0.51 → 0.32 | ×0.62 (×0.58 to ×0.70) | 78% |
+| Willow Warbler | 2.9 → 2.1 | ×0.74 (×0.68 to ×0.80) | 64% |
+| Goldfinch | 1.6 → 4.2 | ×2.53 (×2.35 to ×2.67) | 99% |
+| Chiffchaff | 1.2 → 2.7 | ×2.38 (×2.23 to ×2.48) | 98% |
+| Blackcap | 1.0 → 2.4 | ×2.40 (×2.28 to ×2.58) | 99% |
+| Nuthatch | 0.20 → 0.38 | ×1.90 (×1.72 to ×2.07) | 95% |
+| Buzzard | 0.46 → 0.76 | ×1.65 (×1.47 to ×1.77) | 64% |
+| Woodpigeon | 13.4 → 17.8 | ×1.32 (×1.26 to ×1.39) | 67% |
+| Starling | 15.8 → 7.4 | ×0.47 (×0.44 to ×0.51) | 81% |
+| Swift | 3.0 → 1.1 | ×0.36 (×0.34 to ×0.40) | 80% |
+| Greenfinch | 2.9 → 0.93 | ×0.32 (×0.30 to ×0.34) | 91% |
+| Turtle Dove | 0.15 → 0.004 | ×0.03 (×0.02 to ×0.04) | 94% |
+| Curlew | 1.4 → 0.73 | ×0.51 (×0.45 to ×0.59) | 67% |
+| Lapwing | 2.3 → 1.0 | ×0.44 (×0.36 to ×0.53) | 79% |
+| House Martin | 2.1 → 1.1 | ×0.56 (×0.51 to ×0.63) | 62% |
+| Blue Tit | 5.5 → 5.1 | ×0.91 (×0.88 to ×0.94) | 36% |
+| Robin | 4.0 → 5.0 | ×1.24 (×1.19 to ×1.27) | 59% |
+
+**Caveats.** These are birds seen or heard on a walk, not all the birds there. Quiet birds are missed more than loud ones, so species can't be compared, and each has its own scale. A place borrows from its neighbours, so a hill is a district, not a village. Rare birds that the survey hardly meets (Red Kite and others whose places are kept secret) can't be shown. Each hill's top is the highest place at least 9 km from the sea, where the bird stands. The counts begin in 1994, so this covers 30 years, not the 50 of the atlases (M2). The atlases have no numbers of birds, only where they bred.
+
+**"Shifting north"** is used for the Cuckoo and Willow Warbler: lower in England and Wales and higher in Scotland, both here and in the BTO's trends. "Rising" and "falling" follow the average for Britain. "Steady" is a change of less than 10%.
+
+**Movement and speed.** Nothing moves until the reader asks, and nothing is drawn while the picture is at rest. With reduced motion on, each period replaces the last without sliding. Shadows are worked out from the heights in the same pass, so the scene is three things to draw. Without 3D, `land-flat.js` draws the same hills with a flat pen. First load about 500 kB compressed, then 6 to 19 kB for each further bird and 40 to 104 kB for a call if asked for.
+
+**Pictures and coast.** Coastline: Natural Earth 1:10m (public domain), from the world-atlas 2 package. Six birds are newly cut from the site's own plates by `cut_land.py`; the others are smaller copies of earlier cuts.
+
+**Rerun:** `land_prep.py RAW WORK`, `land_pack.py WORK site bbs_trends_2025.csv countries-10m.json 100`, `cut_land.py site`; for check 1, `land_fit.py WORK site bbs_trends_2025.csv land.npz` and then `land_check.py land.npz site bbs_trends_2025.csv`.
+
+---
 
 ## How to rerun everything
 

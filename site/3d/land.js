@@ -26,8 +26,8 @@ export function mountLand(host, { alone = false } = {}) {
   // the two small paper labels: on the highest hill, and on a place the reader has tapped
   function tags() {
     if (!on) return; const w = $('#scene').clientWidth, put = (el, s, edge, least = 0) => { el.hidden = !s; if (!s) return; const half = el.offsetWidth / 2 + 6; el.style.transform = `translate(${Math.max(half, Math.min(w - half, s[0]))}px,${Math.max(least + el.offsetHeight, s[1])}px) translate(-50%,${edge})` };
-    const top = $('#top'); top.textContent = per(W.height(W.peak()), B()); put(top, W.birdTop(), 'calc(-100% + 2px)', c.clientWidth > c.clientHeight * 1.2 ? 8 : $('#head').offsetHeight);
-    const f = $('#flag'); if (st.flag) { const [e, n] = st.flag, h = W.height(st.flag, st.pos), a = W.height(st.flag, 0), sure = W.sure(st.flag); f.innerHTML = `<b></b><span></span>${st.pos === NOW ? '<i></i>' : ''}`; f.children[0].textContent = 'near ' + near(st.flag)[0]; f.children[1].textContent = per(h, B()); if (f.children[2]) f.children[2].textContent = sure === 1 ? `was ${per(a, B())}: too close to call` : `was ${per(a, B())}`; put(f, W.spot([e, n]), 'calc(-100% - 12px)') } else f.hidden = true;
+    const top = $('#top'), room = c.clientWidth > c.clientHeight * 1.2 ? 8 : $('#head').offsetHeight; top.textContent = per(W.height(W.peak()), B()); put(top, W.birdTop(), 'calc(-100% + 2px)', room);
+    const f = $('#flag'); if (st.flag) { const [e, n] = st.flag, h = W.height(st.flag, st.pos), a = W.height(st.flag, 0), sure = W.sure(st.flag); f.innerHTML = `<b></b><span></span>${st.pos === NOW ? '<i></i>' : ''}`; f.children[0].textContent = 'near ' + near(st.flag)[0]; f.children[1].textContent = per(h, B()); if (f.children[2]) f.children[2].textContent = sure === 1 ? `was ${per(a, B())}: too close to call` : `was ${per(a, B())}`; f.hidden = false; const s = W.spot([e, n]), low = s[1] - f.offsetHeight < room; f.classList.toggle('low', low); put(f, s, low ? '12px' : 'calc(-100% - 12px)'); top.hidden = true } else f.hidden = true;
   }
 
   // ---------- the controls ----------
@@ -95,7 +95,7 @@ h2{font:500 clamp(20px,1.7vw,25px)/1.1 var(--hand);margin:0 0 2px}
 #head p{display:flex;gap:8px;align-items:center;font:500 clamp(21px,1.8vw,26px)/1.1 var(--hand);margin:8px 0 0}
 #legend i{display:inline-block;width:15px;height:15px;border-radius:4px 3px 5px 3px;margin:0 5px -2px 0;border:1px solid #2a211955}#legend i+span{margin-right:12px}
 .tag{position:absolute;left:0;top:0;pointer-events:none;font:500 19px/1.1 var(--hand);color:var(--ink);background:var(--paper);padding:3px 9px 4px;border-radius:9px 12px 8px 13px;box-shadow:0 2px 5px #0004;white-space:nowrap;text-align:center;opacity:0;transition:opacity .4s}.ready>.tag{opacity:1}
-#flag{z-index:2;padding:5px 11px 6px}#flag *{display:block;font-style:normal;font-weight:500}#flag b{font-size:21px}#flag i{color:#7a2f19}#flag::after{content:'';position:absolute;left:50%;bottom:-11px;width:2px;height:12px;background:var(--ink)}
+#flag{z-index:2;padding:5px 11px 6px}#flag *{display:block;font-style:normal;font-weight:500}#flag b{font-size:21px}#flag i{color:#7a2f19}#flag::after{content:'';position:absolute;left:50%;bottom:-11px;width:2px;height:12px;background:var(--ink)}#flag.low::after{bottom:auto;top:-11px}
 #panel{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 max(28px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(28px,env(safe-area-inset-left,0px));color:var(--paper);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 34px;align-items:center}
 #panel::before{content:'';position:absolute;inset:-34px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--deep) 38px)}
 .now{display:grid;grid-template-columns:auto auto;gap:0 16px;align-items:center}
