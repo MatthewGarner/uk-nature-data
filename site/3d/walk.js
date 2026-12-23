@@ -95,9 +95,10 @@ function wake() { if (!run && seen && W && !document.hidden) run = requestAnimat
 let hold = null; canvas.onpointerdown = e => { hold = { x: e.clientX, a: st.lookTo } }; canvas.onpointermove = e => { if (hold && (e.pointerType !== 'mouse' || e.buttons)) { const d = hold.a - (e.clientX - hold.x) / canvas.clientWidth * 1.1; st.lookTo = .5 * Math.tanh(d / .5); wake() } }; addEventListener('pointerup', () => hold = null); addEventListener('pointercancel', () => hold = null);
 
 // ---- the drawings come in six files; each is fetched shortly before it is needed
-const got = new Map(); let look = 0;
-const picture = name => { if (!got.has(name)) { const i = new Image(); i.src = here(`./cut/wood-${name}.webp`); got.set(name, i.decode().then(() => { wood.put(name, i); i.there = true; st.redo = true; W.stale(); wake(); return i }).catch(() => { setTimeout(() => got.delete(name), 5000) })) } return got.get(name) };
-function pictures(now) { const w = Math.round(where()[0]); if (now) return Promise.all(wood.files(w, 0).map(picture)); if (w !== look) { look = w; wood.files(w).forEach(picture) } }
+const got = new Map(); let look = 0, early = new Map();
+const files = (w, ahead) => Object.entries(data.files).filter(([n, f]) => n === 'always' || f.has.some(k => [-1, 0, 1, 2, 3, 4, 5].some(j => j <= ahead && level(k, w + j) > .06))).map(q => q[0]), fetchOne = name => { const i = new Image(); i.src = here(`./cut/wood-${name}.webp`); return i };
+const picture = name => { if (!got.has(name)) { const i = early.get(name) || fetchOne(name); early.delete(name); got.set(name, i.decode().then(() => { wood.put(name, i); st.redo = true; W.stale(); wake(); return i }).catch(() => { setTimeout(() => got.delete(name), 5000) })) } return got.get(name) };
+function pictures(now) { const w = Math.round(where()[0]); if (now) return Promise.all(files(w, 0).map(picture)); if (w !== look) { look = w; files(w, 5).forEach(picture) } }
 
 // ---- first the finished picture, then the living one
 const ready = ok => host.dispatchEvent(new CustomEvent('wood-ready', { detail: { ok } }));
@@ -113,9 +114,10 @@ const json = fetch(here('./wood.json')).then(r => r.json()); await Promise.race(
 
 const rest = () => new Promise(f => { const c = new MessageChannel(); c.port1.onmessage = f; c.port2.postMessage(0) });
 try {
-  const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();
+  for (const n of files(Math.round(W0), 0)) early.set(n, fetchOne(n));
+  const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();
   for (let done = false; !done;) { done = wd.grow(-(st.o + st.w) * STEP, 12); await rest() }
-  W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.ren.compileAsync(W.scene, W.cam); seen = true;
+  W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.compile(); seen = true;
 } catch (e) { console.warn(e); W = wood = null; box.classList.add('no3d'); $('#again').hidden = false; ready(false) }
 if (W) {
   st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); ready(true); wake();

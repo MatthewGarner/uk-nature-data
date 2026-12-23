@@ -49,7 +49,7 @@ dialog h2{outline:0;font:400 28px/1.05 var(--disp);margin:0 0 10px}dialog p{marg
 export const HTML = `<div id="wood">
 <div id="track">
   <div id="stage">
-    <img id="poster" alt=""><div id="dusk"></div>
+    <img id="poster" alt="" fetchpriority="high"><div id="dusk"></div>
     <canvas id="scene" role="img" aria-label="A wood cut from paper, changing through the year as you walk along its path."></canvas>
     <canvas id="old" aria-hidden="true"></canvas>
     <div id="tags" aria-hidden="true"></div>

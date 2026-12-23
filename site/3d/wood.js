@@ -184,8 +184,7 @@ export function makeWood(W, data) {
   const wood = {
     u, on, scene, sheet, names, OUT, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
     up(n, w) { return on(n.k, w) > n.rank * .86 + .1 },
-    // which of the picture files are wanted at this date, and putting one in its place on the sheet
-    files(w, ahead = 5) { return Object.entries(data.files).filter(([n, f]) => n === 'always' || f.has.some(k => [-1, 0, 1, 2, 3, 4, 5].some(j => j <= ahead && level(k, w + j) > .06))).map(q => q[0]) },
+    // put one of the picture files in its place on the sheet
     put(name, img) {
       const f = data.files[name], t = new T.CanvasTexture(img); t.colorSpace = T.SRGBColorSpace; t.flipY = true; W.ren.copyTextureToTexture(t, sheet, null, new T.Vector2(f.x, f.y)); t.dispose();
       if (name === 'always') {     // a spray of oak leaves, made from the one drawn leaf
