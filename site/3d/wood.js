@@ -5,6 +5,7 @@
 // The first picture in index.html (#first) repeats the path, the ground, the trees and the colours below in a short flat form. Change them here and it has to follow: scripts/check_first.js.
 import * as T from './three.min.js';
 import * as P from './paper.js';
+import { WOOD } from './strokes.js';
 
 export const STEP = 5, WEEKS = 52;
 const CHUNK = 20, SEE = 62; export const WALK = 1;       // WALK: the layer of the things that move by themselves
@@ -93,13 +94,13 @@ export const CAST = {
 
 
 const SPREAD = 22;      // CAST.n is how many stand along this many weeks of path
-export function makeWood(W, data) {
+export function makeWood(W, data, drawn) {      // drawn: the papers, if they have been drawn already
   const names = Object.keys(CAST), N = names.length + 4, LIT = names.length, BIRD = LIT + 1, PLANT = LIT + 2, FLY = LIT + 3, scene = W.scene; let r = P.dice(1);
   const curve = (v, w) => { const i = Math.floor(w), f = w - i; return v[((i % 52) + 52) % 52] * (1 - f) + v[(((i + 1) % 52) + 52) % 52] * f };
   const on = (k, w) => (data.on[k] ? curve(data.on[k], w) : 1);
 
   // ---- paper: colours are shared, so the whole wood changes with the season
-  const plain = P.paperTexture({ units: 7, size: 256, seed: 3 }), rough = P.paperTexture({ units: 5, hatch: 1500, lean: 1.2, seed: 9 }), bark = P.paperTexture({ units: 3.2, hatch: 1500, lean: .35, seed: 5 });
+  const [plain, rough, bark] = ['plain', 'rough', 'bark'].map(k => drawn ? P.asTexture(drawn[k], WOOD[k]) : P.paperTexture(WOOD[k]));
   const mats = { a: P.paperMat('#999', rough), b: P.paperMat('#999', rough), path: P.paperMat('#ccc', plain), grass: P.paperMat('#8a8', plain), grass2: P.paperMat('#797', plain), bark: P.paperMat('#887', bark), bark2: P.paperMat('#776', bark), birch: P.paperMat('#e9e2d2', bark), cream: P.paperMat(P.CREAM, plain) };
   // one picture sheet on the device; the drawings arrive in parts, those for this time of year first
   const [SW, SH] = data.size, sheet = new T.DataTexture(null, SW, SH, T.RGBAFormat); Object.assign(sheet, { colorSpace: T.SRGBColorSpace, anisotropy: 4, generateMipmaps: true, minFilter: 1008, magFilter: 1006, flipY: true }); sheet.source.dataReady = false; sheet.needsUpdate = true;

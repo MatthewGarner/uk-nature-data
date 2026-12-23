@@ -3,6 +3,7 @@
 // (poster/kite-*.webp) while the 3D is fetched and made behind it, a piece at a time.
 import { SUBJECTS, figures, howTo } from './subjects.js';
 import { rest } from '../slowly.js';
+import { drew, spare } from './spare.js';
 let T, P, SCENES, drawing, makePaper, pageTurn; const heavy = async () => { [T, P, { SCENES, drawing, makePaper }, { pageTurn }] = await Promise.all([import('./three.min.js'), import('./paper.js'), import('./scenes.js'), import('./turn.js'), import('./movers.js')]) };
 
 
@@ -129,9 +130,14 @@ function poster() { const p = $('#poster'), tall = canvas.clientWidth / canvas.c
 still(calm); const asked = alone && location.hash.slice(1); set(SUBJECTS[asked] ? asked : 'red-kite', true);
 (async () => {
   await Promise.race([$('#poster').hidden ? 0 : $('#poster').decode().catch(() => { }), new Promise(f => setTimeout(f, 4000))]); box.classList.add('shown');
-  try { await heavy(); await makePaper(); await rest(); W = P.world(canvas); page = pageTurn(W) } catch (e) { console.warn(e); W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id); return }
-  await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { was = shapeNow(); frame(); build(); await rest(); await W.compile() }
-  await rest(); up = true; if (was === shapeNow()) draw(); resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
+  const no3d = () => { up = false; W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id) }; let came = false;
+  try {
+    await heavy(); came = true; await makePaper(); await rest(); W = P.world(canvas); page = pageTurn(W);
+    await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { was = shapeNow(); frame(); build(); await rest(); await W.compile() }
+    await rest(); up = true; if (was === shapeNow()) draw(); resize();
+    if (canvas.clientWidth) { draw(); drew(W.ren).then(ok => { if (!ok) { console.warn('nothing drawn'); spare(); no3d() } }) }
+  } catch (e) { console.warn(e); if (came || e instanceof SyntaxError) spare(e); no3d(); return }      // the picture now, and three.js from the next visit: opening the page again here would lose your place
+  new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
   if (new URLSearchParams(location.search).has('test')) Object.assign(self, { flocks: { draw, st, root, W, panel: $('#panel').offsetHeight, stop() { seenIt = false; cancelAnimationFrame(run); run = 1 } } });
 })();
 }
