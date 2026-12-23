@@ -628,30 +628,47 @@ Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.
 
 **Pictures** (`scripts/ill_fungi.py`): Sowerby, *Coloured Figures of English Fungi* (1797–1815); Hussey, *Illustrations of British Mycology* (1847); Cooke (1862, 1881–91, 1894). Names as printed are kept in `site/ill/_sources.json`. Two old names mislead: Sowerby's *Peziza coccinea* is Orange Peel Fungus, and his *Peziza epidendra* is Scarlet Elfcup. His plate cannot show which of the two elfcups it is.
 
-## MU. The UK's Starlings as one flock (3D prototype, `site/starlings.html`)
+## MU. Rising and falling in 3D paper (`site/flocks.html`)
 
-A separate page, not linked from the main site yet. **The number of birds is an estimate from surveys. The flock's shape, size in the sky and movement are invented.**
+A separate page, not linked from the main site yet. Eleven subjects are chosen from one list. Rising: Red Kite, Goldfinch, Chiffchaff, River Tay beavers, lichens on bark. Falling: Starling, Swift, Turtle Dove, Curlew, Greenfinch, High Brown Fritillary. **The figures come from surveys and records. The settings, the shapes of the flocks and all movement are invented**, and the "i" note says so for each subject. The numbers are in `site/3d/subjects.js`.
 
-**How many birds.**
-1. Starting count: 1,750,000 breeding pairs in the UK in 2016 (range 1,550,000–1,950,000), from *Population estimates of birds in Great Britain and the United Kingdom* (APEP 4, 2020). Two birds a pair = 3.5 million.
-2. Change to 2024 in the UK breeding population: −85.03% from 1970 and −18.81% from 2019 (Defra *Wild bird populations in the UK and England*, worksheet 3, "All species" rows, Starling); −61.12% from 1995 and −23.05% from 2014 (BBS 2025 trend tables).
+**How many birds (eight species).**
+1. Starting count: UK breeding pairs or territories in 2016 from *Population estimates of birds in Great Britain and the United Kingdom* (APEP 4, 2020). Two birds each.
+2. Change to 2024 in the UK breeding population: from 1970 (and 2019 for Starling) from Defra *Wild bird populations in the UK and England*, worksheet 3, "All species" rows; from 1995, 2014 and 2019 from the BBS 2025 trend tables. Red Kite, Swift and Curlew start in 1995, because no comparable 1970 figure exists for them.
 3. Level in each of those years, relative to 2024 = 1 ÷ (1 + change). As in SP.
-4. Between those five years the level moves at a constant yearly rate (a straight line in logs). This also gives the 2016 level that ties step 1 to step 3. The five years are dots on the slider, and the "i" note says that the years between are filled in.
-5. Birds in a year = 3.5 million × level(year) ÷ level(2016). One drawn bird = 1,000, rounded.
+4. Between those years the level moves at a constant yearly rate (a straight line in logs). This also gives the 2016 level that ties step 1 to step 3. The years with a figure are dots on the slider.
+5. Birds in a year = 2 × pairs × level(year) ÷ level(2016), shown to two figures with "about" (one figure below 1,000).
 
-| Year | Level (2024 = 1) | Birds | Drawn |
+| Species | Pairs, 2016 | Birds to 1 paper bird | Birds in each year with a figure (paper birds drawn) |
 |---|---|---|---|
-| 1970 | 6.68 | 18.4 million | 18,381 |
-| 1995 | 2.57 | 7.1 million | 7,077 |
-| 2014 | 1.30 | 3.6 million | 3,576 |
-| 2019 | 1.23 | 3.4 million | 3,389 |
-| 2024 | 1 | 2.8 million | 2,752 |
+| Red Kite | 4,400 | 10 | 1995: 623 (62); 2014: 7,418 (742); 2019: 11,371 (1,137); 2024: 16,905 (1,690) |
+| Goldfinch | 1,650,000 | 1,000 | 1970: 1.21M (1,206); 1995: 1.42M (1,416); 2014: 3.08M (3,085); 2019: 3.65M (3,651); 2024: 3.51M (3,513) |
+| Chiffchaff | 1,750,000 | 1,000 | 1970: 1.72M (1,724); 1995: 1.68M (1,680); 2014: 3.46M (3,462); 2019: 3.56M (3,558); 2024: 5.50M (5,500) |
+| Starling | 1,750,000 | 1,000 | 1970: 18.38M (18,381); 1995: 7.08M (7,077); 2014: 3.58M (3,576); 2019: 3.39M (3,389); 2024: 2.75M (2,752) |
+| Swift | 59,000 | 100 | 1995: 244,000 (2,441); 2014: 132,000 (1,321); 2019: 99,700 (997); 2024: 73,500 (735) |
+| Turtle Dove | 3,600 | 100 | 1970: 335,000 (3,346); 1995: 118,000 (1,185); 2014: 8,900 (89); 2019: 5,200 (52); 2024: 2,500 (25) |
+| Curlew | 58,500 | 100 | 1995: 221,000 (2,211); 2014: 119,000 (1,190); 2019: 114,000 (1,140); 2024: 108,000 (1,083) |
+| Greenfinch | 785,000 | 1,000 | 1970: 3.32M (3,317); 1995: 3.27M (3,268); 2014: 1.98M (1,984); 2019: 1.11M (1,105); 2024: 1.15M (1,153) |
 
-*Checks and caveats.* Totals are shown to two figures with "about". The 2016 range alone puts every total 11% lower or higher; the 85% fall does not depend on it. Our loss since 1970 is about 16 million birds. The BTO's own estimate (press release, 11 May 2023) is 20 million, so the page is not overstating it. The 1970 and 2019 figures come from the Defra series and 1995 and 2014 from the BBS alone, so they are close but not one series. Only breeding adults are counted: no young birds, and none of the visitors from northern Europe who fill winter roosts. England alone fell further (−90%).
+*Caveats.* Paper birds stand for different numbers in different scenes, so flocks must not be compared between subjects; the line under the name always gives the scale. The Defra and BBS figures are close but not one series. Only breeding adults are counted: no young birds and no winter visitors.
+- **Red Kite:** the rise since 1995 is +2,613% with a 95% range of 1,521% to 4,505%, so the 1995 total could be about 370 to 1,040.
+- **Turtle Dove:** recent BBS samples are very small, so the figures since 2014 are rough, and the early totals rest on a 2016 count of only 3,600 territories.
+- **Curlew:** the falls since 2014 (−9%) and 2019 (−5%) are not statistically clear. **Goldfinch** has slipped 4% and **Greenfinch** risen 4% since 2019.
+- **Swift:** APEP marks 59,000 pairs (43,000–75,000) as probably low.
+- **Starling:** the 2016 range (1.55–1.95 million pairs) puts every total 11% lower or higher; the 85% fall does not depend on it. Our loss since 1970 is about 16 million birds; the BTO's own estimate (press release, 11 May 2023) is 20 million. England alone fell further (−90%).
 
-**What the drawing does.** Each bird has a fixed random rank. A bird is in the flock while its rank is within that year's number, and drifts out and fades as the number passes it, so a few birds on the edge of leaving are part-size. The survivors draw closer together (flock width × level^0.22), a drawing choice so that it still reads as a flock. "Show the lost" keeps the missing birds as cream paper, so dark plus cream is always the 1970 number.
+**Subjects with no yearly numbers.** The slider stops only at a survey or period with its own figure.
+- **River Tay beavers:** 39 territories (2012), 114 (2017–18), 251 (2020–21), NatureScot Research Report 1274. One paper beaver = one territory, not one animal. Later surveys searched more riverbank, so part of the rise is better looking. Beavers are not placed where the real territories are.
+- **Lichens on bark:** how often each species is found where it could live, corrected for recording effort (method in section NG; periods 1970–89, 1990–99, 2000–09, 2010–19, 2020–26). *Parmotrema perlatum* (leafy) .644, .522, .805, .888, .948; *Lecanora conizaeoides* (crust) .961, .941, .818, .593, .317. The number of patches is in proportion to these. On screen only the change since 1970–89 is given (+47% and −67%).
+- **High Brown Fritillary:** same method, 1970–89, 1990–99, 2000–09, 2010–19: .303, .112, .058, .033 (−89%). Records stop at 2019. One paper butterfly does not stand for a number of real ones.
 
-**Pictures and code.** The pair on the branch is Naumann's Starling plate (Internet Archive item Naumann4Naum, image 23; public domain), cut out with `scripts/cut_starling.py`. `site/3d/paper.js` is a small kit for torn-paper scenes, kept apart so other scenes can use it. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`. The main site loads none of these files.
+**What the drawing does.** Each bird has a fixed random rank and is shown while its rank is within that year's number, drifting out and shrinking as the number passes it, so a few birds on the edge are part-size. "Show the lost" keeps the missing ones as cream paper, so colour plus cream is always the first year's number. For risers, "mark the new" turns everything above the first year's number cream. In the Starling and Goldfinch flocks the birds draw closer together as numbers fall (width × level^0.22), so that it still reads as a flock.
+
+**Movement.** With the device's reduced motion setting on, nothing moves by itself, and the page follows that setting if it changes. The pause button does the same for anyone. While still, "play the years" shows each year or period with a figure in turn, 1.8 seconds apart. Nothing is drawn while the scene is off screen or the tab is hidden.
+
+**Size.** The first visit loads about 400 kB compressed, including the first subject. Each further subject adds one picture of 28–111 kB when it is chosen, and its call (40–99 kB) only when "hear one" is pressed. A device that cannot draw 3D gets the old drawing, the slider and the figures.
+
+**Pictures, sounds and code.** The old plates are public-domain scans from the Internet Archive; item and image numbers are in `scripts/cut_plates.py` (and `scripts/cut_starling.py`), which cut them out. The *Lecanora* crust and the settings are drawn in code. Calls are the site's own recordings plus a new Greenfinch (© Rachel, CC BY, iNaturalist observation 275508477), the cleanest of eight clips and clear of tones in `scripts/audio_tones.py`. `site/3d/paper.js` is a kit for torn-paper scenes, `movers.js` the birds and cards, `scenes.js` the settings. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`. The main site loads none of these files.
 
 ---
 

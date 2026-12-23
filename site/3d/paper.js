@@ -1,5 +1,5 @@
 // A small kit for paper worlds in 3D: flat sheets with torn or cut cream edges, set apart in depth and lit from one side
-// so each throws a shadow on the one behind. Used by starlings.js; meant to be shared by later scenes.
+// so each throws a shadow on the one behind. Used by scenes.js.
 import * as T from './three.min.js';
 
 export const CREAM = '#f6eedc', INK = '#2a2119';
@@ -51,6 +51,9 @@ export class Strokes {
     const b = this.p.length / 3, n = pts.length;
     pts.forEach(([x, y], k) => { const [ax, ay] = pts[Math.max(0, k - 1)], [bx, by] = pts[Math.min(n - 1, k + 1)], L = Math.hypot(bx - ax, by - ay) || 1, w = (w0 + (w1 - w0) * k / (n - 1)) / 2, nx = -(by - ay) / L * w, ny = (bx - ax) / L * w; this.p.push(x + nx, y + ny, 0, x - nx, y - ny, 0); if (k < n - 1) { const q = b + k * 2; this.i.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) } });
   }
+  blob(x, y, w, h, r, bumps = 7) {           // a leafy clump, cut roughly round
+    const n = bumps * 3, a0 = r() * 6, b = this.p.length / 3; this.p.push(x, y, 0); for (let k = 0; k < n; k++) { const a = a0 + k / n * Math.PI * 2, q = 1 + (k % 3 === 0 ? -.13 : .06) + (r() - .5) * .1; this.p.push(x + Math.cos(a) * w * q, y + Math.sin(a) * h * q, 0); this.i.push(b, b + 1 + k, b + 1 + (k + 1) % n) }
+  }
   poly(pts) { const b = this.p.length / 3; pts.forEach(([x, y]) => this.p.push(x, y, 0)); for (let k = 1; k < pts.length - 1; k++) this.i.push(b, b + k, b + k + 1) }
   mesh(mat, cast = true) {
     const g = new T.BufferGeometry(), n = this.p.length / 3, uv = new Float32Array(n * 2), nm = new Float32Array(n * 3); for (let k = 0; k < n; k++) { uv[k * 2] = this.p[k * 3]; uv[k * 2 + 1] = this.p[k * 3 + 1]; nm[k * 3 + 2] = 1 }
@@ -59,9 +62,10 @@ export class Strokes {
   }
 }
 export function bareTree(s, r, x, y, h) {
-  const grow = (x, y, a, l, w, d) => { const n = 4, pts = [[x, y]]; let b = a; for (let k = 0; k < n; k++) { b += (r() - .5) * .28; x += Math.cos(b) * l / n; y += Math.sin(b) * l / n; pts.push([x, y]) } s.line(pts, w, w * .62); if (d) { const m = d > 3 ? 2 : 2 + (r() < .55); for (let k = 0; k < m; k++) grow(x, y, b + (k - (m - 1) / 2) * (.62 + r() * .3) + (r() - .5) * .25, l * (.66 + r() * .16), w * .6, d - 1) } };
+  const grow = (x, y, a, l, w, d) => { const n = 3, pts = [[x, y]]; let b = a; for (let k = 0; k < n; k++) { b += (r() - .5) * .28; x += Math.cos(b) * l / n; y += Math.sin(b) * l / n; pts.push([x, y]) } s.line(pts, w, w * .62); if (d) { const m = d > 3 ? 2 : 2 + (r() < .55); for (let k = 0; k < m; k++) grow(x, y, b + (k - (m - 1) / 2) * (.62 + r() * .3) + (r() - .5) * .25, l * (.66 + r() * .16), w * .6, d - 1) } };
   grow(x, y, Math.PI / 2 + (r() - .5) * .15, h * .3, h * .055, 5);
 }
+export function grass(s, r, x, y, h) { const d = (r() - .4) * h * .7; s.line([[x, y], [x + d * .2, y + h * .5], [x + d * .6, y + h * .85], [x + d, y + h * (.9 + r() * .15)]], .1, .01) }
 export function reed(s, plume, r, x, y, h, bend) {
   const at = t => [x + bend * t * t, y + h * t]; s.line([0, .25, .5, .75, 1].map(at), .1, .04);
   for (let k = 0; k < 2; k++) { const t = .15 + r() * .5, [a, b] = at(t), d = (r() < .5 ? -1 : 1) * (.7 + r() * 1.1), u = 1.2 + r() * 1.5; s.line([[a, b], [a + d * .35, b + u * .55], [a + d * .75, b + u * .8], [a + d * 1.15, b + u * (.7 + r() * .25)]], .15, .01) }
@@ -107,4 +111,6 @@ export function world(canvas, sky = '#f8e3b4') {
   };
   return W;
 }
+// throw away a scene's shapes; textures are shared between scenes and kept
+export const clear = o => { o.traverse(m => { m.geometry?.dispose(); m.customDepthMaterial?.dispose(); m.material?.dispose() }); o.removeFromParent() };
 export const inFront = o => { o.traverse(m => m.layers.set(FRONT)); return o };
