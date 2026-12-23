@@ -6,7 +6,8 @@ export const CSS = `
 #wood{background:#dfe3e6;color:var(--ink);font:18px/1.4 'EB Garamond',Georgia,serif;text-align:left}
 #track{height:1100vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#poster,#dusk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#poster{object-fit:cover;opacity:0;transition:opacity .3s}.shown #poster{opacity:1}#dusk{mix-blend-mode:multiply;opacity:0}.shown #dusk{opacity:1}.ready :is(#poster,#dusk){visibility:hidden;transition:visibility 0s 1.3s}
+#poster,#dusk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#alive{position:absolute;inset:0;overflow:hidden;pointer-events:none}#tops{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:50% 56%;-webkit-mask:linear-gradient(#000 46%,transparent 56%);mask:linear-gradient(#000 46%,transparent 56%)}#alive svg{display:block;overflow:visible;height:auto}
+#poster{object-fit:cover;opacity:0;transition:opacity .3s}.shown #poster{opacity:1}#dusk{mix-blend-mode:multiply;opacity:0}.shown #dusk{opacity:1}.ready :is(#poster,#dusk){visibility:hidden;transition:visibility 0s 1.3s}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1.2s}#scene:active{cursor:grabbing}.ready #scene{opacity:1}
 #head{position:absolute;left:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 18px) 24px 0 max(24px,env(safe-area-inset-left,0px));pointer-events:none;isolation:isolate}
 /* what the page round the wood puts at the top left; it folds away once the walk begins */
@@ -40,7 +41,7 @@ button[aria-pressed=true]{background:var(--paper);color:var(--deep)}button:focus
 dialog{border:0;padding:26px 26px 22px;max-width:min(600px,calc(100vw - 28px));max-height:86svh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 18px 60px #0008;border-radius:3px 5px 4px 6px}dialog::backdrop{background:#262a1f99}
 dialog h2{outline:0;font:400 28px/1.05 var(--disp);margin:0 0 10px}dialog p{margin:0 0 10px}dialog button{color:var(--ink);border-color:var(--ink);background:none;margin-top:8px}dialog button:focus-visible{outline-color:var(--ink)}
 .cal{margin:4px 0 14px}.cal h3{font:400 19px/1 var(--disp);margin:12px 0 2px}.cal .r{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:8px;align-items:end;font:500 17px/1.1 var(--hand)}.cal svg{height:20px;width:100%;fill:#5f7d3c;border-bottom:1px solid #2a211933}.cal .ms div{display:grid;grid-template-columns:repeat(12,1fr);text-align:center}.cal i{font-style:normal}
-#none,#flat{display:none}.no3d #track{height:auto}.no3d #stage{position:static;height:auto;background:var(--paper)}.no3d #flat,.no3d #none{display:block;max-width:640px;margin:0 auto 10px}.no3d :is(#date,#go,#poster,#dusk,#scene,#old,#tags,#panel,#again button){display:none}.no3d #head{position:static;padding:0;max-width:640px;margin:0 auto 14px}.no3d #again{position:static;transform:none;margin-top:18px}.no3d #stage{padding:40px 24px}.no3d #none h2{font:400 34px/1.05 var(--disp);margin:0 0 8px}
+#none,#flat{display:none}.no3d #track{height:auto}.no3d #stage{position:static;height:auto;background:var(--paper)}.no3d #flat,.no3d #none{display:block;max-width:640px;margin:0 auto 10px}.no3d :is(slot[name=first],#date,#go,#poster,#dusk,#scene,#old,#tags,#panel,#again button){display:none}.no3d #head{position:static;padding:0;max-width:640px;margin:0 auto 14px}.no3d #again{position:static;transform:none;margin-top:18px}.no3d #stage{padding:40px 24px}.no3d #none h2{font:400 34px/1.05 var(--disp);margin:0 0 8px}
 @media (max-width:760px){#panel{flex-direction:column;align-items:stretch;padding-inline:16px;gap:2px}.time{flex:none}.btns{gap:7px}.btns #walk,.btns #sound{flex:1;min-width:0}#ms span{display:none}#head{padding-inline:16px}.tag{max-width:190px;padding:4px 10px 6px}.tag b{font-size:18px}.tag span{font-size:17px}.btns button{font-size:20px}}
 @media (max-width:350px){.btns{gap:5px}.btns #walk,.btns #sound{padding:0 7px;font-size:18px}}
 @media (max-height:460px){#date{font-size:32px}#panel{padding-top:10px;padding-bottom:4px}}
@@ -49,7 +50,7 @@ dialog h2{outline:0;font:400 28px/1.05 var(--disp);margin:0 0 10px}dialog p{marg
 export const HTML = `<div id="wood">
 <div id="track">
   <div id="stage">
-    <img id="poster" alt="" fetchpriority="high"><div id="dusk"></div>
+    <slot name="first"></slot><img id="poster" alt="" fetchpriority="high"><div id="dusk"></div>
     <canvas id="scene" role="img" aria-label="A wood cut from paper, changing through the year as you walk along its path."></canvas>
     <canvas id="old" aria-hidden="true"></canvas>
     <div id="tags" aria-hidden="true"></div>
