@@ -74,7 +74,7 @@ const reeds = [['#4f3b3b', '#a87a62', 9, 2.1, 4.2, 30], ['#38292e', '#7d5548', 1
 const pair = new T.Group(); scene.add(pair);
 new T.TextureLoader().load('3d/starlings.webp', t => {
   t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const g = new T.PlaneGeometry(1, 972 / 1024); g.translate(.5, 0, 0);
-  const m = new T.Mesh(g, new T.MeshLambertMaterial({ map: t, alphaTest: .5, side: T.DoubleSide })); m.castShadow = true; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: t, alphaTest: .5 });
+  const m = new T.Mesh(g, new T.MeshLambertMaterial({ map: t, alphaTest: .5, alphaToCoverage: true, side: T.DoubleSide })); m.castShadow = true; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: t, alphaTest: .5 });
   pair.add(m); W.redrawShadows(); wake();
 });
 
@@ -127,7 +127,7 @@ function frame() {
   const tall = A < .9, cy = tall ? hgt * .5 - 5.6 - hgt * panel : 4.4; aim.set(0, cy, 0); cam.updateProjectionMatrix();
   const seen = z => { const hh = (dist - z) * t; return { l: -hh * A, r: hh * A, b: cy - hh, t: cy + hh, h: hh * 2, w: hh * 2 * A } }, F = seen(0);
   const floor = -.6, top = F.t - F.h * (tall ? head + .02 : .05), ry = (top - floor) / 2;
-  if (tall) { u.uExt.value.set(F.w * .34, Math.min(ry * .82, F.w * .52), 6); u.uMid.value.set(0, floor + ry * 1.2, -2); u.uSize.value = .155 }
+  if (tall) { u.uExt.value.set(F.w * .34, Math.min(ry * .82, F.w * .52), 6); u.uMid.value.set(0, floor + ry * 1.2, -2); u.uSize.value = .145 }
   else { const x = Math.min(F.w * .27, 15); u.uExt.value.set(x, ry * .82, 9); u.uMid.value.set(Math.min(F.w * .07, 3), floor + ry * 1.16, -2); u.uSize.value = .17 }
   reeds.forEach((g, i) => { const s = seen(g.position.z); g.position.y = s.b + s.h * (tall ? panel + [.075, .035, -.005][i] : Math.max(panel, .13) + [.04, -.03, -.095][i]) });
   const zp = 18, s = seen(zp), size = tall ? s.w * .62 : Math.min(s.h * .5, s.w * .3); pair.scale.setScalar(size); pair.position.set(pair.userData.x = s.l - size * .02, tall ? s.b + s.h * panel + size * .36 : s.b + s.h * Math.max(.36, panel + .2), zp); pair.rotation.y = .1;

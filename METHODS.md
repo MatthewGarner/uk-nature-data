@@ -641,7 +641,7 @@ A separate page, not linked from the main site yet. **The number of birds is an 
 
 | Year | Level (2024 = 1) | Birds | Drawn |
 |---|---|---|---|
-| 1970 | 6.68 | 18.4 million | 18,383 |
+| 1970 | 6.68 | 18.4 million | 18,381 |
 | 1995 | 2.57 | 7.1 million | 7,077 |
 | 2014 | 1.30 | 3.6 million | 3,576 |
 | 2019 | 1.23 | 3.4 million | 3,389 |
