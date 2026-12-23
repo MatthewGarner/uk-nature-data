@@ -553,6 +553,11 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
+**Seven screens (whole-site preview, December 2026).** No figure was recalculated.
+- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
+- The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. The River Tay beavers have no card, so that button opens the general list.
+- A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
+
 ## CP. Copy and labels (v19)
 
 All the words on the page were rewritten in plainer language and every visual now carries its own labels. No figure was recalculated. Rules for new text:
@@ -628,7 +633,74 @@ Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.
 
 **Pictures** (`scripts/ill_fungi.py`): Sowerby, *Coloured Figures of English Fungi* (1797–1815); Hussey, *Illustrations of British Mycology* (1847); Cooke (1862, 1881–91, 1894). Names as printed are kept in `site/ill/_sources.json`. Two old names mislead: Sowerby's *Peziza coccinea* is Orange Peel Fungus, and his *Peziza epidendra* is Scarlet Elfcup. His plate cannot show which of the two elfcups it is.
 
+## MU. Rising and falling in 3D paper (`site/flocks.html`)
+
+The third screen of the main site, also a page of its own. Eleven subjects are chosen from one list. Rising: Red Kite, Goldfinch, Chiffchaff, River Tay beavers, lichens on bark. Falling: Starling, Swift, Turtle Dove, Curlew, Greenfinch, High Brown Fritillary. **The figures come from surveys and records. The settings, the shapes of the flocks and all movement are invented**, and the "i" note says so for each subject. The numbers are in `site/3d/subjects.js`.
+
+**How many birds (eight species).**
+1. Starting count: UK breeding pairs or territories in 2016 from *Population estimates of birds in Great Britain and the United Kingdom* (APEP 4, 2020). Two birds each.
+2. Change to 2024 in the UK breeding population: from 1970 (and 2019 for Starling) from Defra *Wild bird populations in the UK and England*, worksheet 3, "All species" rows; from 1995, 2014 and 2019 from the BBS 2025 trend tables. Red Kite, Swift and Curlew start in 1995, because no comparable 1970 figure exists for them.
+3. Level in each of those years, relative to 2024 = 1 ÷ (1 + change). As in SP.
+4. Between those years the level moves at a constant yearly rate (a straight line in logs). This also gives the 2016 level that ties step 1 to step 3. The years with a figure are dots on the slider.
+5. Birds in a year = 2 × pairs × level(year) ÷ level(2016), shown to two figures with "about" (one figure below 1,000).
+
+| Species | Pairs, 2016 | Birds to 1 paper bird | Birds in each year with a figure (paper birds drawn) |
+|---|---|---|---|
+| Red Kite | 4,400 | 10 | 1995: 623 (62); 2014: 7,418 (742); 2019: 11,371 (1,137); 2024: 16,905 (1,690) |
+| Goldfinch | 1,650,000 | 1,000 | 1970: 1.21M (1,206); 1995: 1.42M (1,416); 2014: 3.08M (3,085); 2019: 3.65M (3,651); 2024: 3.51M (3,513) |
+| Chiffchaff | 1,750,000 | 1,000 | 1970: 1.72M (1,724); 1995: 1.68M (1,680); 2014: 3.46M (3,462); 2019: 3.56M (3,558); 2024: 5.50M (5,500) |
+| Starling | 1,750,000 | 1,000 | 1970: 18.38M (18,381); 1995: 7.08M (7,077); 2014: 3.58M (3,576); 2019: 3.39M (3,389); 2024: 2.75M (2,752) |
+| Swift | 59,000 | 100 | 1995: 244,000 (2,441); 2014: 132,000 (1,321); 2019: 99,700 (997); 2024: 73,500 (735) |
+| Turtle Dove | 3,600 | 100 | 1970: 335,000 (3,346); 1995: 118,000 (1,185); 2014: 8,900 (89); 2019: 5,200 (52); 2024: 2,500 (25) |
+| Curlew | 58,500 | 100 | 1995: 221,000 (2,211); 2014: 119,000 (1,190); 2019: 114,000 (1,140); 2024: 108,000 (1,083) |
+| Greenfinch | 785,000 | 1,000 | 1970: 3.32M (3,317); 1995: 3.27M (3,268); 2014: 1.98M (1,984); 2019: 1.11M (1,105); 2024: 1.15M (1,153) |
+
+*Caveats.* Paper birds stand for different numbers in different scenes, so flocks must not be compared between subjects; the line under the name always gives the scale. The Defra and BBS figures are close but not one series. Only breeding adults are counted: no young birds and no winter visitors.
+- **Red Kite:** the rise since 1995 is +2,613% with a 95% range of 1,521% to 4,505%, so the 1995 total could be about 370 to 1,040.
+- **Turtle Dove:** recent BBS samples are very small, so the figures since 2014 are rough, and the early totals rest on a 2016 count of only 3,600 territories.
+- **Curlew:** the falls since 2014 (−9%) and 2019 (−5%) are not statistically clear. **Goldfinch** has slipped 4% and **Greenfinch** risen 4% since 2019.
+- **Swift:** APEP marks 59,000 pairs (43,000–75,000) as probably low.
+- **Starling:** the 2016 range (1.55–1.95 million pairs) puts every total 11% lower or higher; the 85% fall does not depend on it. Our loss since 1970 is about 16 million birds; the BTO's own estimate (press release, 11 May 2023) is 20 million. England alone fell further (−90%).
+
+**Subjects with no yearly numbers.** The slider stops only at a survey or period with its own figure.
+- **River Tay beavers:** 39 territories (2012), 114 (2017–18), 251 (2020–21), NatureScot Research Report 1274. One paper beaver = one territory, not one animal. Later surveys searched more riverbank, so part of the rise is better looking. Beavers are not placed where the real territories are.
+- **Lichens on bark:** how often each species is found where it could live, corrected for recording effort (method in section NG; periods 1970–89, 1990–99, 2000–09, 2010–19, 2020–26). *Parmotrema perlatum* (leafy) .644, .522, .805, .888, .948; *Lecanora conizaeoides* (crust) .961, .941, .818, .593, .317. The number of patches is in proportion to these. On screen only the change since 1970–89 is given (+47% and −67%).
+- **High Brown Fritillary:** same method, 1970–89, 1990–99, 2000–09, 2010–19: .303, .112, .058, .033 (−89%). Records stop at 2019. One paper butterfly does not stand for a number of real ones.
+
+**What the drawing does.** Each bird has a fixed random rank and is shown while its rank is within that year's number, drifting out and shrinking as the number passes it, so a few birds on the edge are part-size. "Show the lost" keeps the missing ones as cream paper, so colour plus cream is always the first year's number. For risers, "mark the new" turns everything above the first year's number cream. In the Starling and Goldfinch flocks the birds draw closer together as numbers fall (width × level^0.22), so that it still reads as a flock.
+
+**Movement.** With the device's reduced motion setting on, nothing moves by itself, and the page follows that setting if it changes. The pause button does the same for anyone. While still, "play the years" shows each year or period with a figure in turn, 1.8 seconds apart. Nothing is drawn while the scene is off screen or the tab is hidden. Changing subject turns the page: a copy of the old scene curls away over the new one (`site/3d/turn.js`). While still, it fades instead.
+
+**Size.** The first visit loads about 400 kB compressed, including the first subject. Each further subject adds one picture of 28–111 kB when it is chosen, and its call (40–99 kB) only when "hear one" is pressed. A device that cannot draw 3D gets the old drawing, the slider and the figures.
+
+**Pictures, sounds and code.** The old plates are public-domain scans from the Internet Archive; item and image numbers are in `scripts/cut_plates.py` (and `scripts/cut_starling.py`), which cut them out. The *Lecanora* crust and the settings are drawn in code. Calls are the site's own recordings plus a new Greenfinch (© Rachel, CC BY, iNaturalist observation 275508477), the cleanest of eight clips and clear of tones in `scripts/audio_tones.py`. `site/3d/paper.js` is a kit for torn-paper scenes, `movers.js` the birds and cards, `scenes.js` the settings. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`.
+
 ---
+
+## WD. A paper wood through the year (`site/wood.html`)
+
+The opening of the main site, also a page of its own. Scrolling walks down a path for a year, starting on today's date. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
+
+**Weekly curves** (`scripts/wood_season.py`, written to `site/3d/wood.json`). Each subject has a level from 0 to 1 for each week. Every card has a fixed rank and stands while its rank is below the level, so more of them stand nearer the best weeks. Levels are scaled to each subject's own best week and can't be compared between subjects.
+- **Flowers (6):** the petals of section F, kept only inside the flowering months of the Plant Atlas, easing in and out over two weeks. Without that step early leaves would count as flowers (Bluebell leaves are recorded from February).
+- **Fungi (7):** the curves of section FU, drawn as petals in the same way.
+- **Birds (6):** the typical year of section Y, less its lowest value and the lowest 15%. Label dates are the median national arrival dates in section E (Chiffchaff, Willow Warbler, Cuckoo); Willow Warbler departure and the winter visitors are from section Y. "Over three times as many as in 1995" for the Chiffchaff is the BBS change of +227%, 1995 to 2024 (section MU). The Robin is shown all year with no curve.
+- **Butterflies (3), new:** iNaturalist records per day of the year in the UK, 2000-26, from GBIF, divided by iNaturalist records of all wildlife, by the steps of section FU. Second check: all GBIF records of the species divided by all butterfly records. Peak weeks, first and second: Brimstone 14 and 15, Speckled Wood 35 and 36, Silver-washed Fritillary 29 and 29. Purple Emperor (270 records) was left out as too few.
+- **Leaves, new:** 5,131 "Leaves" notes on UK iNaturalist observations of eight woodland trees (two oaks, Beech, two birches, Hazel, Field Maple, Hornbeam), all years, fetched 23 December 2026. Share of notes each week that say breaking buds, green, coloured or none, smoothed twice over 3 weeks. Leaves on = green + coloured + 0.35 x buds, less a tenth for noise. Leaves turned = coloured / (green + coloured) from late July, never falling back.
+
+*Caveats.* All curves pool the whole UK and many years. The leaf notes are few (about 100 a week) and nearly half are Hazel. They say how many trees had *any* green leaves, so the paper wood fills out sooner in April than a real canopy does. In mid-winter Hazel is noted for its catkins, which favours "no leaves". Lichens on the trunks don't change with the season; "found more often than in the 1970s and 80s" is *Parmotrema perlatum*, +47% (sections NG and MU).
+
+**Today and the hour.** The walk starts in the middle of the current week (UK date), and the sun's height is worked out for that moment from the date, the time and the place (declination and equation of time; within about half a degree) for 52.5° N, 1.5° W. Below 4° it says dawn or dusk, below -6° it says after dark. The colours of dusk and night are painted, not measured, the moon does not follow its real phase, and the hour fades to plain daylight over the first week and a bit of walking. `?now=2026-05-01T05:30Z` shows another moment.
+
+**Standing still.** After three seconds a bird lands, then a plant or mushroom comes up beside the path, then a butterfly comes over. Each is drawn by chance from the subjects whose level is above 0.35 at that date (a Robin six times in ten or more). They leave when the walk goes on. With reduced motion they fade in as a new still picture after 3.5 and 7.5 seconds.
+
+**Pictures** (`scripts/cut_wood.py`): cut from the plates in `site/ill/_sources.json` into six files by season (`site/3d/cut/wood-*.webp`), each fetched about five weeks of walking before it is needed. The Bluebell's faded bells are recoloured towards blue. All leaves are one drawn oak leaf, tinted.
+
+**Speed.** A finished picture of the current week (`site/3d/poster/`, made by `scripts/wood_posters.js` from the wood itself, in daylight, for the whole UK) is shown first, and the 3D fades in over the same view. The wood is made in stretches of 20 units just ahead of the walker and thrown away behind. When you stand still the wood is drawn once and then only the birds, butterflies and falling leaves are drawn over it, 30 times a second at most. Nothing is drawn off screen or while the page is hidden, and slow devices get a softer picture. Measured on 23 December 2026 in a headless browser (390 x 664, 1.6 Mbps, 150 ms, processor slowed four times), before and after: something to look at 6.6 s and 1.6 to 1.8 s; the living wood 6.6 s and 4.1 to 4.4 s; longest freeze 2.3 s and 0.5 s; first download 742 and 502 kB. Drawing without a graphics chip at twice the pixels, middle of four dates: about 400 and 250 ms a picture while walking, 400 and 28 ms while standing still. Risers and fallers, the same way: first picture 2.3 s and 1.4 s, living scene 2.3 s and 3.4 s, longest freeze 1.0 s and 0.4 s, download 483 and 458 kB. No real phone has been measured.
+
+**Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
+
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
 
 ## How to rerun everything
 
