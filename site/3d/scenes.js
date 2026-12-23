@@ -4,7 +4,9 @@ import * as T from './three.min.js';
 import * as P from './paper.js';
 import { birds, cards } from './movers.js';
 
-let tx; const paper = () => tx ??= { plain: P.paperTexture({ units: 13, seed: 3 }), grass: P.paperTexture({ units: 11, hatch: 1500, lean: .7, seed: 5 }), rough: P.paperTexture({ units: 9, hatch: 2600, lean: 1.1, seed: 9 }) };
+// the three papers every scene is made of. They are drawn a little at a time, before the first scene is built
+const SHEETS = { plain: { units: 13, seed: 3 }, grass: { units: 11, hatch: 1500, lean: .7, seed: 5 }, rough: { units: 9, hatch: 2600, lean: 1.1, seed: 9 } };
+let tx; const paper = () => tx; export const makePaper = async () => { const t = {}; for (const k in SHEETS) t[k] = await P.paperTextureSlowly(SHEETS[k]); tx = t };
 const mix = (a, b, t) => { const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = n(a), B = n(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('') };
 
 function kit(F) {

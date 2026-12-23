@@ -4,17 +4,22 @@
 <meta name="description" content="Maps, old drawings and birdsong showing which birds, plants and insects have gained and lost ground in Britain, and which live near you.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="modulepreload" href="3d/walk.js"><link rel="modulepreload" href="3d/walk-ui.js">
+<script>
+/* The first picture of the wood is asked for before anything else; the week and shape are worked out as in 3d/walk.js. The full letters and the 3D follow it.
+   ?now=2026-05-01T05:30Z shows another moment. */
+{const a=new URLSearchParams(location.search).get('now'),now=a&&!isNaN(new Date(a))?new Date(a):new Date(),[d,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'numeric'}).formatToParts(now).filter(p=>p.type!=='literal').map(p=>+p.value),E=[0,31,59,90,120,151,181,212,243,273,304,334],w=Math.min(51,Math.floor((E[m-1]+d-1)*52/365)),
+  R=Math.PI/180,n=(now-Date.UTC(now.getUTCFullYear(),0,1))/864e5,b=360*(n-81)/364*R,late=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),dec=23.45*Math.sin(360/365*(n+284)*R)*R,h=(n%1*24-.1+late/60-12)*15*R,
+  high=Math.asin(Math.sin(52.5*R)*Math.sin(dec)+Math.cos(52.5*R)*Math.cos(dec)*Math.cos(h))/R,   // how high the sun is over the middle of England, as in 3d/walk.js
+  add=o=>{const l=Object.assign(document.createElement('link'),o);document.head.append(l);return l};window.sfNow=now;document.documentElement.dataset.light=high<-6?'night':high<4?'low':'day';let gone=0;const full=()=>{if(gone<2){gone=2;add({rel:'stylesheet',href:'fonts/fonts.css'})}},after=()=>{if(gone++)return;for(const f of ['stage','wood','paper'])add({rel:'modulepreload',href:`3d/${f}.js`});const t=add({rel:'modulepreload',href:'3d/three.min.js'});t.onload=t.onerror=full;setTimeout(full,4000)};
+  const l=add({rel:'preload',as:'image',fetchPriority:'high',href:`3d/poster/${innerWidth>=innerHeight?'wide':'tall'}-${String(w).padStart(2,'0')}.webp`});l.onload=l.onerror=after;setTimeout(after,3000)}
+</script><noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
+<link rel="modulepreload" href="3d/walk.js"><link rel="modulepreload" href="3d/walk-ui.js"><link rel="modulepreload" href="slowly.js"><link rel="preload" href="3d/wood.json" as="fetch" crossorigin>
 <style>
-/* Fonts are kept on this site (Latin letters only, SIL Open Font Licence, see fonts/) */
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/eb-garamond.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IM Fell English'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IM Fell English SC'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english-sc.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Fonts are kept on this site (Latin letters only, SIL Open Font Licence, see fonts/). These four hold only the letters of the first screen; the full ones are in fonts/fonts.css */
+@font-face{font-family:'Caveat First';font-weight:500;font-display:swap;src:url(fonts/caveat-first.woff2) format('woff2')}
+@font-face{font-family:'IM Fell First';font-display:swap;src:url(fonts/fell-first.woff2) format('woff2')}
+@font-face{font-family:'IM Fell First';font-style:italic;font-display:swap;src:url(fonts/fell-italic-first.woff2) format('woff2')}
+@font-face{font-family:'SC First';font-display:swap;src:url(fonts/fell-sc-first.woff2) format('woff2')}
 /* Layout: a field naturalist's notebook. One large inked map with drawn arrows, then a plate of small maps, then a map that redraws itself period by period. Deliberately one paper theme. */
 :root{
   color-scheme:light;
@@ -421,6 +426,7 @@ section.full>.host{min-height:100vh;min-height:100svh}
 #around>.host{height:100vh;height:100svh;box-sizing:border-box;padding:22px 34px 14px}@media (max-width:760px){#around>.host{padding:14px 24px 8px 14px}}
 #wood>.host{min-height:1100vh}#wood.set>.host{min-height:0}#wood.plain{min-height:0}#wood.plain>.host{min-height:0;padding:28px max(24px,4vw)}#wood.plain .on{display:none}
 html.walking{scroll-snap-type:none}
+#wood{--f-sc:'SC First','IM Fell English SC',Georgia,serif;--f-hand:'Caveat First','Caveat','Segoe Print',cursive;--f-display:'IM Fell First','IM Fell English',Georgia,serif}
 .site{margin:0 0 12px;gap:2px;color:var(--ink);background:var(--paper);padding:14px 20px 12px 18px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:0 3px 9px #0005;width:max-content;max-width:100%;box-sizing:border-box}.site .by{min-height:32px;margin:-6px 0 -2px;pointer-events:auto}.site .by{color:var(--ink)}.site h1{font-size:clamp(38px,5vw,66px)}.site p{margin:2px 0 0;font:500 clamp(20px,1.7vw,24px)/1.15 var(--f-hand);max-width:30ch;text-wrap:pretty}@media (max-width:760px){.site h1{font-size:36px}.site p{font-size:19px}}@media (max-width:350px){.site{padding:10px 14px 9px}.site h1{font-size:32px}.site p{font-size:18px}}
 .on{all:unset;white-space:nowrap;flex:none;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:500 21px/1 var(--f-hand);color:var(--ink);background:var(--paper);border-radius:4px 3px 6px 4px;box-shadow:0 3px 9px #0005}.on:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 @media (max-width:350px){#wood .on[slot=skip]{padding:0 9px;font-size:18px}}
@@ -431,6 +437,16 @@ html.walking{scroll-snap-type:none}
 #maps .mtop{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:calc(env(safe-area-inset-top,0px) + 14px)}#mapsX,#mview button{min-height:40px;box-sizing:border-box;white-space:nowrap}#mview button{display:inline-flex;align-items:center}@media (max-width:760px){#maps .mtop{gap:6px}#mview{gap:6px}}@media (max-width:350px){#mapsX,#mview button{font-size:17px;padding:2px 7px}#mview,#maps .mtop{flex-wrap:nowrap;gap:4px}}
 #maps section{min-height:0;flex:1;padding-top:14px}
 html.maps #dots,html.maps #guide{visibility:hidden}
+/* screens of cut paper, lit by the hour (paper2d.js). Labels are cream paper at any hour */
+.lit{position:relative;z-index:0}
+html[data-light=low] .lit{--ink-soft:#58404a}html[data-light=day] .lit{--ink-soft:#54452f}.lit{--glow:#f3d09a}html[data-light=low] .lit{--glow:#a99bc0}html[data-light=night] .lit{--ink:#f6eedc;--ink-soft:#d5d6e2;--paper:#1b2850;--glow:#31447f}.lit h2{text-shadow:0 0 5px var(--glow),0 0 5px var(--glow),0 0 9px var(--glow),0 0 9px var(--glow)}html[data-light=night] #dots.over-lit{--ink:#f6eedc;--ink-soft:#d5d6e2}.lit{color:var(--ink)}
+.wh-back,.wh-plants{position:absolute;top:0;z-index:-1;pointer-events:none;max-width:none}.wh-plants{bottom:0;overflow:hidden}
+.wh-plants img{position:absolute;max-width:none;transform-origin:50% 100%;transform:translateY(105%) rotate(var(--lean));transition:transform .55s cubic-bezier(.2,.9,.3,1.12);filter:drop-shadow(-4px 6px 6px #0006)}.wh-plants img.up{transform:rotate(var(--lean))}
+#wheel #pcard{--ink:#2a2119;--ink-soft:#6c5d4c;--paper:#f2ecdf;color:var(--ink);background:#f6eedc}#wheel #pcard .mk i.l{background:#c4512f}
+#fsel small{display:block;font-size:16px;margin-top:4px}#fsel b{display:block;font:400 30px/1 var(--f-display);margin-bottom:5px}#wheel .mk .l,#wheel .mk i.l{background:#c4512f}html[data-light=night] #wheel .mk i.l{background:#ff8a66}#clock:focus-visible{outline:2px dashed var(--ink);outline-offset:-4px;border-radius:12px}
+@media (max-width:760px){.lit h2{text-wrap:balance}#wheel #fsel{text-align:left;font-size:20px;line-height:1.1;color:var(--ink);max-width:64%;margin:0;padding-bottom:12px}#wheel .hint:not(#fsel){margin-right:0;white-space:nowrap;font-size:min(18px,4.6vw)}}
+@media (min-width:761px){#wheel .side{overflow:visible}#wheel #pcard{padding:18px 20px 16px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:-4px 6px 14px #0005;max-width:340px;box-sizing:border-box}#pcard.stands .plate-img{display:none}#pcard.stands>.mapk{grid-row:4}}
+@media (prefers-reduced-motion:reduce){.wh-plants img{transition:none}}
 </style>
 
 <section aria-label="A wood through the year" class="full" id="wood"><div class="host">
@@ -466,12 +482,12 @@ html.maps #dots,html.maps #guide{visibility:hidden}
 
 
 
-<section aria-label="Flowering year">
-  <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. The colours only tell one petal from the next.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
-  <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. The colours only tell one petal from the next.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
+<section aria-label="Flowering year" id="wheel" class="lit">
+  <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. Each is roughly the colour of its flower.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
+  <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. Each is roughly the colour of its fungus.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
   <div class="ctrl"><div class="periods" id="wtabs" role="group" aria-label="Wild flowers or fungi"><button data-v="flowers" aria-pressed="true">wild flowers</button><button data-v="fungi" aria-pressed="false">fungi</button></div></div>
-  <p class="hint"><span class="dt">each petal is one plant, reaching furthest in the weeks it is most often found · colours only tell the petals apart · tap one</span><span class="mo">each petal is one plant, longest in the weeks it is most often found · tap one</span></p>
-  <p class="hint fg" hidden>each petal is one fungus, longest in the weeks it is most often found · tap one</p>
+  <p class="hint">each petal is a plant, longest when most often found</p>
+  <p class="hint fg" hidden>each petal is a fungus, longest when most often found</p>
   <div class="ringwrap"><div class="fig flower fill"><canvas id="clock" aria-label="A circular year with a petal for each wild plant, pointing at the weeks it is most often seen. Tap a petal to see that plant."></canvas></div><div class="side"><div class="spcard sheet" id="pcard" aria-live="polite"></div>
 </div></div>
   <p class="hint mo" id="fsel"></p>
@@ -872,32 +888,8 @@ function wheelText(){const fu=WG==='fungi',sec=$('#clock').closest('section');$(
 function setWheel(g){if(g==='fungi'&&!FGI){$('#fsel').textContent='fetching the fungi…';FGP=FGP||J('fungi.json').then(d=>{d.forEach(petal);FGI=d}).catch(()=>{FGP=null});
     FGP.then(()=>{if(FGI)setWheel('fungi');else $('#fsel').textContent='the fungi could not be loaded: try again'});return}
   WG=g;wheelText();buildCards()}
-function drawClock(){const cv=$('#clock');const box=cv.parentElement;let W,H;if(MOB.matches){W=Math.min(box.clientWidth,940);H=Math.round(Math.min(W*1.04,Math.max(W*.84,innerHeight*.6)))}else{W=H=Math.min(box.clientWidth,box.clientHeight||820,900)}const x=setup(cv,W,H);const cx=W/2,cy=H/2,R1=MOB.matches?Math.min(W*(W<500?.36:.36),H*.36):W*.37,R0=R1*.22;
-  const ang=w=>(w-1)/53*Math.PI*2-Math.PI/2;
-  x.strokeStyle='rgba(42,33,25,.35)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R1+6,0,7);x.stroke();x.beginPath();x.arc(cx,cy,R0,0,7);x.stroke();
-  x.font=`${W<500?14:18}px ${hand()}`;x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='middle';
-  ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>{const a=ang(1+i*53/12+2);
-    const sf=FC.hi&&FLW.find(f=>f.t===FC.hi),near=sf&&Math.abs(Math.cos(a))>.6&&Math.abs(Math.sin(a-ang(sf.pk)))*R1<20&&Math.cos(a-ang(sf.pk))>0;   // the chosen plant's name takes the month's place
-    if(!near)x.fillText(m,cx+Math.cos(a)*(R1+22),cy+Math.sin(a)*(R1+22));
-    const b=ang(1+i*53/12);x.beginPath();x.moveTo(cx+Math.cos(b)*(R1+2),cy+Math.sin(b)*(R1+2));x.lineTo(cx+Math.cos(b)*(R1+12),cy+Math.sin(b)*(R1+12));x.stroke()});
-  const now=new Date();const wk=Math.floor((now-new Date(now.getFullYear(),0,1))/6048e5)+1;const an=ang(wk);
-  x.strokeStyle=C.loss;x.setLineDash([3,4]);x.beginPath();x.moveTo(cx+Math.cos(an)*R0,cy+Math.sin(an)*R0);x.lineTo(cx+Math.cos(an)*(R1+8),cy+Math.sin(an)*(R1+8));x.stroke();x.setLineDash([]);
-  x.fillStyle=C.loss;x.fillText('today',cx+Math.cos(an)*(R1+(W<500?44:50)),cy+Math.sin(an)*(R1+(W<500?44:50)));
-  FC.geom=[];
-  WLIST().forEach((f,i)=>{const sel=FC.hi===f.t,dim=FC.hi&&!sel;x.beginPath();
-    for(let w=1;w<=53;w++){const r=R0+(R1-R0)*f.p[w-1]*(0.94+0.06*rnd(i*53+w));const a=ang(w);const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;w===1?x.moveTo(px,py):x.lineTo(px,py)}
-    x.closePath();x.moveTo(cx+R0,cy);x.arc(cx,cy,R0,0,Math.PI*2,true);const col=i%3===0?C.gain:i%3===1?C.stay:C.loss;x.globalAlpha=dim?.04:sel?.35:.1;x.fillStyle=col;x.fill('evenodd');x.globalAlpha=dim?.15:sel?1:.55;x.strokeStyle=C.ink;x.lineWidth=sel?2:1;x.stroke();x.globalAlpha=1;
-    const a=ang(f.pk);FC.geom.push({f,a})});
-  if(FC.hi&&PN[FC.hi]){const pn=PN[FC.hi];[[pn[0],'rgba(42,33,25,.6)','usual'],[pn[1],C.loss,'2026']].forEach(([d,col,l],j)=>{const a=ang(d/7+1);x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.moveTo(cx+Math.cos(a)*(R1-6),cy+Math.sin(a)*(R1-6));x.lineTo(cx+Math.cos(a)*(R1+10),cy+Math.sin(a)*(R1+10));x.stroke()})}
-  // labels at petal tips, nudged apart
-  const L=FC.geom.map(g=>({...g})).sort((p,q)=>p.a-q.a);const fs=W<500?15:16;x.font=`${fs}px ${hand()}`;const tx=cx+Math.cos(an)*(R1+(W<500?44:50)),ty=cy+Math.sin(an)*(R1+(W<500?44:50)),placed=[[tx-24,ty-fs*.6,48,fs*1.2]];   // keep clear of 'today'
-  L.forEach(l=>{const sel=FC.hi===l.f.t;if(!sel){l.box=[cx+Math.cos(l.a)*(R1*.8),cy+Math.sin(l.a)*(R1*.8)];return}
-    const t=l.f.v||l.f.t,tw=x.measureText(t).width,al=Math.cos(l.a)>.2?'left':Math.cos(l.a)<-.2?'right':'center';let r=R1+(W<500?40:48),bx,px,py;
-    for(let k=0;k<14;k++){px=cx+Math.cos(l.a)*r;py=cy+Math.sin(l.a)*r;let x0=al==='left'?px:al==='right'?px-tw:px-tw/2;
-      if(x0<4){px+=4-x0;x0=4}if(x0+tw>W-4){px-=x0+tw-W+4;x0=W-4-tw}py=Math.max(fs,Math.min(H-fs,py));bx=[x0-3,py-fs*.6,tw+6,fs*1.2];
-      if(!placed.some(q=>bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]))break;r+=fs*.9}
-    l.box=[px,py];if(placed.some(q=>bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]))return;   // no room on a small phone: the name is under the wheel
-    placed.push(bx);x.textAlign=al;x.fillStyle=FC.hi&&!sel?'rgba(42,33,25,.35)':C.ink;x.fillText(t,px,py);l.box=[al==='left'?px+tw/2:al==='right'?px-tw/2:px,py]});FC.labels=L}
+let WHEEL=null;const thisWeek=()=>{const n=window.sfNow||new Date();return Math.floor((n-new Date(n.getFullYear(),0,1))/6048e5)+1};
+function drawClock(){if(!WHEEL)return;const f=WLIST().find(f=>f.t===FC.hi);WHEEL.draw(WLIST(),FC.hi,PN[FC.hi],thisWeek()+.4);if(f&&FC.hi===FC.sel)WHEEL.standing(f)}
 function drawFYears(){const cv=$('#fyears');if(!cv||cv.hidden||!PN._)return;const box=cv.parentElement;const W=box.clientWidth;const H=MOB.matches?Math.max(200,Math.min(300,innerHeight*.42)):Math.max(200,box.clientHeight||320);const x=setup(cv,W,H);const A=PN._.anom;const ys=Object.keys(A).map(Number);
   const T=PN._.cet;
   const L=W<500?44:70,Rr=8,cw=(W-L-Rr)/ys.length,X=i=>L+cw*(i+.5),Y=d=>(H-30)/2+d*(H-90)/16;   // 8 days either way fills the chart
@@ -907,12 +899,12 @@ function drawFYears(){const cv=$('#fyears');if(!cv||cv.hidden||!PN._)return;cons
   ys.forEach((y,i)=>{const px=X(i),py=Y(A[y]);wobLine(x,px,Y(0),px,py,i*7,1.2,C.ink);blob(x,px,py,y===2026?6:4.5,i*11,y===2026?C.loss:C.ink,1);
     x.fillStyle=y===2026?C.loss:C.ink;x.textAlign='center';x.textBaseline='top';x.font=`${W<500?13:16}px ${hand()}`;x.fillText(W<500?`'${String(y).slice(2)}`:String(y),px,H-24);
     if(Math.abs(A[y])>=4){x.textBaseline=A[y]<0?'bottom':'top';x.fillText(`${Math.abs(A[y]).toFixed(0)}${W<500?'d':' days'}`,px,py+(A[y]<0?-8:8))}})}
-function buildClock(){const cv=$('#clock');drawClock();$('#wtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setWheel(b.dataset.v));const pick=ev=>{const r=cv.getBoundingClientRect();const px=ev.clientX-r.left,py=ev.clientY-r.top;let best=null,bd=40;
-    (FC.labels||[]).forEach(l=>{const d=Math.hypot(px-l.box[0],py-l.box[1]);if(d<bd){bd=d;best=l}});
-    if(!best){const cx=r.width/2,cy=r.height/2;const a=Math.atan2(py-cy,px-cx);const wk=Math.round(((a+Math.PI/2+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*53)+1;let mx=0;WLIST().forEach(f=>{if(f.w[wk-1]>mx){mx=f.w[wk-1];best={f}}})}
-    return best&&best.f};
-  cv.addEventListener('mousemove',ev=>{const f=pick(ev);if(f&&f.t!==FC.hi){FC.hi=f.t;drawClock();}});
-  cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()});cv.addEventListener('click',ev=>{const f=pick(ev);if(f){FC.sel=f.t;FC.hi=f.t;drawClock();plantCard(f);openSheet($('#pcard'))}})}
+function buildClock(){const cv=$('#clock'),sec=$('#wheel');$('#wtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setWheel(b.dataset.v));
+  const pick=ev=>{const r=cv.getBoundingClientRect();return WHEEL&&WHEEL.at(ev.clientX-r.left,ev.clientY-r.top)},take=f=>{FC.sel=f.t;FC.hi=f.t;plantCard(f);drawClock()};
+  cv.addEventListener('mousemove',ev=>{const f=pick(ev),t=f?f.t:FC.sel;if(t!==FC.hi){FC.hi=t;drawClock()}});cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()});
+  cv.addEventListener('click',ev=>{const f=pick(ev);if(f){take(f);openSheet($('#pcard'))}});
+  cv.tabIndex=0;cv.setAttribute('role','application');cv.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];if(!d)return;ev.preventDefault();const L=WLIST().slice().sort((a,b)=>a.pk-b.pk);take(L[(L.findIndex(f=>f.t===FC.sel)+d+L.length)%L.length])});
+  new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();Promise.all([import('./wheel/wheel.js'),document.fonts.load('500 20px Caveat')]).then(async([m])=>{WHEEL=await m.mountWheel(sec,cv);drawClock()})},{rootMargin:'120% 0px'}).observe(sec)}
 
 /* ---------- Temperature stripes since 1659 ---------- */
 function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=MOB.matches?66:W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
@@ -924,7 +916,9 @@ function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWid
   x.fillStyle=C.ink;x.textAlign='right';x.fillText('2014–25',10+(i1+1)*bw,H-22);
   x.fillStyle=C.soft;x.textAlign='left';x.fillText(W<700?'every spring since 1659: blue cool, red warm':'one line for every March and April since 1659: blue cooler, red warmer than the 1659–1900 average',10,H-22)}
 
-function petal(f){const mn=Math.min(...f.w);f.p=f.w.map(v=>{const q=(v-mn)/(1-mn);return q<.3?0:Math.pow((q-.3)/.7,1.3)})}   // drop each plant's year-round background, keep its season
+/* drop each plant's year-round background, then keep the run of weeks round its peak. Stray records outside that run are left out (METHODS WH). a and b are the ends of the run, area its size */
+function petal(f){const mn=Math.min(...f.w),p=f.w.map(v=>{const q=(v-mn)/(1-mn);return q<.3?0:Math.pow((q-.3)/.7,1.3)}),k=f.pk-1,at=i=>p[(i+530)%53];let a=k,b=k;while(at(a-1)>0&&k-a<26)a--;while(at(b+1)>0&&b-a<52)b++;
+  f.p=p.map(()=>0);f.area=0;for(let i=a;i<=b;i++){f.p[(i+530)%53]=at(i);f.area+=at(i)}f.a=a-.6;f.b=b+.6}
 /* ---------- Birds with a week-by-week year, and Waxwing winters ---------- */
 const YR=[['redwing','Redwing'],['fieldfare','Fieldfare'],['brambling','Brambling'],['waxwing','Waxwing'],['blackcap','Blackcap'],['chiffchaff','Chiffchaff'],['wheatear','Wheatear'],['sand_martin','Sand Martin'],['willow_warbler','Willow Warbler'],['swallow','Swallow'],['house_martin','House Martin'],['cuckoo','Cuckoo'],['swift','Swift']];
 function drawWax(cv,W){const H=MOB.matches?92:104;const x=setup(cv,W,H);const d=BY.irr.waxwing;const ys=Object.keys(d).map(Number).sort();const bw=(W-20)/ys.length;
@@ -1007,25 +1001,26 @@ function plateImg(name){const d=document.createElement('div');d.className='plate
 function monthsOver(v,th){const per=MONTHS.map((_,m)=>{const ws=v.filter((_,w)=>Math.min(11,Math.floor(w*12/52))===m);return ws.reduce((a,b)=>a+b,0)/ws.length});
   const on=per.map(x=>x>=th);if(on.every(Boolean))return 'all year';const st=on.findIndex((x,i)=>x&&!on[(i+11)%12]);if(st<0)return null;let en=st;while(on[(en+1)%12]&&(en+1)%12!==st)en=(en+1)%12;
   return st===en?MONTHS[st]:`${MONTHS[st]} to ${MONTHS[en]}`}
-const RIM='<span class="mk">on the rim: <span><i style="background:rgba(42,33,25,.6)"></i>middle of its season</span> <span><i class="l"></i>in 2026</span></span>';
+const RIM='<span class="mk">on the rim: <span><i style="background:currentColor"></i>middle of its season</span> <span><i class="l"></i>in 2026</span></span>';
 /* a fungus: when it is found, in months, from the weeks when it is at least half as findable as at its peak */
 const wkMonth=w=>MONTHS[Math.min(11,Math.floor(((w-1)*7+3)/30.44))];
-function fungusCard(f){FCUR=f;const box=$('#pcard');box.classList.add('fung');box.innerHTML='';const a=wkMonth(f.on[0]),b=wkMonth(f.on[1]),when=a===b?a:`${a} to ${b}`;$('#fsel').textContent=`${f.v} · look for it ${when}`;box.appendChild(plateImg(f.v));
+function fungusCard(f){FCUR=f;const box=$('#pcard');box.classList.add('fung');box.innerHTML='';const a=wkMonth(f.on[0]),b=wkMonth(f.on[1]),when=a===b?a:`${a} to ${b}`;$('#fsel').innerHTML=`<b>${f.v}</b>look for it ${when}`;box.appendChild(plateImg(f.v));
   box.insertAdjacentHTML('beforeend',`<h3>${f.v}</h3><div class="lat">${f.t}</div><p class="fgw">${FGW[f.v]||''}</p><dl><dt>Best months</dt><dd>${when}</dd><dt>Easiest to find</dt><dd>around ${wkDate(f.pk)}</dd><dt>Based on</dt><dd>${f.n.toLocaleString()} UK records, 2000–26</dd></dl>`)}
 const FGW={"Scarlet Elfcup":"Bright red cups on mossy fallen sticks, in the barest weeks of the year.","Jelly Ear":"Soft brown ears on old elder branches.","Velvet Shank":"Orange caps on dead stumps, able to stand a hard frost.","Yellow Brain":"Folds of yellow jelly on dead twigs, swelling after rain.",
   "St George's Mushroom":"Pale caps in old grassland, named for St George's Day on 23 April.","Dryad's Saddle":"A broad, scaly shelf on the trunk of a living tree.","Giant Puffball":"A white ball in the grass, often bigger than a football.","Beefsteak Fungus":"A red tongue on an old oak, as juicy as raw meat.",
   "Penny Bun":"A brown cap like a crusty roll, under beech, oak or pine.","Death Cap":"Pale green and deadly. It grows with the roots of oak and beech.","Parasol":"A tall, scaly umbrella in open grass.","Fly Agaric":"The red cap with white spots, nearly always near birch.",
   "Shaggy Inkcap":"A white, shaggy column on a verge or lawn. It melts into black ink in a day or two.","Porcelain Fungus":"Shining white caps high on dead beech.","Honey Fungus":"Crowded honey-brown caps at the foot of a tree, which it may be killing.","Amethyst Deceiver":"Small and violet among the fallen leaves, fading as it dries.",
   "Orange Peel Fungus":"Like peel dropped on bare ground beside a path.","Parrot Waxcap":"Green and slimy when young, turning yellow or pink with age.","Scarlet Waxcap":"Red and waxy in old grass that has never been fertilised.","Candlesnuff Fungus":"Black stalks with white tips, like snuffed candle wicks, on rotting stumps.","Oyster Mushroom":"Grey-brown shelves, one above another, on dead beech."};
-let FCUR=null;function plantCard(f){if(f.on)return fungusCard(f);$('#pcard').classList.remove('fung');FCUR=f;$('#fsel').innerHTML=`${f.v||f.t}${f.fm&&f.fm[0]?` · flowers ${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`:''}${PN[f.t]?`<br>${RIM}`:''}`;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
-  if(f.fm&&f.fm[0])rows.push(['Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Easiest to find',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual']);rows.push(['',`<span class="soft">${RIM}</span>`])}
+let FCUR=null;function plantCard(f){if(f.on)return fungusCard(f);$('#pcard').classList.remove('fung');FCUR=f;$('#fsel').innerHTML=`<b>${f.v||f.t}</b>${f.fm&&f.fm[0]?`${f.next?'next to flower,':'flowers'} ${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`:''}${PN[f.t]?`<small>${RIM.replaceAll('<br>',' ')}</small>`:''}`;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
+  if(f.fm&&f.fm[0])rows.push([f.next?'Next to flower':'Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Easiest to find',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual']);rows.push(['',`<span class="soft">${RIM}</span>`])}
   if(PT[f.t]){const t=PT[f.t];rows.push([`Since ${t[4]}`,chgSay(plantChg(t)[0],`in ${t[5]}`)])}
   const o=P[f.t];if(o){let a=0,b=0;for(let i=1;i<o.c.length;i+=2){const v=o.c[i];if((v&1)||(v&2))a++;if(v&4)b++}rows.push(['Squares recorded',`${a.toLocaleString()} before 2000 · ${b.toLocaleString()} in 2000–19, when many more people were looking`])}
   if(ME&&o){const v=maskMap(o).get(ME.i)||0;const seen=RC[f.t]&&RC[f.t].includes(ME.i);rows.push(['Your square',(v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there')+(seen?' · seen there 2020–26':'')])}
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${f.t}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
   if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant');box.insertAdjacentHTML('beforeend',mapKey('plant'))}}
-function buildCards(){  const wk=Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/6048e5)+1);
-  const best=WLIST().slice().sort((a,b)=>b.p[Math.min(52,wk)-1]-a.p[Math.min(52,wk)-1])[0];FC.sel=best.t;FC.hi=best.t;drawClock();plantCard(best)}
+/* what the wheel opens on: whatever is at its best now or, in the bare weeks, the next to come */
+function buildCards(){const L=WLIST(),wk=thisWeek()-1,at=(f,d)=>f.p[(wk+d)%53];let best=null,d=0;for(;d<53&&!best;d++){const f=L.reduce((m,f)=>at(f,d)>at(m,d)?f:m);if(at(f,d)>=.5)best=f}
+  best.next=d>1;FC.sel=best.t;FC.hi=best.t;plantCard(best);drawClock()}
 
 /* ---------- Biggest gains and losses ---------- */
 const INTRO=new Set(['Ruddy Duck','Egyptian Goose','Mandarin Duck','Black Swan','Indian Peafowl','Canada Goose','Red-legged Partridge','Pheasant','Golden Pheasant',"Lady Amherst's Pheasant",'Ring-necked Parakeet','Rose-ringed Parakeet','Little Owl','Wood Duck','Muscovy Duck','Feral Pigeon',"Reeves's Pheasant",'Bar-headed Goose','Snow Goose','Swan Goose','Greylag Goose','Barnacle Goose']);
@@ -1112,9 +1107,9 @@ function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll
     const b=document.createElement('button');b.className='info';b.textContent='i';b.setAttribute('aria-label','How to read this');head.appendChild(b);
     b.onclick=()=>{const a=$('#about');a.innerHTML='';a.insertAdjacentHTML('beforeend',`<div class="sh">${head.querySelector('h2:not([hidden])').textContent}</div>`);bits.filter(n=>n.dataset.for?1:!n.hidden).filter(n=>!n.dataset.for||noteOn(sec,n.dataset.for)).forEach(n=>{const c=n.cloneNode(true);c.removeAttribute('id');c.classList.remove('ab');c.style.margin='0';a.appendChild(c)});openSheet(a)}});
   // chapter dots
-  const secs=[...document.querySelectorAll('section,footer')].filter(s=>!s.closest('#maps'));const nav=$('#dots');
-  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label')||'Sources and credits');b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));robinTo(i);if(e.target.tagName==='SECTION')sndArrive(e.target);else sndArrive(null)}}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
+  const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));nav.classList.toggle('over-lit',e.target.classList.contains('lit'));robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
   const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
   document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
@@ -1303,9 +1298,9 @@ async function boot(){
 const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
 document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>nextUp.scrollIntoView({behavior:'smooth'}));
 /* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
-const freely=()=>document.documentElement.classList.toggle('walking',nextUp.getBoundingClientRect().top>2);addEventListener('scroll',freely,{passive:true});addEventListener('resize',freely);freely();
+let upAt=0;const upTop=()=>upAt-scrollY,freely=()=>document.documentElement.classList.toggle('walking',upTop()>2),measure=()=>{upAt=nextUp.getBoundingClientRect().top+scrollY;freely()};new ResizeObserver(measure).observe(WOOD);addEventListener('scroll',freely,{passive:true});measure();
 /* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
-const loosen=()=>{if(Math.abs(nextUp.getBoundingClientRect().top)<4)document.documentElement.classList.add('walking')};let ty=0,touching=false,idle;
+const loosen=()=>{if(Math.abs(upTop())<4)document.documentElement.classList.add('walking')};let ty=0,touching=false,idle;
 addEventListener('wheel',e=>{if(e.deltaY<0)loosen()},{passive:true});addEventListener('keydown',e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,select,dialog'))loosen()});
 addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',e=>{if(e.touches[0].clientY>ty+3)loosen()},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{touching=false;settle()},{passive:true});
 /* and never rest half in the wood and half on the next screen */

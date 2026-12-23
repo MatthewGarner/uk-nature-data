@@ -6,6 +6,7 @@
 // This file is only the page parts, so it is small and quick. A finished picture of the wood in the right week (poster/) is shown first; the 3D
 // (stage.js, wood.js, three.min.js) is fetched behind it and fades in over the same view. The walk starts on today's date and lasts a year.
 import { CSS, HTML } from './walk-ui.js';
+import { rest } from '../slowly.js';
 
 const WEEKS = 52, STEP = 5;
 const less = matchMedia('(prefers-reduced-motion: reduce)'), M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ENDS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
@@ -126,7 +127,6 @@ const json = fetch(here('./wood.json')).then(r => r.json()); await Promise.race(
   const row = ([n, v]) => { const p = v.map((x, i) => `${i ? 'L' : 'M'}${i + .5} ${(10 - 9 * x).toFixed(2)}`).join(''); return `<div class="r"><span>${n}</span><svg viewBox="0 0 52 10.4" preserveAspectRatio="none" aria-hidden="true"><path d="${p}L51.5 10.2L.5 10.2Z"/></svg></div>` };
   $('#chart').innerHTML = $('#flat').innerHTML = `<div class="cal"><div class="r ms"><span></span><div>${M.map(m => `<i>${m[0]}</i>`).join('')}</div></div>${['Flowers', 'Trees', 'Birds', 'Butterflies', 'Fungi'].map(h => `<h3>${h}</h3>` + g[h].map(row).join('')).join('')}</div>` }
 
-const rest = () => new Promise(f => { const c = new MessageChannel(); c.port1.onmessage = f; c.port2.postMessage(0) });
 try {
   for (const n of files(Math.round(W0), 0)) early.set(n, fetchOne(n));
   const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();

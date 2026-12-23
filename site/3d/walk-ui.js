@@ -1,7 +1,7 @@
 // The wood's own page parts. They live in a shadow root (walk.js), so their names and styles can't clash with the page round them.
 // Fonts can't be declared in a shadow root: the page that mounts the wood has to load Caveat, EB Garamond and IM Fell English.
 export const CSS = `
-:host{display:block;color-scheme:light;--paper:#f6eedc;--ink:#2a2119;--deep:#262a1f;--sun:#efb76a;--hand:'Caveat','Segoe Print','Bradley Hand',cursive;--disp:'IM Fell English',Georgia,serif}
+:host{display:block;color-scheme:light;--paper:#f6eedc;--ink:#2a2119;--deep:#262a1f;--sun:#efb76a;--hand:'Caveat First','Caveat','Segoe Print','Bradley Hand',cursive;--disp:'IM Fell First','IM Fell English',Georgia,serif}
 *{box-sizing:border-box}
 #wood{background:#dfe3e6;color:var(--ink);font:18px/1.4 'EB Garamond',Georgia,serif;text-align:left}
 #track{height:1100vh;position:relative}
