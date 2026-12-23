@@ -310,6 +310,8 @@ h2.fg,h2.ty{order:-1}
 @media (max-width:760px){.ringwrap .fill,section[aria-label="Early and late springs"] .fill{flex:none;min-height:0;position:static}.ringwrap .fill>canvas,section[aria-label="Early and late springs"] .fill>canvas{position:static;transform:none}}
 footer details summary{cursor:pointer;font-family:var(--f-hand);font-size:20px;color:var(--ink)}
 footer details p{margin:8px 0 0}
+[data-visits] button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;margin-left:6px}[data-visits] button[hidden]{display:none}
+[data-visits] button:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 @media (min-width:761px){
   html{scroll-snap-type:y mandatory}
   .wrap{max-width:1500px;padding:0 max(76px,4vw) 0 max(40px,4vw)}
@@ -605,6 +607,8 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p>Rivers on the Tay map © OpenStreetMap contributors, under the Open Database Licence, through Overture Maps. The beaver signs come from three NatureScot surveys.</p></details>
   <details><summary>Data citations and licences</summary><p>Data: Gillings et al. (2019), BTO bird atlases 1968–2011, CC-BY-NC 4.0 · Stroh et al. (2023), BSBI Plant Atlas 2020 (incl. seasonal apparency), CC-BY 4.0 · Massimino, BTO (2023), modelled 1 km bird densities 2007–09, CC-BY-NC 4.0; BBS population trends 2025, OGL v3. Defra, Wild bird populations in the UK and England, 1970 to 2025 (RSPB, BTO, WWT, JNCC), OGL v3. The BTO/JNCC/RSPB Breeding Bird Survey is a partnership jointly funded by the BTO, RSPB and JNCC, with fieldwork conducted by volunteers · eBird Observation Dataset via GBIF, Cornell Lab of Ornithology, CC-BY 4.0 · Met Office Hadley Centre Central England Temperature, OGL v3. · GBIF.org occurrence maps for Great Britain, fetched 23 December 2026: butterflies, moths, dragonflies and lichens, pooled from many datasets including Butterfly Conservation, the British Dragonfly Society, the British Lichen Society, iRecord and iNaturalist, under CC0, CC-BY and CC-BY-NC licences · AVONET bird traits, Tobias et al. (2022), CC-BY 4.0 · bird recordings from iNaturalist observers under the licences listed below. Last updated December 2026.</p></details>
   <details><summary>Recording credits</summary><p id="credits" style="font-size:14px"></p></details>
+  <details id="visits"><summary>Privacy and visit counts</summary><p>I count visits to see which of my sites are useful. Vercel, which hosts this one, does the counting for me. Each count holds the page’s address, the site you came from, your country, region and city, and your type of device and browser. There are no cookies and no adverts, and Vercel stops telling repeat visits apart after 24 hours. <a href="https://vercel.com/docs/analytics/privacy-policy">Read how Vercel handles the counts</a>. I keep daily totals for longer, in a private file. They say nothing about any one person. Your town, if you add one, is never sent.</p>
+  <p data-visits><span role="status">Visits are counted only when JavaScript is on.</span> <button type="button" hidden>Don’t count my visits</button></p></details>
   <nav class="sites" aria-label="Sites by Matthew Garner"><a href="https://www.matthewgarner.me/">Matthew Garner</a><a href="https://tools.matthewgarner.me/">Tools</a><a href="https://energy.matthewgarner.me/">Energy</a><a href="https://tools.matthewgarner.me/volvelle/">Volvelle</a><a href="./" aria-current="page">The Shifting Field</a></nav>
 </footer>
 </div>
@@ -1373,4 +1377,6 @@ import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WO
 mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>
 
+<script defer src="visits.js"></script>
+<script>if(location.hash==='#visits')document.getElementById('visits').open=true</script>
 </body></html>

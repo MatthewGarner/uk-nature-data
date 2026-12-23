@@ -20,6 +20,8 @@ Fonts are served from `site/fonts/` rather than Google Fonts.
 
 `vercel.json` also sets the security headers. The content security policy allows only the site's own files, so a new outside image, script, font or data source has to be added there. A local preview does not apply these headers; check a Vercel preview.
 
+Visits are counted with Vercel Web Analytics through `site/visits.js`, on the live address only. It sends the page's address without anything after `?` or `#`, and readers can switch it off under "Privacy and visit counts" in the footer. Counting needs Web Analytics switched on for the project in Vercel.
+
 ## Licences
 
 This is a non-commercial project. Several sources, including the BTO bird atlas data and many of the bird recordings, are licensed CC BY-NC, so the site and any reuse of its data or media must stay non-commercial. Each recording and illustration is credited on the site, with the full list in `site/credits.json` and `site/ill/_sources.json`.
