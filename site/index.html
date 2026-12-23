@@ -1217,11 +1217,7 @@ function buildMe(){$('#meForm').addEventListener('submit',async ev=>{ev.preventD
     if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, where we have no bird numbers`;return}msg.textContent='';setMe(i,r.what,true)});
   $('#meClr').onclick=clearMe;
-  try{const m=JSON.parse(localStorage.getItem('sf-me')||'null');if(m&&cells[m.i]&&DN.cells[m.i])setMe(m.i,m.label,false)}catch(e){}
-  meReady=true}
-/* a place given in the wood is kept there; the maps follow it. Before the maps are built, buildMe reads the kept one instead */
-let meReady=false;
-function placeFromWood(d){if(!meReady)return;if(d&&DN.cells[d.i])setMe(d.i,d.label,false);else if(ME){ME=null;$('#meForm').hidden=false;$('#meOn').hidden=true;$('#meIn').value='';refreshMe();drawDens()}}
+  try{const m=JSON.parse(localStorage.getItem('sf-me')||'null');if(m&&cells[m.i]&&DN.cells[m.i])setMe(m.i,m.label,false)}catch(e){}}
 
 /* ---------- Sound that is chosen: one ♪ per chapter, and an opt-in that follows you ---------- */
 const SND={sec:null,follow:false,run:0,h:null,t:0,cur:null};
@@ -1430,7 +1426,6 @@ function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoun
 let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(location.hash.startsWith('#bird='))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
 new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
-whost.addEventListener('wood-place',e=>placeFromWood(e.detail));
 import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
 mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>

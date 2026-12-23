@@ -91,9 +91,9 @@ export const CAST = {
 
 const SPREAD = 22;      // CAST.n is how many stand along this many weeks of path
 export function makeWood(W, data) {
-  const names = Object.keys(CAST), N = names.length + 4, LIT = names.length, BIRD = LIT + 1, PLANT = LIT + 2, FLY = LIT + 3, scene = W.scene, OUT = Object.fromEntries(names.map(k => [k, 1])); let r = P.dice(1);
+  const names = Object.keys(CAST), N = names.length + 4, LIT = names.length, BIRD = LIT + 1, PLANT = LIT + 2, FLY = LIT + 3, scene = W.scene; let r = P.dice(1);
   const curve = (v, w) => { const i = Math.floor(w), f = w - i; return v[((i % 52) + 52) % 52] * (1 - f) + v[(((i + 1) % 52) + 52) % 52] * f };
-  const on = (k, w) => (data.on[k] ? curve(data.on[k], w) : 1) * OUT[k];      // OUT: how much of each to show here, 1 unless a place has been chosen
+  const on = (k, w) => (data.on[k] ? curve(data.on[k], w) : 1);
 
   // ---- paper: colours are shared, so the whole wood changes with the season
   const plain = P.paperTexture({ units: 7, size: 256, seed: 3 }), rough = P.paperTexture({ units: 5, hatch: 1500, lean: 1.2, seed: 9 }), bark = P.paperTexture({ units: 3.2, hatch: 1500, lean: .35, seed: 5 });
@@ -164,7 +164,7 @@ export function makeWood(W, data) {
     jobs.push(() => { const g = S.g; H.meshes(mats, g, c * 3); for (const [q, m, o, shape] of [[sprays, sprayMat, 1, ROUND], [still, cardMat, 1, CARD], [moving, cardMat, 2, CARD]]) { const e = q.mesh(m, shape, c * 3 + o); if (e) { if (q === moving) e.layers.set(WALK); g.add(e) } } S.done = true });
     return S;
   }
-  const level = (k, w) => data.on[k] ? curve(data.on[k], w) : 1;                          // the UK's level, whatever place is chosen: the wood itself stays the same
+  const level = (k, w) => data.on[k] ? curve(data.on[k], w) : 1;                        
   const ever = (k, w) => { if (!data.on[k]) return true; for (let j = 0; j <= 9; j++) if (level(k, w - j) > .02) return true; return false };      // is it out at any time while this spot is in sight?
   const have = new Map(), free = s => { s.g.traverse(m => m.geometry?.dispose()); scene.remove(s.g) };
   let seen = ''; const need = z => [Math.floor((-z - 4) / CHUNK), Math.floor((-z + SEE) / CHUNK)];
@@ -182,7 +182,7 @@ export function makeWood(W, data) {
   const A = new T.Color, B = new T.Color, C = new T.Color, mixTo = (to, a, b, f) => to.copy(A.set(a)).lerp(B.set(b), f), sun = W.sun, up = new T.Vector3, side = new T.Vector3, dir = new T.Vector3, tint = (c, hex, f) => { if (f > 0) c.multiply(C.set('#fff').lerp(B.set(hex), f)) };
   const greens = [[10, '#aab45a'], [16, '#93ac52'], [22, '#6d9047'], [32, '#5b7d40'], [40, '#74863a'], [52, '#8c8440']];
   const wood = {
-    u, on, scene, sheet, names, OUT, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
+    u, on, scene, sheet, names, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
     up(n, w) { if (n.slot) return u.uOn.value[n.slot] > .13; return on(n.k, w) > n.rank * .86 + .1 },
     // ---- visitors. Stand still and a bird lands close by, something pushes up beside the path, a butterfly comes over: only things that are out now
     guests: [], comes: null,

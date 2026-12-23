@@ -554,7 +554,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
 **Seven screens (whole-site preview, December 2026).** No figure was recalculated.
-- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box. A place given in the wood is used by every map, and is shown there too.
+- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. The River Tay beavers have no card, so that button opens the general list.
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
 
@@ -690,18 +690,9 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 *Caveats.* All curves pool the whole UK and many years. The leaf notes are few (about 100 a week) and nearly half are Hazel. They say how many trees had *any* green leaves, so the paper wood fills out sooner in April than a real canopy does. In mid-winter Hazel is noted for its catkins, which favours "no leaves". Lichens on the trunks don't change with the season; "found more often than in the 1970s and 80s" is *Parmotrema perlatum*, +47% (sections NG and MU).
 
-**Today and the hour.** The walk starts in the middle of the current week (UK date), and the sun's height is worked out for that moment from the date, the time and the place (declination and equation of time; within about half a degree) for 52.5° N, 1.5° W, or for the chosen square. Below 4° it says dawn or dusk, below -6° it says after dark. The colours of dusk and night are painted, not measured, the moon does not follow its real phase, and the hour fades to plain daylight over the first week and a bit of walking. `?now=2026-05-01T05:30Z` shows another moment.
+**Today and the hour.** The walk starts in the middle of the current week (UK date), and the sun's height is worked out for that moment from the date, the time and the place (declination and equation of time; within about half a degree) for 52.5° N, 1.5° W. Below 4° it says dawn or dusk, below -6° it says after dark. The colours of dusk and night are painted, not measured, the moon does not follow its real phase, and the hour fades to plain daylight over the first week and a bit of walking. `?now=2026-05-01T05:30Z` shows another moment.
 
-**A place, if someone gives one** (`scripts/wood_near.py`, written to `site/3d/near.json`, fetched 23 December 2026). A postcode or town becomes a 10 km square with the lookup of "Your square". It is kept only in the browser, under the same name as there. Steps:
-1. Count GBIF records from 2010 to 2026 per 10 km square, from density map tiles as in section K1, for 21 subjects and their four groups: all plants, all birds, all butterflies (six families), all fungi. Scarlet Elfcup is the whole genus *Sarcoscypha*.
-2. Add up the square and its eight neighbours, so about 15 km each way.
-3. Expected E = the group's records there x the subject's share of its group in Britain. Dividing by the group stops busy recording places from winning.
-4. E under 5: too few records to say. The subject stands as for the whole UK, and the page says so. (A square on Lewis or Shetland has this for several fungi.)
-5. No record at all: left out. Otherwise r = (records + 5) / (E + 5): under a third, a quarter as many are planted; under two thirds, half as many; else the usual number. Being commoner than usual adds nothing.
-
-*Checks.* Around Ashford everything is planted, three subjects at half. Around Aviemore the Brimstone and Silver-washed Fritillary are missing and the Bluebell is at a quarter. *Caveats.* A share of records is not a count of plants or birds: it also follows what local recorders like to write down, and garden Snowdrops count. "No records" is not proof of absence. Dates are not made local: spring still comes as in the UK as a whole. The Robin, lichens, trees and leaves are the same everywhere. Northern Ireland is not on the squares used.
-
-**Standing still.** After three seconds a bird lands, then a plant or mushroom comes up beside the path, then a butterfly comes over. Each is drawn by chance from the subjects whose level is above 0.35 at that date and place (a Robin six times in ten or more). They leave when the walk goes on. With reduced motion they fade in as a new still picture after 3.5 and 7.5 seconds.
+**Standing still.** After three seconds a bird lands, then a plant or mushroom comes up beside the path, then a butterfly comes over. Each is drawn by chance from the subjects whose level is above 0.35 at that date (a Robin six times in ten or more). They leave when the walk goes on. With reduced motion they fade in as a new still picture after 3.5 and 7.5 seconds.
 
 **Pictures** (`scripts/cut_wood.py`): cut from the plates in `site/ill/_sources.json` into six files by season (`site/3d/cut/wood-*.webp`), each fetched about five weeks of walking before it is needed. The Bluebell's faded bells are recoloured towards blue. All leaves are one drawn oak leaf, tinted.
 
@@ -709,7 +700,7 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 **Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
 
-**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, `wood_near.py site/grid.json cache.json site/3d/near.json`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
 
 ## How to rerun everything
 
