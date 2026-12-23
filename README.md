@@ -10,7 +10,11 @@ The page loads `birds.min.json` and `dens.min.json`, lossless packed copies of `
 
 To preview locally: `cd site && python3 -m http.server`.
 
-Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per group, each fetched only when a visitor chooses it. `scripts/pack_new_groups.py` makes them.
+Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per group, each fetched only when a visitor chooses it. `scripts/pack_new_groups.py` makes them. `site/fungi.json` and `site/tay.json` are also fetched only when chosen. The rivers in `site/tay.json` are OpenStreetMap data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
+
+The main page opens with a 3D paper wood to walk through for a year, starting today (METHODS section WD) and has eleven paper scenes of wildlife that is rising or falling (section MU). Both live in `site/3d/` and are mounted into `index.html`; `site/wood.html` and `site/flocks.html` show each one alone.
+
+"The birds around you" (METHODS section AR) lives in `site/around/` and loads, about 0.7 MB, when a reader is about a screen away. `scripts/around/` makes its files.
 
 Fonts are served from `site/fonts/` rather than Google Fonts.
 
