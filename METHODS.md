@@ -757,6 +757,25 @@ One walk varies a great deal from the next, so no method explains most of it. Th
 
 **Pictures.** `cut.py` cuts 23 birds from Lilford's plates; the rest are smaller copies of pictures already on the site. Sources are in `site/around/sources.json`. The Carrion Crow and Jackdaw had the brown taken out of the old ink, and the Crow's head is lifted by turning it 24 degrees. Coastline: Natural Earth 1:10m (public domain).
 
+## WH. The flower wheel in cut paper (`site/wheel/`)
+The figures are those of F (plants) and FU (fungi). Only the drawing changed, with one addition:
+1. After the year-round minimum and the lowest 30% are dropped, only the **unbroken run of weeks round the plant's peak week** is drawn. A few plants had stray records months away from flowering (Annual Knawel and Meadow Saffron in late December), which drew thin petals in weeks when nothing is out. Those weeks are now left out of the petal, and nothing else uses the trimmed values.
+2. The wheel is a smooth curve through the weekly values, all scaled to the same longest reach. Broader petals lie further back, so short seasons stay visible. Overlap means nothing.
+3. Petal colours are the flower's or fungus's own, chosen by eye (`COLOUR` in `wheel.js`). They are not data.
+4. The wheel opens on the plant nearest its best this week. If none reaches half its peak, it opens on the next one that will, and says "next to flower".
+5. The standing plants are cut from the same public-domain plates as the round pictures: `python3 scripts/cut_wheel.py site site/wheel <contact sheet.png>`, settings in `scripts/cut_wheel.json`. Four species have no usable cut-out and keep the round picture. Their size on screen is not to scale.
+6. **Light.** `<html data-light>` is `night` when the sun is more than 6° below the horizon at 52.5° N, `low` up to 4° above it, otherwise `day`. This uses the clock alone, never the visitor's place. Add `?now=2026-05-01T05:30Z` to see another moment.
+
+7. **Reaching every plant.** Petals overlap, so a bead stands round the edge for each one, near its best week. Beads are moved apart until each is at least four fifths of an even share from the next, so a bead shows the order of the seasons and only roughly the date. A plant can also be chosen by the arrows, from the list, or by pressing the same spot again.
+8. **The ending** uses the same paper and light (`site/paper2d.js`). The bird's year, the springs and the birds around you keep their own look.
+9. **Between the screens**, strips of torn paper open while the page moves (`site/seams.js`), and a few paper birds cross the first time each screen is reached (`site/cross.js`). Both are decoration and stand for no figure. Neither runs when motion is turned off.
+10. **Zooming on a phone.** Nothing that spans the page may take its place from `getBoundingClientRect()`, whose values can shift sideways while the page is zoomed. Use `fromLeft()` in `paper2d.js`. Snapping is off while zoomed.
+
+## SP2. How the page loads (from the speed work of December 2026)
+- The first picture of the wood is fetched first, then the 3D code with four small starter fonts (the letters the first screen needs, `fonts/*-first.woff2`), then the full fonts (`fonts/fonts.css`). If the first screen's words change to use new characters, those fall back until the full font arrives.
+- Later screens are built in slices of about 7 ms (`site/slowly.js`), so they do not hold up the one being read.
+- Simulated slow phone (1.6 Mbit/s, 150 ms delay, processor slowed 4 times, no graphics chip), before and after: first picture 2.3 s to 1.1 s, wood moving 5.2 s to 4.1 s, longest freeze during the bird's year 0.64 s to 0.25 s and during the flower wheel 0.93 s to 0.08 s. Not measured on a real phone.
+
 ## How to rerun everything
 
 ```

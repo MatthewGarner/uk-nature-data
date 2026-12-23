@@ -1,4 +1,5 @@
 // The ending: a paper garden with four things to tap. Each opens a sheet of ways to help. Words and links are in data.js.
+import { backdrop, flat, hill, mix, sheet, wobble } from '../paper2d.js';
 import { ORG, SP, TIPS, FIND, GROUPS, GIVE, dated } from './data.js';
 const HERE = new URL('./', import.meta.url), CUT = new URL('../3d/cut/', import.meta.url);
 const pic = k => SP[k].own ? `${HERE}${k}.webp` : `${CUT}${SP[k].img || k}.webp`;
@@ -21,18 +22,25 @@ const ART = {
 <path d="M54 118v64" stroke="#fff9" stroke-width="5" stroke-linecap="round"/><path d="M54 73h92v17H54z" fill="#b9774f" stroke="#f8edcf" stroke-width="3"/><path d="M82 79h36v5H82z" fill="#2a2119"/><g class="coin"><circle cx="100" cy="51" r="16" fill="#e6b23f" stroke="#a8761c" stroke-width="2.5"/><path d="M94 52q5-8 12-2q-5 8-12 2" fill="#a8761c"/></g><path d="M62 113h76v32H62z" fill="#f6eedc" stroke="#0001"/><path d="M100 139c-15-9-13-19-5-19 3 0 5 3 5 4 0-1 2-4 5-4 8 0 10 10-5 19z" fill="#c9503a"/>`,
 };
 const WAYS = { one: ['Help one creature', `${IDS.length} to choose from`], home: ['Make room at home', 'garden, balcony or wall'], join: ['Join in nearby', 'find a local group'], give: ['Give a little', 'to people already at it'] };
+// the paper garden itself, lit by the hour: sheets of sky, the sun or the moon, far trees and three hills
+const round = (x, X, Y, r, seed, more = 0) => { const a = wobble(seed); for (let i = 0; i <= 90; i++) { const t = i / 90 * Math.PI * 2, d = r + more + a(i % 90 * .9) * r * .022; x[i ? 'lineTo' : 'moveTo'](X + Math.cos(t) * d, Y + Math.sin(t) * d) } };
+function garden(x, W, H, L) {
+  const phone = W <= 760, up = phone ? 9 : 18, band = (y, seed, colour, deep) => sheet(x, hill(W, H, y, up, seed), hill(W, H, y, up, seed, 3.5), colour, deep, L); flat(x, W, H, L.sky[0]); band(H * .22, 3, L.sky[1], 9); band(H * .37, 11, L.sky[2], 9);
+  const r = Math.min(75, Math.max(40, W * .055)), disc = m => { const p = new Path2D(); round(p, W * .88 - r, H * .17 + r, r, 5, m); return p }; sheet(x, disc(0), disc(3), L.sun, 7, L);
+  const k = phone ? .62 : 1, base = H * .52, tone = mix(L.hill[0], L.sky[2], .3), n = Math.round(W / (150 * k)); for (let i = 0; i < n; i++) { const X = (i + .5 + .3 * Math.sin(i * 7.3)) * W / n, h = (70 + i % 3 * 13) * k, q = (21 + i % 3 * 5) * k, t = m => { const p = new Path2D(); p.rect(X - 3 * k - m, base - h, 6 * k + 2 * m, h + 20); round(p, X, base - h, q, i, m); round(p, X + 17 * k, base - h + 14 * k, q * .75, i + 30, m); return p }; sheet(x, t(0), t(1.8), tone, 3, L, 'nonzero') }
+  band(H * .5, 7, L.hill[0], 9); band(H * .675, 15, L.hill[1], 10); band(H * .865, 22, L.hill[2], 10);
+}
 const chev = d => `<svg viewBox="0 0 12 12" width="15" height="15" aria-hidden="true"><path d="M${6 - 2.5 * d} 1.5L${6 + 2.5 * d} 6L${6 - 2.5 * d} 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const art = k => `<svg viewBox="0 0 200 212" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${ART[k]()}</svg>`;
 
 export function mountHelp(host) {
   const root = host.attachShadow({ mode: 'open' }), $ = q => root.querySelector(q);
   root.innerHTML = `<style>${CSS}</style><div id="end">
-<svg id="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="#efb795"/><path d="M-2 24Q20 15 50 21T102 18V104H-2Z" fill="#f2cc93"/><path d="M-2 40Q28 31 58 38T102 34V104H-2Z" fill="#f7e1a6"/></svg><i id="sun"></i>
-<svg id="far" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#86aa93">${[60, 118, 300, 452, 505, 690, 745, 960, 1012, 1130].map((x, i) => `<path d="M${x} 120V84" stroke="#74987f" stroke-width="6"/><circle cx="${x}" cy="${70 - i % 3 * 6}" r="${22 + i % 3 * 5}"/><circle cx="${x + 18}" cy="80" r="17"/>`).join('')}<path d="M590 120V62l-16 0 26-52 26 52h-10v20h50v38z"/></g></svg>
-<svg id="near" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 14Q22 4 48 11T102 7V104H-2Z" fill="#9dbf9d"/><path d="M-2 46Q30 38 60 45T102 41V104H-2Z" fill="#6c9a78"/><path d="M-2 80Q30 73 55 79T102 76V104H-2Z" fill="#33594a"/></svg>
+
 <div id="hello" class="slip"><h2>Want to help?</h2><p>Pick whatever suits you. All of it is useful.</p></div>
 <div id="four">${Object.keys(WAYS).map(k => `<button data-k="${k}" aria-haspopup="dialog"><span class="art">${art(k)}</span><span class="lab slip"><b>${WAYS[k][0]}</b><span>${WAYS[k][1]}</span></span></button>`).join('')}</div></div>
 <dialog aria-labelledby="dt"><div id="hd"><span id="mini"></span><h2 id="dt" tabindex="-1" autofocus></h2><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5.5Q12 11 19 19M19 5Q12 12 5 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div id="di"></div><nav id="else" aria-label="Other ways to help"></nav></dialog>`;
+  backdrop($('#end'), garden);
   const d = $('dialog'), now = new URLSearchParams(location.search).get('now') || undefined; let at = 'swift', way = null, held = '';
   const go = (t, u, who) => `<a class="go" href="${u}" ${out} aria-label="${t}: ${who} (opens a new tab)">${t}<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
   const li = (t, p, b, u) => `<li><div><h4>${t}</h4><p>${p}</p></div>${go(b, u, t)}</li>`, ul = a => `<ul>${a.join('')}</ul>`, orgs = ks => ul(ks.map(k => li(ORG[k][0], ORG[k][2], k === 'lichen' ? 'join' : k === 'crane' ? 'visit' : 'give', ORG[k][1])));
@@ -65,10 +73,7 @@ export function mountHelp(host) {
 }
 const CSS = `:host{display:block;color-scheme:light;color:var(--ink);font:18px/1.42 'EB Garamond',Georgia,serif;text-align:left;--paper:#f6eedc;--ink:#2a2119;--soft:#5f5141;--edge:#f8edcf;--rule:#cbbfa6;--hand:'Caveat','Segoe Print','Bradley Hand',cursive;--disp:'IM Fell English',Georgia,serif}
 *{box-sizing:border-box;min-width:0}h2,h3,h4{font-family:var(--disp);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}p{margin:0;text-wrap:pretty}button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#end{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr;background:#33594a;padding:calc(env(safe-area-inset-top,0px) + 16px) max(26px,calc(env(safe-area-inset-right,0px) + 22px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px))}
-#end>svg,#sun{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none}#bg{top:0;height:100%}#near{bottom:0;height:56%}#far{bottom:52%;height:90px}
-#bg path,#near path{stroke:var(--edge);stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 -4px 6px #0003)}
-#sun{left:auto;right:12%;top:17%;width:clamp(84px,11vw,150px);aspect-ratio:1;border-radius:49% 51% 50% 50%/51% 49% 51% 49%;background:#f3bd4e;box-shadow:0 0 0 3px var(--edge),0 4px 14px #0002}
+#end{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr;padding:calc(env(safe-area-inset-top,0px) + 16px) max(26px,calc(env(safe-area-inset-right,0px) + 22px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px))}
 .slip{background:var(--paper);border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:0 3px 9px #0005}
 #hello{padding:12px 20px 13px 18px;justify-self:start;max-width:100%}#hello h2{font-size:clamp(34px,4.2vw,58px)}#hello p{margin-top:5px;font:500 clamp(20px,1.7vw,25px)/1.1 var(--hand)}
 #four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-content:end;max-width:1240px;width:100%;margin:12px auto 0}

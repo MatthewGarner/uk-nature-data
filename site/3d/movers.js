@@ -28,7 +28,7 @@ const PATHS = {
     p=uMid+vec3(clamp(x,-W*.5,W*.5)*.78-abs(i)*sign(v)*6.*h1(g+1.)-i*2.,(h1(g+5.)*2.-1.)*uExt.y+i*bend*(1.2+1.6*h1(g+6.))+.25*sin(t*.5+x*.4+g),(h1(g+8.)*2.-1.)*uExt.z)+.12*sin(q.w*vec3(900.,700.,500.)+t);`,
   // hopping between perches near a home place
   flit: `float T=t*(.1+.16*h1(q.w))+q.w*50., i=floor(T), f=smoothstep(.72,1.,fract(T)); vec3 A=vec3(h1(q.w+i),h1(q.w*3.+i),h1(q.w*5.+i))-.5, B=vec3(h1(q.w+i+1.),h1(q.w*3.+i+1.),h1(q.w*5.+i+1.))-.5; A*=.45+step(.8,h1(q.w*7.+i))*1.6; i+=1.; B*=.45+step(.8,h1(q.w*7.+i))*1.6;
-    p=q.xyz+mix(A,B,f)*uExt; p.y+=sin(f*3.14159)*.9*length((B-A)*uExt)*.45; fold=1.-smoothstep(0.,.12,f)*(1.-smoothstep(.88,1.,f)); vec3 D=(1.-live)*vec3((h1(q.w)-.5)*6.,5.,0.); p+=D; fold*=live;`
+    p=q.xyz+mix(A,B,f)*uExt; p.y+=(sin(f*3.14159)*.9+.13*sin(f*18.85))*length((B-A)*uExt)*.45; fold=1.-smoothstep(0.,.12,f)*(1.-smoothstep(.88,1.,f)); vec3 D=(1.-live)*vec3((h1(q.w)-.5)*6.,5.,0.); p+=D; fold*=live;`
 };
 const GL = path => `
   uniform float uT,uLive,uTight,uEdge; uniform vec3 uExt,uMid;
@@ -71,9 +71,9 @@ export function birds(W, { n, path, shape, size, colours, homes, flap = 1, glide
         vec3 f=F.xyz,r=vec3(-f.z,0.,f.x); float rl=length(r); r=rl>1e-3?r/rl:vec3(0.,0.,1.); vec3 up=cross(r,f);
         float wave=sin(dot(q.xyz,vec3(3.2,1.7,2.1))-uT*1.5), roll=${path === 'flock' ? '1.15*wave*abs(wave)+(q.w-.5)*.7' : path === 'flit' ? 'mix((q.w-.5)*1.6+.6,1.45,F.w)' : '.75+.55*sin(q.w*70.+uT*.4)'};
         vec3 r2=r*cos(roll)+up*sin(roll),u2=up*cos(roll)-r*sin(roll);
-        float g=smoothstep(-.3,.5,sin(uT*1.1+q.w*40.)+${(-glide).toFixed(2)}), beat=mix(.3,.2+.6*sin(uT*${(17 * flap).toFixed(1)}+q.w*60.),g)*(1.-F.w);
+        float g=smoothstep(-.3,.5,sin(uT*1.1+q.w*40.)+${(-glide).toFixed(2)}), beat=mix(.3,.2+.6*sin(uT*${(17 * flap).toFixed(1)}+q.w*60.),g)*(1.-F.w), lift=-.13*g*(1.-F.w)*sin(uT*${(17 * flap).toFixed(1)}+q.w*60.);      // the body sinks as the wings rise
         vec3 v=position; v.x-=F.w*abs(v.y)*.35; v.y*=1.-F.w*.8;
-        vec3 w=A.xyz+(f*v.x+r2*v.y+u2*v.z*beat)*size*(.85+.3*q.w); gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
+        vec3 w=A.xyz+(f*v.x+r2*v.y+u2*(v.z*beat+lift))*size*(.85+.3*q.w); gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
         vec3 k=u2+r2*sign(position.y)*beat*.7; k/=length(k); vLit=abs(k.z)*.5+max(k.y,0.)*.5; vGhost=max(1.-live,fresh); vFar=clamp((uMid.z+uExt.z-A.z)/(uExt.z*2.4),0.,1.);
         vC=tone<.5?uC[0]:tone<1.5?uC[1]:uC[2];
       }`,

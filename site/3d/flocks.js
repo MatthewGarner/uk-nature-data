@@ -2,8 +2,8 @@
 // This file is only the page parts and the figures, so it is small and quick. The first subject's scene is shown as a finished picture
 // (poster/kite-*.webp) while the 3D is fetched and made behind it, a piece at a time.
 import { SUBJECTS, figures, howTo } from './subjects.js';
-let T, P, SCENES, drawing, pageTurn; const heavy = async () => { [T, P, { SCENES, drawing }, { pageTurn }] = await Promise.all([import('./three.min.js'), import('./paper.js'), import('./scenes.js'), import('./turn.js'), import('./movers.js')]) };
-const rest = () => new Promise(f => { const c = new MessageChannel(); c.port1.onmessage = f; c.port2.postMessage(0) });      // let the page breathe
+import { rest } from '../slowly.js';
+let T, P, SCENES, drawing, makePaper, pageTurn; const heavy = async () => { [T, P, { SCENES, drawing, makePaper }, { pageTurn }] = await Promise.all([import('./three.min.js'), import('./paper.js'), import('./scenes.js'), import('./turn.js'), import('./movers.js')]) };
 
 
 try { self.CSS.registerProperty({ name: '--deep', syntax: '<color>', inherits: true, initialValue: '#211a1e' }) } catch (e) { }      // lets the panel's colour melt from one scene's to the next's
@@ -87,8 +87,9 @@ function set(id, first) {
 }
 // Resizing wipes the canvas, so every resize is followed at once by a new drawing. Without that the screen flashes blank.
 let ratio = Math.min(devicePixelRatio || 1, 2), was = '', shape = '';
+const shapeNow = () => [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join();
 function resize() {
-  if (!up || !canvas.clientWidth) return; const k = [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join(); if (k === was) return wake(); was = k; page.end();
+  if (!up || !canvas.clientWidth) return; const k = shapeNow(); if (k === was) return wake(); was = k; page.end();
   W.resize(canvas.clientWidth, canvas.clientHeight, ratio); frame(); build(); draw(); wake();
 }
 // drag to look around the edges of the paper
@@ -128,9 +129,9 @@ function poster() { const p = $('#poster'), tall = canvas.clientWidth / canvas.c
 still(calm); const asked = alone && location.hash.slice(1); set(SUBJECTS[asked] ? asked : 'red-kite', true);
 (async () => {
   await Promise.race([$('#poster').hidden ? 0 : $('#poster').decode().catch(() => { }), new Promise(f => setTimeout(f, 4000))]); box.classList.add('shown');
-  try { await heavy(); await rest(); W = P.world(canvas); page = pageTurn(W) } catch (e) { console.warn(e); W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id); return }
-  await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { frame(); build(); await rest(); await W.compile() }
-  up = true; resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
+  try { await heavy(); await makePaper(); await rest(); W = P.world(canvas); page = pageTurn(W) } catch (e) { console.warn(e); W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id); return }
+  await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { was = shapeNow(); frame(); build(); await rest(); await W.compile() }
+  await rest(); up = true; if (was === shapeNow()) draw(); resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
   if (new URLSearchParams(location.search).has('test')) Object.assign(self, { flocks: { draw, st, root, W, panel: $('#panel').offsetHeight, stop() { seenIt = false; cancelAnimationFrame(run); run = 1 } } });
 })();
 }

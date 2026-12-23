@@ -2,6 +2,7 @@
 .ar *{box-sizing:border-box}.ar h2{font:400 clamp(29px,3.3vw,46px)/1.02 "IM Fell English",Georgia,serif;margin:0;text-wrap:balance}
 .ar-map{position:relative;min-width:0;touch-action:pan-y}.ar-map canvas{position:absolute;top:0;transition:opacity .5s;pointer-events:none;mix-blend-mode:multiply}
 .ar-pick{position:absolute;inset:0;cursor:grab;touch-action:none;outline-offset:-3px}.ar-pick:active{cursor:grabbing}.ar :focus-visible{outline:2px solid var(--ar-red);outline-offset:2px}
+.ar-ring:not([style]){visibility:hidden}
 .ar-ring{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px;border:3px solid var(--ar-red);border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px #f0e8d9b0,inset 0 0 0 2px #f0e8d9b0}
 .ar-tag{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:var(--ar-red);color:#fff8ea;font:22px/1 Caveat,cursive;padding:5px 11px 6px;border-radius:14px;white-space:nowrap}
 .ar-title{position:absolute;left:0;top:0;z-index:2;max-width:330px;pointer-events:none}.ar-find{position:relative;margin-top:14px;width:210px;pointer-events:auto}
