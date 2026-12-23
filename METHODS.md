@@ -553,6 +553,30 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
+## CP. Copy and labels (v19)
+
+All the words on the page were rewritten in plainer language and every visual now carries its own labels. No figure was recalculated. Rules for new text:
+
+- Short, plain sentences. Name the animal and the place. Say what a figure counts, where, and in which years.
+- Every visual says on screen what one mark is and what the colours mean. A small line underneath names the source and years. On short phones some of those lines are hidden, and the "i" notes carry them.
+- Every map in a drawer or on a card has its own colour key.
+
+Where the wording above (AU) differs from the page, the page now says:
+
+| Before | Now |
+|---|---|
+| "typical year: N% of its summer birds here" | "N% have arrived, in a usual year" or "N% still here"; "all here for the summer" at 99.5% or more |
+| "in number since 1970" | "UK breeding numbers, 1970 to 2024" |
+| "N birds per km²" | "about N birds in every square km", with the largest town in the square (from `places.json`) beside the grid reference |
+| "−38%, 1949 → 2019" (plant drawers) | "found 38% less often in 2019" |
+| "reaches your square around" | "reaches your part of Britain around" (arrival dates are for four latitude bands, not for squares) |
+
+**Corrections made on the way.**
+1. *Red Kite.* The page said it was down to a few pairs in mid Wales "by the 1980s". The low point was the 1930s and 1940s, with fewer than ten pairs (BTO BirdFacts).
+2. *Dawn chorus.* The notes said every bird that bred in the square sings at once. The page plays at most 14, and now says so.
+3. *Winter birds.* "Summer birds that now stay the winter" was too strong. The maps show where a species is found in winter, not that the same birds stayed, so it now reads "Summer birds now seen in winter".
+4. *Temperature strip, flower-rim marks, arrival bars and Comebacks bars* had no labels on screen, or none at all. They have them now.
+
 ## NG. Butterflies, moths, dragonflies and lichens: change in 10 km squares
 
 **Question.** Allowing for how much people were recording, is each species found more or less widely than it was?
