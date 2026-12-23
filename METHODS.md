@@ -766,6 +766,8 @@ The figures are those of F (plants) and FU (fungi). Only the drawing changed, wi
 5. The standing plants are cut from the same public-domain plates as the round pictures: `python3 scripts/cut_wheel.py site site/wheel <contact sheet.png>`, settings in `scripts/cut_wheel.json`. Four species have no usable cut-out and keep the round picture. Their size on screen is not to scale.
 6. **Light.** `<html data-light>` is `night` when the sun is more than 6° below the horizon at 52.5° N, `low` up to 4° above it, otherwise `day`. This uses the clock alone, never the visitor's place. Add `?now=2026-05-01T05:30Z` to see another moment.
 
+7. **The other screens** share the same paper and light (`site/paper2d.js`): the bird's year, the springs, the birds around you and the ending. Their figures did not change. Spring strips now run from blue through cream to orange, where they used to pass through grey. The coast is `site/coast.json`, traced from the coast picture by `python3 scripts/coast_paper.py`. The two pale steps round it are decoration, at roughly 19 and 46 km from the shore, and mean nothing about the sea.
+
 ## SP2. How the page loads (from the speed work of December 2026)
 - The first picture of the wood is fetched first, then the 3D code with four small starter fonts (the letters the first screen needs, `fonts/*-first.woff2`), then the full fonts (`fonts/fonts.css`). If the first screen's words change to use new characters, those fall back until the full font arrives.
 - Later screens are built in slices of about 7 ms (`site/slowly.js`), so they do not hold up the one being read.

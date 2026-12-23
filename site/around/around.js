@@ -1,6 +1,7 @@
 // The birds around you. Left: Britain painted in its birds. Right: every bird that a spring survey walk near the ring would meet, one drawing for each,
 // with a pale shape for each one met in 1994-98 and missing now. Numbers: METHODS section AR. Nothing here needs 3D.
 import { slowly } from '../slowly.js';
+import { backdrop, coast as shore, coastReady, island, sheet, strip } from '../paper2d.js';
 const here = import.meta.url, url = f => new URL(f, here).href, calm = matchMedia('(prefers-reduced-motion: reduce)'), COLS = 66, ROWS = 122;
 // paint for the map, in the order the colours run into each other; and how big each bird is drawn (real sizes, pulled closer together)
 const LOOK = {
@@ -13,7 +14,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 export async function mountAround(host, { title = 'The birds around you', audio = '../audio/', start, info, more, onsing } = {}) {
   const css = el('link'), styled = document.querySelector('link[href$="around/around.css"]') ? 0 : new Promise(ok => { css.rel = 'stylesheet'; css.href = url('around.css'); css.onload = css.onerror = ok; document.head.append(css) });
-  const [D, buf, atlas, coast] = await Promise.all([fetch(url('around.json')).then(r => r.json()), fetch(url('counts.bin')).then(r => r.arrayBuffer()), pic(url('birds.webp')), pic(url('coast.webp')), styled]);
+  const [D, buf, atlas, coast, SHORE] = await Promise.all([fetch(url('around.json')).then(r => r.json()), fetch(url('counts.bin')).then(r => r.arrayBuffer()), pic(url('birds.webp')), pic(url('coast.webp')), coastReady(), styled]);
   const S = D.spp, K = S.length, N = D.n, raw = new Uint8Array(buf), at = k => [raw[k * 2], raw[k * 2 + 1]], num = (era, k, j) => { const v = raw[N * 2 + (era * N + k) * K + j] / 255; return v * v * D.max[j] };
   const sum = (era, k) => { let t = 0; for (let j = 0; j < K; j++) t += num(era, k, j); return t }, index = new Map(); for (let k = 0; k < N; k++) index.set(at(k).join(), k);
   const order = Object.keys(LOOK).map(n => S.indexOf(n)).filter(j => j >= 0), ink = S.map(n => LOOK[n][0]), tall = S.map(n => 34 * (LOOK[n][1] / 34) ** .78);
@@ -35,10 +36,15 @@ export async function mountAround(host, { title = 'The birds around you', audio 
     let i = 0; for (const m of marks) { if (++i % 60 === 0) yield; const [e, n] = at(m.k); let low = .5, tot = 1; for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) { const g = bins.get(`${e + a},${n + b}`); if (g) { tot += g.length; for (const v of g) if (v < m.v) low++ } } m.u = low / tot }
      const cum = []; for (const m of marks) { let c = cum[m.k]; if (!c) { c = cum[m.k] = []; let t = 0; for (const j of order) c.push(t += num(1, m.k, j)) } const w = m.u * c[c.length - 1]; let i = 0; while (c[i] < w) i++; m.j = order[Math.min(i, order.length - 1)] } made = marks }
   // The map is painted a little at a time on a sheet nobody sees yet, and shown when it is dry. A newer request replaces one still being painted
+  // everything lies on cut paper: Britain in its sea, and a cream sheet for the birds of the walk
+  const paper = backdrop(host.closest('section') || host, (x, w, h, L, b) => {
+    const m = map.getBoundingClientRect(), r = side.getBoundingClientRect(), phone = innerWidth <= 760; if (!H) return; island(x, w, h, L, SHORE, s, m.left + ox, m.top - b.top + H, '#efe4cc');
+    const e = phone ? [-20, r.top - b.top - 6, w + 20, h + 40] : [r.left - 20, -20, w + 60, h + 20]; sheet(x, strip(...e, 9), strip(...e, 9, 4), '#f3ebda', 9, L, 'nonzero');
+  }); let lay = '';
   let job = 0; const paint = () => { const mine = ++job; return slowly(painting(), () => mine === job) };
   function* painting() {
-    const w = map.clientWidth, h = map.clientHeight; if (!w || !h) return; const phone = innerWidth <= 760, dpr = Math.min(2, devicePixelRatio || 1); s = Math.min((phone ? w * .8 : w) / COLS, h / ROWS); W = COLS * s; H = ROWS * s; ox = phone ? w - W : Math.max(0, w - W); 
-    const c = el('canvas'), x = c.getContext('2d'); c.width = W * dpr; c.height = H * dpr; c.style.cssText = `width:${W}px;height:${H}px;left:${ox}px;opacity:0`; x.scale(dpr, dpr); x.fillStyle = bird < 0 ? '#e8dcc5' : '#f7f1e4'; for (let j = 0; j < cc.height; j++, yield) for (let i = 0; i < cc.width; i++) if (px[(j * cc.width + i) * 4] > 128) x.fillRect((i / cc.width * 70 - 1) * s, H - (j + 1) / cc.height * 126 * s, 70 / cc.width * s + .3, 126 / cc.height * s + .3);
+    const w = map.clientWidth, h = map.clientHeight; if (!w || !h) return; const phone = innerWidth <= 760, dpr = Math.min(2, devicePixelRatio || 1); s = Math.min((phone ? w * .8 : w - 34) / COLS, h / ROWS); W = COLS * s; H = ROWS * s; ox = phone ? w - W - 4 : Math.max(0, w - W - 34); 
+    const c = el('canvas'), x = c.getContext('2d'); c.width = W * dpr; c.height = H * dpr; c.style.cssText = `width:${W}px;height:${H}px;left:${ox}px;opacity:0`; x.scale(dpr, dpr); if (lay !== (lay = [s, ox, W, h, innerWidth].join())) paper();
     x.lineCap = 'round'; const dab = (p, r, l) => { const a = p[2], X = p[0] * s, Y = H - p[1] * s, u = Math.cos(a) * l * s, v = Math.sin(a) * l * s; x.lineWidth = Math.max(1, r * s); x.beginPath(); x.moveTo(X - u, Y - v); x.lineTo(X + u, Y + v); x.stroke() };
     if (bird < 0) { x.globalAlpha = .93; yield* mixing(); x.globalAlpha = .93; let i = 0; for (const m of made) { if (++i % 60 === 0) yield; x.strokeStyle = ink[m.j]; dab(m.p, .34 + .16 * rnd(m.k + m.p[0] * 1e4 | 0), .3) } }
     else { let a = 0, b = 0; for (let k = 0; k < N; k++) { a += num(0, k, bird); b += num(1, k, bird) } const per = Math.max(a, b) / N / 5; x.strokeStyle = ink[bird]; for (const gone of [1, 0]) { x.globalAlpha = gone ? .3 : .95; for (let k = 0; k < N; k++) { if (k % 60 === 0) yield; const f = rnd(k + 77), m = Math.min(24, Math.floor(num(1, k, bird) / per + f)), t = Math.min(24, Math.floor(num(0, k, bird) / per + f)); for (let q = gone ? m : 0; q < (gone ? t : m); q++) { const p = spot(k, q); if (p) dab(p, .34, .24) } } } }
@@ -101,7 +107,7 @@ export async function mountAround(host, { title = 'The birds around you', audio 
   new IntersectionObserver(e => { if (sing && !e[0].isIntersecting) hush() }).observe(root); document.addEventListener('visibilitychange', () => document.hidden ? sing && hush() : wake());
   // ---- a postcard of what is on screen
   card.onclick = async () => { const P = 1080, Q = 1350, c = el('canvas'), y = c.getContext('2d'), m = map.querySelector('canvas'), t = Math.round(sum(1, now) / 10) * 10; c.width = P; c.height = Q; y.fillStyle = '#f0e8d9'; y.fillRect(0, 0, P, Q); y.strokeStyle = y.fillStyle = '#2a2119'; y.lineWidth = 2; y.strokeRect(34, 34, P - 68, Q - 68); y.textBaseline = 'alphabetic';
-    const mh = 372, mw = mh * W / H, mx = P - 74 - mw; y.drawImage(m, mx, 66, mw, mh); y.strokeStyle = '#b2432f'; y.lineWidth = 5; y.beginPath(); y.arc(mx + (pos[0] + .5) * mw / COLS, 66 + mh - (pos[1] + .5) * mh / ROWS, 17, 0, 7); y.stroke();
+    const mh = 372, mw = mh * W / H, mx = P - 74 - mw; y.fillStyle = '#e0d3b8'; y.fill(shore(SHORE, 'land', mw / COLS, mx, 66 + mh)); y.fillStyle = '#2a2119'; y.drawImage(m, mx, 66, mw, mh); y.strokeStyle = '#b2432f'; y.lineWidth = 5; y.beginPath(); y.arc(mx + (pos[0] + .5) * mw / COLS, 66 + mh - (pos[1] + .5) * mh / ROWS, 17, 0, 7); y.stroke();
     const line = (text, size, face, Y, width) => { y.font = `${size}px ${face}`; let l = ''; for (const w of text.split(' ')) { if (l && y.measureText(l + w).width > width) { y.fillText(l, 74, Y); Y += size * 1.08; l = '' } l += w + ' ' } y.fillText(l, 74, Y); return Y + size * 1.08 };
     let Y = line(bird < 0 ? `The birds around ${label}` : say.textContent, bird < 0 ? 76 : 54, '"IM Fell English", serif', 142, mx - 100); y.fillStyle = '#6b5d4b'; line(bird < 0 ? `A spring morning’s walk meets about ${t}. Pale birds were met in the 1990s, and are missing now.` : 'Pale birds were met in the 1990s, and are missing now.', 36, 'Caveat, cursive', Y + 6, mx - 100);
     const top = 462, room = Q - 96 - top, k = Math.min((P - 110) / fw, room / fh); y.drawImage(cv, (P - fw * k) / 2, top + (room - fh * k) / 2, fw * k, fh * k); y.font = '26px Caveat, cursive'; y.fillText('Breeding Bird Survey counts, 1994–98 and 2019–24 · nature.matthewgarner.me', 74, Q - 58);
