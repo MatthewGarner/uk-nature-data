@@ -6,7 +6,6 @@
 // This file is only the page parts, so it is small and quick. A finished picture of the wood in the right week (poster/) is shown first; the 3D
 // (stage.js, wood.js, three.min.js) is fetched behind it and fades in over the same view. The walk starts on today's date and lasts a year.
 import { CSS, HTML } from './walk-ui.js';
-import { find, around, kept, keep } from './place.js';
 
 const WEEKS = 52, STEP = 5;
 const less = matchMedia('(prefers-reduced-motion: reduce)'), M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ENDS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
@@ -20,8 +19,8 @@ export const TELL = {
   robin: ['Robin', 'here all year', 'Birds', 1], lichen: ['Leafy lichen', 'found more often than in the 1970s and 80s', 'Lichens'],
 };
 const turn = (x, n) => ((x % n) + n) % n, day = w => Math.min(364.9, turn(w, WEEKS) * 365 / WEEKS), when = w => { const d = day(w), m = ENDS.findIndex(e => e > d) - 1, f = (d - ENDS[m]) / (ENDS[m + 1] - ENDS[m]); return [f < .34 ? 'early' : f < .67 ? 'mid' : 'late', M[m]] };
-// how high the sun is, in degrees, seen from a place in Britain (to about half a degree)
-export const sunHigh = (t, lat = 52.5, lon = -1.5) => { const R = Math.PI / 180, n = (t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5, b = 360 * (n - 81) / 364 * R, late = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b), dec = 23.45 * Math.sin(360 / 365 * (n + 284) * R) * R, h = (n % 1 * 24 + lon / 15 + late / 60 - 12) * 15 * R; return Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(h)) / R };
+// how high the sun is, in degrees, seen from the middle of England (to about half a degree)
+const sunHigh = (t, lat = 52.5, lon = -1.5) => { const R = Math.PI / 180, n = (t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5, b = 360 * (n - 81) / 364 * R, late = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b), dec = 23.45 * Math.sin(360 / 365 * (n + 284) * R) * R, h = (n % 1 * 24 + lon / 15 + late / 60 - 12) * 15 * R; return Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(h)) / R };
 
 export async function mountWood(host) {
 const root = host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${CSS}</style>${HTML}`; const $ = q => root.querySelector(q), box = $('#wood'), ask = new URLSearchParams(location.search);
@@ -52,16 +51,7 @@ let step = 0; function walking(on) { if (on === st.walk) return; st.walk = on; c
 $('#walk').onclick = () => walking(!st.walk); $('#again button').onclick = () => { walking(false); goTo(0); scrolled() }; for (const e of ['wheel', 'touchstart']) addEventListener(e, () => walking(false), { passive: true });
 function still(on) { walking(false); calm = on; const b = $('#pause'); b.setAttribute('aria-label', on ? 'Let the wood move' : 'Hold the wood still'); b.title = on ? 'let it move' : 'hold it still'; b.classList.toggle('go', on); scrolled(); if (wood) visitStill() }
 $('#pause').onclick = () => still(!calm); less.addEventListener('change', () => still(less.matches));
-const dlg = $('#how'), whr = $('#where'); $('#info').onclick = () => { walking(false); dlg.showModal(); dlg.scrollTop = 0 }; for (const d of [dlg, whr]) d.onclick = e => { if (e.target === d || e.target.closest('.x')) d.close() };
-
-// ---- a place, if someone gives one: what is planted then follows the records near it
-let spot = null; const list = ks => ks.map(k => TELL[k][0]).join(', ');
-async function plant(m) {
-  const a = m && await around(m.i); if (m && !a) return false; spot = m; for (const k in wood.OUT) wood.OUT[k] = a?.out[k] ?? 1; st.hour.high = a ? sunHigh(now, a.lat, a.lon) : high; if (box.classList.contains('ready')) { leap(); st.shadeAt = 1e9; shown = ''; tell(); wake() }
-  $('#near').textContent = m ? `near ${m.label}` : 'plant it from near you'; $('#uk').hidden = !m; $('#found').innerHTML = !m ? '' : `<p><b></b></p>${a.none.length ? `<p>No records near here: ${list(a.none)}. They are left out.</p>` : ''}${a.few.length ? `<p>Scarcer here than in most of Britain: ${list(a.few)}.</p>` : ''}${!a.none.length && !a.few.length ? '<p>Everything in the wood is recorded near here about as often as in Britain as a whole, or not far below.</p>' : ''}${a.thin.length ? `<p>Too few records here to say: ${list(a.thin)}. They stand as they do for the whole UK.</p>` : ''}`; if (m) $('#found b').textContent = `Planted for ${m.label}.`; host.dispatchEvent(new CustomEvent('wood-place', { detail: m })); return true;
-}
-$('#near').onclick = $('#near2').onclick = () => { walking(false); dlg.close(); whr.showModal(); if (matchMedia('(pointer:fine)').matches) $('#put').focus() }; $('#uk').onclick = () => { keep(null); $('#put').value = ''; plant(null) };
-$('#where form').onsubmit = async e => { e.preventDefault(); const say = t => $('#found').textContent = t, q = $('#put').value; if (!q.trim()) return; say('looking…'); try { const m = await find(q); if (m?.ni) return say('Northern Ireland is not on the map squares used here, so its wood stays the one for the whole UK.'); if (!m || !await plant(m)) return say('That place was not found. Try the first half of a postcode, such as TN23, or a nearby town.'); keep(m) } catch (x) { say('The records did not load. Please try again.') } };
+const dlg = $('#how'); $('#info').onclick = () => { walking(false); dlg.showModal(); dlg.scrollTop = 0 }; dlg.onclick = e => { if (e.target === dlg || e.target.closest('.x')) dlg.close() };
 
 // ---- sound: only if asked for. The nearest bird that is here calls, then another
 const call = new Audio(); let hear = false, was = '', wait = 0; call.preload = 'none';
@@ -84,7 +74,7 @@ function visit(dt, moving) {
 }
 // where nothing should move, the same visitors fade in as a new picture
 let calls = []; const hushed = () => { calls.forEach(clearTimeout); calls = [] };
-function visitStill() { hushed(); if (!calm || st.walk) return; wood.leave(); const show = (b, p, f) => () => { if (!calm || !seen || document.hidden || st.leap || dlg.open || whr.open) return; const [w, z] = where(); melt(() => { if (!wood.comes) wood.invite(z, w, W.cam.aspect >= 1); wood.arrive(b, p, f); st.g = [b, p, f]; st.shadeAt = 1e9; draw() }) }; calls = [setTimeout(show(1, 0, 0), 3500), setTimeout(show(1, 1, 1), 7500)] }
+function visitStill() { hushed(); if (!calm || st.walk) return; wood.leave(); const show = (b, p, f) => () => { if (!calm || !seen || document.hidden || st.leap || dlg.open) return; const [w, z] = where(); melt(() => { if (!wood.comes) wood.invite(z, w, W.cam.aspect >= 1); wood.arrive(b, p, f); st.g = [b, p, f]; st.shadeAt = 1e9; draw() }) }; calls = [setTimeout(show(1, 0, 0), 3500), setTimeout(show(1, 1, 1), 7500)] }
 const melt = f => { draw(); copy(); f(); old.style.transition = 'opacity 1.1s'; old.style.opacity = 0 };
 function draw() {
   const [w, z] = where(); wood.u.uT.value = st.t; wood.u.uS.value = st.sway; wood.set(z, w, st.hour && { high: st.hour.high, k: Math.max(0, 1 - st.w / 1.3) }); W.aim(z, st.look, calm ? 0 : Math.sin(z * .9) * .025);
@@ -144,7 +134,7 @@ try {
   W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.compile(); seen = true;
 } catch (e) { console.warn(e); W = wood = null; box.classList.add('no3d'); $('#again').hidden = false; ready(false) }
 if (W) {
-  st.w = st.to; const mine = kept(); if (mine) await plant(mine).catch(() => { }); shown = ''; tell(); fit(); box.classList.add('ready'); ready(true); $('#near').hidden = $('#near2').hidden = false; box.classList.toggle('titled', !!host.querySelector('[slot=title]')); wake(); if (calm) visitStill();
+  st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); ready(true); wake(); if (calm) visitStill();
   new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
   if (ask.has('test')) Object.assign(self, { root, wood, W, st, draw, level, where, pictures, stop() { seen = false; cancelAnimationFrame(run); run = 1 } });
 }
