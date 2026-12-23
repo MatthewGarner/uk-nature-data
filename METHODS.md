@@ -709,7 +709,7 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 **Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
 
-**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` and `check_first.js` (see their first lines) after any change to how the wood looks.
 
 ## HE. Want to help? (the ending, `site/help/`)
 
