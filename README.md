@@ -6,7 +6,7 @@ A static data-visualisation site on how Britain's birds and plants have shifted:
 - `METHODS.md` describes the sources, definitions and caveats behind every figure.
 - `scripts/` holds the Python used to fetch the raw data and produce the site JSON. Raw data is not included; the sources are listed in `METHODS.md`.
 
-The page loads `birds.min.json` and `dens.min.json`, lossless packed copies of `birds.json` and `dens.json` (the readable originals stay in the repo). The opening map loads `grid.min.json` and `dens.first.json`, cut-down copies holding only what it draws. After changing `birds.json`, `dens.json`, `grid.json` or the opening map's list of birds, run `python3 scripts/pack.py`. Round vignettes use the small copies in `ill/t/`; after adding an illustration, run `python3 scripts/thumbs.py`.
+The page loads `birds.min.json` and `dens.min.json`, lossless packed copies of `birds.json` and `dens.json` (the readable originals stay in the repo). The opening map loads `grid.min.json` and `dens.first.json`, cut-down copies holding only what it draws; `dens.flock.json`, the other birds in its picker, follows straight after. After changing `birds.json`, `dens.json`, `grid.json` or the opening map's list of birds, run `python3 scripts/pack.py`. Round vignettes use the small copies in `ill/t/`; after adding an illustration, run `python3 scripts/thumbs.py`.
 
 To preview locally: `cd site && python3 -m http.server`.
 
