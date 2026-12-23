@@ -775,6 +775,9 @@ The figures are those of F (plants) and FU (fungi). Only the drawing changed, wi
 - The first picture of the wood is fetched first, then the 3D code with four small starter fonts (the letters the first screen needs, `fonts/*-first.woff2`), then the full fonts (`fonts/fonts.css`). If the first screen's words change to use new characters, those fall back until the full font arrives.
 - Later screens are built in slices of about 7 ms (`site/slowly.js`), so they do not hold up the one being read.
 - Simulated slow phone (1.6 Mbit/s, 150 ms delay, processor slowed 4 times, no graphics chip), before and after: first picture 2.3 s to 1.1 s, wood moving 5.2 s to 4.1 s, longest freeze during the bird's year 0.64 s to 0.25 s and during the flower wheel 0.93 s to 0.08 s. Not measured on a real phone.
+- **The very first picture** (`#first` in `site/index.html`) is drawn by a short script inside the page, so it needs no other file: the same path, ground, trunks, limbs, leaves and colours as `3d/wood.js` for the current week, worked out with the same sums and the same seeded chances, in flat paper. The finished picture then fades in over it. After a change to the wood run `node scripts/check_first.js`, which lays the two side by side.
+- **Life while the 3D loads** (`site/3d/alive.js`): the tree tops sway, leaves fall, butterflies wander and birds cross. Which ones follows the weekly curves of section WD (birds above 0.3, butterflies above 0.25, leaves by the same rule as the 3D); how many, and the way they fly, is invented. The browser moves them without the page's own code, so they don't stop while the 3D is being made. None of it with reduced motion, or while the wood is held still.
+- Simulated slow phone as above, 23 December, before and after: a wood on screen 1.1 s and 0.55 s; something moving 4.2 s and 1.1 s; the 3D itself 4.2 s and 4.3 s.
 
 ## How to rerun everything
 

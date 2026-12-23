@@ -7,6 +7,7 @@
 // (stage.js, wood.js, three.min.js) is fetched behind it and fades in over the same view. The walk starts on today's date and lasts a year.
 import { CSS, HTML } from './walk-ui.js';
 import { rest } from '../slowly.js';
+import { alive } from './alive.js';
 
 const WEEKS = 52, STEP = 5;
 const less = matchMedia('(prefers-reduced-motion: reduce)'), M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ENDS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
@@ -24,6 +25,7 @@ const turn = (x, n) => ((x % n) + n) % n, day = w => Math.min(364.9, turn(w, WEE
 const sunHigh = (t, lat = 52.5, lon = -1.5) => { const R = Math.PI / 180, n = (t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5, b = 360 * (n - 81) / 364 * R, late = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b), dec = 23.45 * Math.sin(360 / 365 * (n + 284) * R) * R, h = (n % 1 * 24 + lon / 15 + late / 60 - 12) * 15 * R; return Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(h)) / R };
 
 export async function mountWood(host) {
+host.classList.add('in');
 const root = host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${CSS}</style>${HTML}`; const $ = q => root.querySelector(q), box = $('#wood'), ask = new URLSearchParams(location.search);
 // ---- today, in Britain. ?now=2026-05-01T05:30Z asks for another moment
 const now = ask.get('now') && !isNaN(new Date(ask.get('now'))) ? new Date(ask.get('now')) : new Date(), [D0, M0] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'numeric' }).formatToParts(now).filter(p => p.type !== 'literal').map(p => +p.value), W0 = Math.min(51, Math.floor((ENDS[M0 - 1] + D0 - 1) * WEEKS / 365)) + .5;
@@ -31,10 +33,10 @@ const high = sunHigh(now), dusk = high < -6 ? 'today, after dark' : high < 4 ? n
 const wide = () => stage.clientWidth >= stage.clientHeight, poster = $('#poster');
 
 // ---- where you are: the scroll position is a number of weeks from today, 0 to 52
-const track = $('#track'), stage = $('#stage'), yr = $('#yr'), LAST = WEEKS, STOP = LAST / 24, st = { o: W0, w: 0, to: 0, t: 3, sway: 3, look: 0, lookTo: 0, walk: false, shadeAt: 1e9, leap: false, hour: { high } }; const canvas = $('#scene'); let calm = less.matches, run = 0, last = 0, seen = true, W = null, wood = null, shown = '', data = null;
-const level = (k, w) => { const v = data?.on[k]; if (!v) return 1; w = turn(w, WEEKS); const i = Math.floor(w), f = w - i; return v[i % 52] * (1 - f) + v[(i + 1) % 52] * f }, on = (k, w) => wood ? wood.on(k, w) : level(k, w);
+const track = $('#track'), stage = $('#stage'), yr = $('#yr'), LAST = WEEKS, STOP = LAST / 24, st = { o: W0, w: 0, to: 0, t: 3, sway: 3, look: 0, lookTo: 0, walk: false, shadeAt: 1e9, leap: false, hour: { high } }; const canvas = $('#scene'); let life = null, calm = less.matches, run = 0, last = 0, seen = true, W = null, wood = null, shown = '', data = null;
+const level = (k, w) => { const v = k.at ? typeof k === 'string' ? data?.on[k] : k : null; if (!v) return 1; w = turn(w, WEEKS); const i = Math.floor(w), f = w - i; return v[i % 52] * (1 - f) + v[(i + 1) % 52] * f }, on = (k, w) => wood ? wood.on(k, w) : level(k, w);
 const room = () => Math.max(1, track.offsetHeight - stage.offsetHeight), gone = () => -track.getBoundingClientRect().top, snap = w => Math.max(0, Math.min(24, Math.round(w / STOP))) * STOP;
-const scrolled = () => { const w = Math.max(0, Math.min(1, gone() / room())) * LAST; st.to = calm ? snap(w) : w; if (!wood) st.w = st.to; else if (Math.abs(st.to - st.w) > (calm ? .01 : 7)) leap(); tell(); wake() };
+const scrolled = () => { const w = Math.max(0, Math.min(1, gone() / room())) * LAST; st.to = calm ? snap(w) : w; if (!wood) { st.w = st.to; if (st.to > 1) life?.() } else if (Math.abs(st.to - st.w) > (calm ? .01 : 7)) leap(); tell(); wake() };
 // a long way at once, or any step in still mode: the old picture stays until the new place is ready, then one melts into the other
 const old = $('#old'); function leap() { if (!st.leap) { st.leap = true; draw(); copy() } wood.leave(); st.g?.fill(0); st.rest = 0; hushed(); st.w = st.to }
 const copy = () => { old.width = canvas.width; old.height = canvas.height; old.getContext('2d').drawImage(canvas, 0, 0); old.style.transition = 'none'; old.style.opacity = 1; old.offsetWidth };
@@ -50,7 +52,7 @@ yr.oninput = () => { st.drag = true; walking(false); goTo(+yr.value) }; yr.oncha
 // walking by itself: the year in about a minute and a half. In still mode, one picture every two and a half seconds
 let step = 0; function walking(on) { if (on === st.walk) return; st.walk = on; clearInterval(step); $('#walk').textContent = on ? 'stop' : 'walk'; $('#walk').setAttribute('aria-pressed', on); if (on) { if (st.to > LAST - .7) goTo(0); st.y = Math.max(0, gone()); if (calm) step = setInterval(() => { if (st.to >= LAST - .1) return walking(false); goTo(Math.min(LAST, st.to + STOP)) }, 2500) } last = 0; wake() }
 $('#walk').onclick = () => walking(!st.walk); $('#again button').onclick = () => { walking(false); goTo(0); scrolled() }; for (const e of ['wheel', 'touchstart']) addEventListener(e, () => walking(false), { passive: true });
-function still(on) { walking(false); calm = on; const b = $('#pause'); b.setAttribute('aria-label', on ? 'Let the wood move' : 'Hold the wood still'); b.title = on ? 'let it move' : 'hold it still'; b.classList.toggle('go', on); scrolled(); if (wood) visitStill() }
+function still(on) { walking(false); calm = on; if (on) life?.(true); const b = $('#pause'); b.setAttribute('aria-label', on ? 'Let the wood move' : 'Hold the wood still'); b.title = on ? 'let it move' : 'hold it still'; b.classList.toggle('go', on); scrolled(); if (wood) visitStill() }
 $('#pause').onclick = () => still(!calm); less.addEventListener('change', () => still(less.matches));
 const dlg = $('#how'); $('#info').onclick = () => { walking(false); dlg.showModal(); dlg.scrollTop = 0 }; dlg.onclick = e => { if (e.target === dlg || e.target.closest('.x')) dlg.close() };
 
@@ -121,6 +123,7 @@ if (location.hash) { const i = M.findIndex(m => m.toLowerCase() === location.has
 still(calm); $('#go').hidden = false; $('#dusk').style.background = high < -3 ? '#5f76ad' : high < 9 ? '#f7c49c' : 'none';
 poster.src = here(`./poster/${wide() ? 'wide' : 'tall'}-${String(Math.floor(W0)).padStart(2, '0')}.webp`); const paint = poster.decode().catch(() => { });
 const json = fetch(here('./wood.json')).then(r => r.json()); await Promise.race([paint, new Promise(f => setTimeout(f, 4000))]); box.classList.add('shown'); data = await json;
+if (!calm && st.to < .3 && !document.hidden) life = alive(stage, poster, $('#tags'), (k, w) => k === 'leaves' ? w > 38 ? Math.min(1, Math.max(0, level(data.turn, w) - .08) * 1.5) * Math.min(1, (52 - w) / 1.5) : 0 : level(k, w), W0, high < -3);
 
 // the whole year as a chart: in the note for everyone, and on the page where 3D can't be drawn
 { const g = {}; for (const [k, t] of Object.entries(TELL)) if (data.on[k]) (g[t[2]] ??= []).push([t[0], data.on[k]]); g.Trees = [['Leaves on', data.leaf], ['Leaves turned', data.leaf.map((l, i) => l * data.turn[i])]];
@@ -132,9 +135,9 @@ try {
   const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();
   for (let done = false; !done;) { done = wd.grow(-(st.o + st.w) * STEP, 12); await rest() }
   W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.compile(); seen = true;
-} catch (e) { console.warn(e); W = wood = null; box.classList.add('no3d'); $('#again').hidden = false; ready(false) }
+} catch (e) { console.warn(e); W = wood = null; life?.(true); box.classList.add('no3d'); $('#again').hidden = false; ready(false) }
 if (W) {
-  st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); ready(true); wake(); if (calm) visitStill();
+  st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); life?.(); ready(true); wake(); if (calm) visitStill();
   new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
   if (ask.has('test')) Object.assign(self, { root, wood, W, st, draw, level, where, pictures, stop() { seen = false; cancelAnimationFrame(run); run = 1 } });
 }

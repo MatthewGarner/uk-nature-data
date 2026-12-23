@@ -2,6 +2,7 @@
 // The walk runs along -z, one week every STEP units; week 0 is the first of January and the weeks may run on past 52 into the next year.
 // Everything in sight shares one date, the date where you stand.
 // The wood is made in stretches of 20 units, just ahead of you, and thrown away behind you. Chance is seeded by place, so a stretch always comes out the same.
+// The first picture in index.html (#first) repeats the path, the ground, the trees and the colours below in a short flat form. Change them here and it has to follow: scripts/check_first.js.
 import * as T from './three.min.js';
 import * as P from './paper.js';
 
@@ -122,7 +123,7 @@ export function makeWood(W, data) {
       for (let i = 0; i < 46; i++) { const s = r() < .5 ? -1 : 1, d = 1.05 + Math.pow(r(), 1.6) * 9, x = mid + s * d, Z = z - 2.9 + r() * .5; for (let j = 0; j < 3; j++) blade('grass', x + (r() - .5) * .35, Z, .16 + r() * .3) }
       if (r() < .8) for (const s of [-1, 1]) if (r() < .6) { const x = mid + s * (1.9 + r() * 4), Z = z - 2.5, y = ground(x, Z) - .05; for (let f = -2; f <= 2; f++) { const L = .75 + r() * .5, a = f * .42 + (r() - .5) * .2, at = t => [x + Math.sin(a) * L * t + f * .1 * t * t, y + Math.cos(a) * L * t - .14 * Math.abs(f) * t * t]; H.ribbon('grass2', [0, .33, .66, 1].map(at), t => .03, Z + f * .02); for (let q = 1; q < 11; q++) for (const e of [-1, 1]) { const [X, Y] = at(q / 11), l = .24 * Math.sin((1 - q / 11.5) * 2.2 + .35); H.ribbon('grass2', [[X, Y], [X + Math.cos(a) * e * l, Y - Math.sin(a) * e * l + l * .35]], t => .055 * (1 - t) + .006, Z + f * .02) } } }
     });
-    // trees
+    // trees (see #first: the order of the r() calls matters there too)
     const tree = (x, z, w, key, limbs, tall = 13) => {
       const y = ground(x, z) - .15, lean = (r() - .5) * .9, e = P.wobble(Math.floor(r() * 1e6)), turn = (r() - .5) * .3, n = 15, at = t => [x + lean * t + .16 * e(t * 5 + 9), y + tall * t], wide = t => w * (1 - .5 * t) * (1 + .1 * e(t * 26 + 40)) + w * 1.3 * Math.pow(Math.max(0, 1 - t * 9), 2), pts = Array.from({ length: n }, (_, i) => at(Math.pow(i / (n - 1), 1.7)));
       const wd = t => wide(Math.pow(t, 1.7)); H.ribbon('cream', pts, wd, z - .03, turn, x, .055); H.ribbon(key, pts, wd, z, turn, x);
