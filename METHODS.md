@@ -454,6 +454,22 @@ No new data. These reuse figures already described above, for one 10 km square.
 
 **Plates.** Lilford, *Coloured Figures of the Birds of the British Islands* (1885–97), for eagle, crane and stork; Thorburn, *British Mammals* (1920–21; Thorburn died in 1935), for Pine Marten; Schreber, *Die Säugthiere* (plates from 1774), for Beaver. All are from Internet Archive scans and listed in `site/ill/_sources.json`. Script: `scripts/ill_comebacks.py`.
 
+## K2. Beavers on the River Tay (v19)
+
+**Question.** How have beavers spread along the rivers around the Tay?
+
+**Signs.** Three NatureScot surveys on GBIF (all CC-BY 4.0): 2012 (dataset 04e0550a…, 1,590 records), 2017–18 (4f03bd51…, 23,103) and 2020–21 (8afcdd21…, 10,862). Read as point tiles, one dataset at a time (`scripts/tay_fetch.py`). The published positions are rounded to 0.01° and stand for 1 km squares (stated uncertainty 707 m), so each distinct position is one dot. Rounding can merge two neighbouring squares, so no count of squares is given on the page. `scripts/tay_pack.py` makes `site/tay.json`.
+
+**Colour.** The first survey with signs at that position: 180 in 2012, 263 more in 2017–18, 251 more in 2020–21. Dots stay on after that even if a later survey found nothing.
+
+**Territories.** 39 (2012), 114 (2017–18) and 251 (2020–21) are from NatureScot Research Report 1274. The 2024–26 figure, 349 confirmed and up to 405, is from [NatureScot, November 2026](https://www.nature.scot/new-survey-shows-tay-and-forth-beaver-population-expanding). It covers Tayside and Forth, so its bar is dashed. Its records were not on GBIF on 23 December 2026. No number of animals is shown: NatureScot's estimates (433, then 954, range 602–1,381) rest on an assumed family size.
+
+**Limits.** The surveys differ in effort and method: 2012 was a rapid survey, 2017–18 used continuous GPS lines, 2020–21 point records and over 1,760 km of bank. Part of the spread is better coverage. The numbers of signs are not compared for this reason.
+
+**Rivers, lochs and sea.** Overture Maps base/water, release 2026-12-16.0, which is OpenStreetMap data (ODbL, © OpenStreetMap contributors), simplified to about 100 m. Small streams are left out, so some dots sit on water that is not drawn.
+
+---
+
 ## SP. One page for each bird (v15)
 
 Tap "about this bird →" beside any bird picker, or in a year-ring card, and a one-screen page opens. It can also be opened with a link such as `#bird=turtle-dove`. Everything on it is read from files described above, except the long-run trend and the song drawing, which are new (`scripts/species_page.py`).
@@ -489,6 +505,8 @@ Every number on the page was traced to its data file and to the section above th
 | Your square, dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
 | Gains and losses, birds now wintering | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
 | Gains and losses, wild plants | "×13", "−97%" | ratio of Frescalo **relative frequency**, effort-corrected | 1949 → 2019 | M7 |
+| Fungi wheel | petals; "best months" | share of all UK fungi records each week, scaled to each fungus's own peak | 2000–26, all years together | FU |
+| River Tay beavers | dots; "39 → 251" | 1 km squares with signs; beaver **territories** counted by survey, not animals | 2012, 2017–18, 2020–21 (2024–26 count only) | K2 |
 | Gains and losses, lichens, dragonflies, butterflies, moths | "×5.1", "−67%", "new", "no clear change" | ratio of our own Frescalo **relative frequency**, effort-corrected (how often found, not how many) | 1970–89 → 2010–19 (butterflies, moths) or 2020–26 (dragonflies, lichens) | NG |
 | Gains and losses, well-known birds | "−85% in number" | change in the UK breeding **population index** | start year shown → 2024 | SP |
 | Gains and losses, wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
@@ -562,6 +580,29 @@ Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.
 - *Lists.* Gained and lost take the first 10 of the export's ranking, or all of them if fewer are clear, then order them by the figure shown. "Well known" is a hand-made list.
 - *Map.* Brown: recorded in both the first and last period. Green: last only, where the square was searched in the first. Red: first only, where it was searched in the last. Pale brown: recorded, but the square was not searched well enough in the other period, or the record is from a period in between. "Searched" is the `rec` mask above. The colours are raw records, so the figure is the better guide.
 - *Pictures* (`scripts/ill_new_groups.py`; plate and page in `site/ill/_sources.json`). Butterflies and moths: South (1906–08). Dragonflies: Lucas (1900) and Charpentier (1840). Lichens: Smith and Sowerby, English Botany, 1st edition (1794–1808). One figure was cut from each plate, matched by the printed caption; where the old name differs it is kept as `printed_as`. Paper colours were evened out. Old lichen and dragonfly names were matched to today's from general knowledge of the synonyms, not from a checked synonym list. English Botany's Lichen jubatus covered several species now split, Bryoria fuscescens among them. Species with no plate show initials; they stay in the rankings, because leaving out the largest changes would misreport them.
+
+---
+
+## FU. When fungi appear (v19)
+
+**Question.** In which weeks of the year is each fungus found?
+
+**Records.** GBIF records from the UK, 2000–26, counted by day of the year (`startDayOfYear` facet, all years together), for 34 familiar fungi. Field records and specimens only, which leaves out DNA from soil and water samples. Scarlet Elfcup pools *Sarcoscypha austriaca* and *S. coccinea*, which cannot be told apart by eye. Script: `scripts/fungi_fetch.py`.
+
+**Steps** (`scripts/fungi_season.py`).
+1. Leave out the first day of every month and 31 December: records that give only a month or a year are stamped with these dates.
+2. Add up by week. Divide by all records of fungi that week in the same pool, without lichens (Lecanoromycetes, Arthoniomycetes, Lichinomycetes). This is the same idea as the flower wheel (F).
+3. Smooth over 3 weeks, and scale each fungus to its own highest week. The petal is drawn as in F: the year-round minimum and the lowest 30% are dropped.
+4. "Best months" run from the first to the last week around the peak with at least half the peak value.
+
+**Second check, and which are shown.** The same curve was made from iNaturalist alone, divided by iNaturalist records of *all* wildlife. A fungus is shown only if the two peaks fall within 6 weeks of each other. Latest run: 21 shown, 17 of them within 3 weeks; Parasol 4, Giant Puffball 5, Jelly Ear and Candlesnuff 6. The iNaturalist sample is small for Scarlet Elfcup (100) and Velvet Shank (45). Chicken of the Woods (14 weeks apart), Fairy Ring Champignon, Chanterelle and The Blusher (10), Stinkhorn (20) and Field Mushroom (8) failed and are left out; Wood Blewit and Collared Earthstar have no second sample. The rest passed or nearly so but were left out to keep the wheel readable.
+
+**Limits.**
+- A share of all fungi is not a count. When few other fungi are about, a tough winter species takes a larger share, so winter petals are somewhat flattered and summer ones too. That is why the second check is required.
+- The dates are when people found and recorded the fungus, all years and all of the UK together.
+- The one-line descriptions are general natural history, not results from the data. The page is not a guide to eating fungi and says so.
+
+**Pictures** (`scripts/ill_fungi.py`): Sowerby, *Coloured Figures of English Fungi* (1797–1815); Hussey, *Illustrations of British Mycology* (1847); Cooke (1862, 1881–91, 1894). Names as printed are kept in `site/ill/_sources.json`. Two old names mislead: Sowerby's *Peziza coccinea* is Orange Peel Fungus, and his *Peziza epidendra* is Scarlet Elfcup. His plate cannot show which of the two elfcups it is.
 
 ---
 
