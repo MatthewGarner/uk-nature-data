@@ -191,7 +191,7 @@ header{grid-column:1/-1}
   .fhero header{order:0;gap:2px;margin:0}
   .me-why{font-size:17px}.me{margin-top:4px}.me-row{font-size:18px}.me-row input{flex:1 1 10ch;width:auto}
   .fhero .sc{display:none}
-  #robin,#robin img{width:32px}#bubble{right:40px}
+  #robin img{width:25px}#robin{width:25px;padding:8px 0 8px 10px}#bubble{right:40px}
   .fh-side{display:contents}
   .fh-side>.plate-h{order:1}
   .fh-map{order:2;flex:1 1 0;min-height:250px;position:relative;display:block}
@@ -437,14 +437,18 @@ html.walking{scroll-snap-type:none}
 #maps .mtop{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:calc(env(safe-area-inset-top,0px) + 14px)}#mapsX,#mview button{min-height:40px;box-sizing:border-box;white-space:nowrap}#mview button{display:inline-flex;align-items:center}@media (max-width:760px){#maps .mtop{gap:6px}#mview{gap:6px}}@media (max-width:350px){#mapsX,#mview button{font-size:17px;padding:2px 7px}#mview,#maps .mtop{flex-wrap:nowrap;gap:4px}}
 #maps section{min-height:0;flex:1;padding-top:14px}
 html.maps #dots,html.maps #guide{visibility:hidden}
-.fh-map{background:none}
 /* screens of cut paper, lit by the hour (paper2d.js). Labels are cream paper at any hour */
 .lit{position:relative;z-index:0}
-html[data-light=low] .lit{--ink-soft:#412f3b}html[data-light=day] .lit{--ink-soft:#54452f}.lit{--glow:#f3d09a}html[data-light=low] .lit{--glow:#a99bc0}html[data-light=night] .lit{--ink:#f6eedc;--ink-soft:#d5d6e2;--paper:#1b2850;--glow:#31447f}.fhero.lit{--glow:#aacfcb}html[data-light=low] .fhero.lit{--glow:#8d9cbc}html[data-light=night] .fhero.lit{--glow:#1f2d5c}.fhero.lit .fh-map canvas{top:12px}html[data-light=night] .lit input[type=range]{accent-color:#ffd27a;color-scheme:dark}html[data-light=night] .lit input::placeholder{color:#c3c8dc}
-.lit h2{text-shadow:0 0 5px var(--glow),0 0 5px var(--glow),0 0 9px var(--glow),0 0 9px var(--glow)}html[data-light=night] #dots.over-lit{--ink:#f6eedc;--ink-soft:#d5d6e2}.lit{color:var(--ink)}
+html[data-light=low] .lit{--ink-soft:#58404a}html[data-light=day] .lit{--ink-soft:#54452f}.lit{--glow:#f3d09a}html[data-light=low] .lit{--glow:#a99bc0}html[data-light=night] .lit{--ink:#f6eedc;--ink-soft:#d5d6e2;--paper:#1b2850;--glow:#31447f}.lit h2{text-shadow:0 0 5px var(--glow),0 0 5px var(--glow),0 0 9px var(--glow),0 0 9px var(--glow)}html[data-light=night] #dots.over-lit{--ink:#f6eedc;--ink-soft:#d5d6e2}.lit{color:var(--ink)}
+.seam{position:absolute;bottom:100%;overflow:hidden;pointer-events:none;z-index:6;visibility:hidden}.seam canvas{position:absolute;left:0;bottom:0;will-change:transform}section:has(>.seam){position:relative}
+/* zooming in on a phone: no snapping while zoomed, and nothing may widen the page */
+html{overflow-x:clip}html.zoomed{scroll-snap-type:none!important}
 .wh-back,.wh-plants{position:absolute;top:0;z-index:-1;pointer-events:none;max-width:none}.wh-plants{bottom:0;overflow:hidden}
 .wh-plants img{position:absolute;max-width:none;transform-origin:50% 100%;transform:translateY(105%) rotate(var(--lean));transition:transform .55s cubic-bezier(.2,.9,.3,1.12);filter:drop-shadow(-4px 6px 6px #0006)}.wh-plants img.up{transform:rotate(var(--lean))}
 #wheel #pcard{--ink:#2a2119;--ink-soft:#6c5d4c;--paper:#f2ecdf;color:var(--ink);background:#f6eedc}#wheel #pcard .mk i.l{background:#c4512f}
+#wheel .flower{position:relative!important}.wh-grip,.wh-step{position:absolute;width:44px;height:44px;margin:-22px;z-index:2}.wh-grip{touch-action:none;cursor:grab;display:grid;place-items:center}.wh-grip:active{cursor:grabbing}.wh-grip::after{content:'';width:19px;height:19px;border-radius:50%;background:var(--c);border:3px solid var(--rim);box-shadow:0 0 0 1.5px var(--ink),-2px 4px 7px #0007}
+.wh-step{all:unset;position:absolute;box-sizing:border-box;width:44px;height:44px;margin:-22px;z-index:2;cursor:pointer;display:grid;place-items:center;font:30px/1 var(--f-display);padding-bottom:5px;color:var(--ink);border:1.5px solid var(--ink);border-radius:52% 48% 50% 50%/48% 52% 48% 52%}.wh-step:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#fsel b{position:relative;width:fit-content;padding-right:24px}#fsel b::after{content:'';position:absolute;right:4px;top:.3em;width:9px;height:9px;border-right:1.8px solid;border-bottom:1.8px solid;transform:rotate(45deg)}#fsel select{position:absolute;inset:-7px 0;width:100%;opacity:0;font-size:20px;cursor:pointer}#fsel b:focus-within{outline:2px dashed var(--ink);outline-offset:3px}#fsel select option,#wpick option{color:#2a2119;background:#f6eedc}#wmore{padding:9px 12px;font-size:19px}
 #fsel small{display:block;font-size:16px;margin-top:4px}#fsel b{display:block;font:400 30px/1 var(--f-display);margin-bottom:5px}#wheel .mk .l,#wheel .mk i.l{background:#c4512f}html[data-light=night] #wheel .mk i.l{background:#ff8a66}#clock:focus-visible{outline:2px dashed var(--ink);outline-offset:-4px;border-radius:12px}
 @media (max-width:760px){.lit h2{text-wrap:balance}#wheel #fsel{text-align:left;font-size:20px;line-height:1.1;color:var(--ink);max-width:64%;margin:0;padding-bottom:12px}#wheel .hint:not(#fsel){margin-right:0;white-space:nowrap;font-size:min(18px,4.6vw)}}
 @media (min-width:761px){#wheel .side{overflow:visible}#wheel #pcard{padding:18px 20px 16px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:-4px 6px 14px #0005;max-width:340px;box-sizing:border-box}#pcard.stands .plate-img{display:none}#pcard.stands>.mapk{grid-row:4}}
@@ -458,10 +462,10 @@ html[data-light=low] .lit{--ink-soft:#412f3b}html[data-light=day] .lit{--ink-sof
 </div></section>
 
 <div class="wrap">
-<section aria-label="A year of birds over Britain" class="fhero lit">
+<section aria-label="A year of birds over Britain" class="fhero">
 <header>
-  <form class="me" id="meForm"><p class="me-why"><span class="dt">If you like, add your postcode. Each map will ring your own patch, and you can hear its dawn chorus. It stays on this device.</span><span class="mo">If you like, add your postcode to ring your own patch on each map. It stays on this device.</span></p>
-    <span class="me-row"><input id="meIn" list="towns" placeholder="your postcode or town" autocomplete="off" aria-label="Your postcode or town"><button>go</button><span class="msg"></span></span></form>
+  <form class="me" id="meForm"><p class="me-why">Add your town, if you like, and the maps will ring it. It stays on this device.</p>
+    <span class="me-row"><input id="meIn" list="towns" placeholder="your town" autocomplete="off" aria-label="Your town"><button>go</button><span class="msg"></span></span></form>
   <div class="me-on" id="meOn" hidden>Your square: <b id="meLab"></b> <button id="meClr" type="button" aria-label="Forget my square">✕</button></div>
 </header>
   <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
@@ -485,12 +489,12 @@ html[data-light=low] .lit{--ink-soft:#412f3b}html[data-light=day] .lit{--ink-sof
 
 
 <section aria-label="Flowering year" id="wheel" class="lit">
-  <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. Each is roughly the colour of its flower.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
-  <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. Each is roughly the colour of its fungus.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
-  <div class="ctrl"><div class="periods" id="wtabs" role="group" aria-label="Wild flowers or fungi"><button data-v="flowers" aria-pressed="true">wild flowers</button><button data-v="fungi" aria-pressed="false">fungi</button></div></div>
+  <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. Each is roughly the colour of its flower.<br><br>Some petals hide behind others. There is a bead round the edge for every plant, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
+  <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. Each is roughly the colour of its fungus.<br><br>Some petals hide behind others. There is a bead round the edge for every fungus, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
+  <div class="ctrl"><div class="periods" id="wtabs" role="group" aria-label="Wild flowers or fungi"><button data-v="flowers" aria-pressed="true">wild flowers</button><button data-v="fungi" aria-pressed="false">fungi</button></div><label class="pk dt" id="wpick"></label><button class="spgo mo" id="wmore" type="button">more →</button></div>
   <p class="hint">each petal is a plant, longest when most often found</p>
   <p class="hint fg" hidden>each petal is a fungus, longest when most often found</p>
-  <div class="ringwrap"><div class="fig flower fill"><canvas id="clock" aria-label="A circular year with a petal for each wild plant, pointing at the weeks it is most often seen. Tap a petal to see that plant."></canvas></div><div class="side"><div class="spcard sheet" id="pcard" aria-live="polite"></div>
+  <div class="ringwrap"><div class="fig flower fill"><canvas id="clock" aria-label="A circular year with a petal for each wild plant, pointing at the weeks it is most often seen. The arrow keys go through them in turn."></canvas></div><div class="side"><div class="spcard sheet" id="pcard" aria-live="polite"></div>
 </div></div>
   <p class="hint mo" id="fsel"></p>
   <p class="src">BSBI Plant Atlas, an average year in 2000–19</p>
@@ -498,7 +502,7 @@ html[data-light=low] .lit{--ink-soft:#412f3b}html[data-light=day] .lit{--ink-sof
 </section>
 
 
-<section aria-label="Early and late springs" id="spring" class="lit">
+<section aria-label="Early and late springs">
   <div class="plate-h"><h2>How early spring came, 2014 to 2026</h2></div>
   <div class="cap" data-for="birds">Each row is a year. The dark line follows one bird, and each dot is the day it arrived in force: the day when its share of birdwatchers’ sightings reached half its summer level. The very first bird will have come earlier.<br><br>The short bar through a dot shows how sure we are of the date. The pale lines are the other migrants.<br><br>A row is orange when March and April were warm, and blue when they were cool. The strip above goes back further: one thin line for every spring since 1659, bluer or redder than the average for 1659–1900.<br><br>2026* has open dots. eBird’s records for that spring are not out yet, so they come from another app, Birda, matched to eBird over 2023–25. House Martin is left out for 2026 because the two did not agree.<br><br>Sources: eBird; Birda; Met Office Central England Temperature. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (E).</div>
   <div class="cap" data-for="flowers">Each dot is a year. It shows how many days earlier or later than usual 14 spring and summer flowers were found. It is the middle one of the 14. The dotted line is “usual”, the middle of 2015–26.<br><br>A column is orange when February to May was warm, and blue when it was cool. Flowers come about 3 days earlier for every extra 1 °C. The red dot is 2026.<br><br>The strip above has one thin line for every spring since 1659, bluer or redder than the average for 1659–1900.<br><br>Sources: iNaturalist and iRecord; Met Office Central England Temperature. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F2).</div>
@@ -818,19 +822,16 @@ const YRS=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 const MON=['Jan','Feb','March','April','May','June'];const MD=[0,31,59,90,120,151,181];
 const fmt=d=>{d=Math.round(d);let m=0;while(m<6&&d>MD[m+1])m++;return `${d-MD[m]} ${['January','February','March','April','May','June'][m]}`};
 let SP={hi:'chiffchaff'};
-function warm(t,lo,hi){const f=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=f<.5?[132,178,200]:[243,232,205],b=f<.5?[243,232,205]:[230,155,78],g=f<.5?f*2:f*2-1;return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*g)).join(',')})`}
-/* paper strips, one for each year, coloured by how warm its spring was */
-function strips(x,W,H,list){if(W<9||H<9)return;if(!PAPER){list.forEach(r=>{x.globalAlpha=.36;x.fillStyle=r[4];x.fillRect(r[0],r[1]+1,r[2]-r[0],r[3]-r[1]-2)});x.globalAlpha=1;return}
-  const m=PAPER,L=m.light(),c=document.createElement('canvas'),b=m.sizeTo(c,W,H);list.map((r,i)=>[...r,i]).reverse().forEach(([a,p,q,e,col,i])=>{const f=m.strip(a,p,q,e,i+3);m.sheet(b,f,m.strip(a,p,q,e,i+3,1.4),m.mix('#f8f0de',col,.8),3,L,'nonzero')});x.drawImage(c,0,0,W,H)}
+function warm(t,lo,hi){const f=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=[143,163,168],b=[201,143,74];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`}
 function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const box=cv.parentElement;const W=box.clientWidth;const narrow=W<700;const top=MOB.matches?14:narrow?44:16;let row=narrow?(MOB.matches?Math.max(14,Math.min(24,(innerHeight-(ME?530:500))/YS.length)):30):36;if(!MOB.matches&&box.clientHeight)row=Math.max(17,Math.min(40,(box.clientHeight-top-40)/YS.length));const left=narrow?54:64,right=16;const H=top+row*YS.length+40;
   const x=setup(cv,W,H);const d0=58,d1=138;const X=d=>left+(d-d0)/(d1-d0)*(W-left-right);const Y=i=>top+row*i+row/2;
   const ts=YS.map(y=>AR.cet[y]);const lo=Math.min(...ts),hi=Math.max(...ts);const hand=getComputedStyle(document.body).getPropertyValue('--f-hand');
-  strips(x,W,H,YS.map((y,i)=>[left-4,Y(i)-row*.5,W-right,Y(i)+row*.5,warm(AR.cet[y],lo,hi)]));
-  YS.forEach((y,i)=>{
-    x.font=`${narrow?16:20}px ${hand}`;x.fillStyle=LT().ink;x.textAlign='right';x.textBaseline='middle';x.fillText((narrow?`'${String(y).slice(2)}`:String(y))+(y===2026?'*':''),left-12,Y(i));
+  YS.forEach((y,i)=>{const t=AR.cet[y];x.fillStyle=warm(t,lo,hi);x.globalAlpha=.32;x.beginPath();const y0=Y(i)-row*.42,y1=Y(i)+row*.42;
+    x.moveTo(left-4,y0+rnd(i)*3);for(let k=0;k<=24;k++){x.lineTo(left+(W-left-right)*k/24,y0+(rnd(i*31+k)-.5)*3)}for(let k=24;k>=0;k--){x.lineTo(left+(W-left-right)*k/24,y1+(rnd(i*17+k)-.5)*3)}x.closePath();x.fill();x.globalAlpha=1;
+    x.font=`${narrow?16:20}px ${hand}`;x.fillStyle=C.ink;x.textAlign='right';x.textBaseline='middle';x.fillText((narrow?`'${String(y).slice(2)}`:String(y))+(y===2026?'*':''),left-12,Y(i));
     });
   [[60,'1 March'],[91,'1 April'],[121,'1 May']].forEach(([d,l])=>{x.strokeStyle='rgba(42,33,25,.35)';x.lineWidth=1;x.setLineDash([2,4]);x.beginPath();x.moveTo(X(d),top-6);x.lineTo(X(d),top+row*YS.length+4);x.stroke();x.setLineDash([]);
-    x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=LT().soft;x.textAlign='center';x.textBaseline='top';x.fillText(l,X(d),top+row*YS.length+10)});
+    x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='top';x.fillText(l,X(d),top+row*YS.length+10)});
   const lab=[];
   SPP.forEach(([k,name],si)=>{const A=AR.arr[k].GB;const sel=SP.hi===k,dim=SP.hi&&!sel;const col=dim?'rgba(42,33,25,.22)':C.ink;
     const pts=YS.map((y,i)=>A[y]?[X(A[y][0]),Y(i),A[y],y]:null).filter(Boolean);
@@ -842,14 +843,14 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
     else if(l.sel&&top>30){x.textAlign='center';x.fillText(l.name,l.x,top-10)}});
   // annotate the cold March of 2018 on the Chiffchaff thread
   const c18=AR.arr.chiffchaff.GB[2018];if(c18&&(!SP.hi||SP.hi==='chiffchaff')){const px=X(c18[0]),py=Y(YS.indexOf(2018));x.strokeStyle=C.ink;x.lineWidth=1;
-    wobLine(x,px+10,py+2,px+46,py+26,5,1.2,C.ink);x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='top';x.fillText(W<330?'cold March, 2018':'the cold March of 2018',px+50,py+18)}
+    wobLine(x,px+10,py+2,px+46,py+26,5,1.2,C.ink);x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='top';x.fillText('the cold March of 2018',px+50,py+18)}
   const f=AR.cetfit[SP.hi];const k=$('#akey');
   if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for every extra 1 °C`:'no clear link with how warm the spring is'}</span><span style="color:var(--ink-soft)">usually arrives around ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`+(ME&&AR.band[ME.i]!=null?(()=>{const A=AR.arr[SP.hi][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);return v.length?`<span style="color:var(--loss)">reaches your part of Britain around ${fmt(median(v))}</span>`:''})():'')}}
 function median(a){a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 let SV='birds';
-const WARM=()=>`<span class="mk"><i style="background:rgb(230,155,78)"></i>warm spring <i style="background:rgb(132,178,200)"></i>cool</span>`;
+const WARM=()=>`<span class="mk"><i style="background:rgb(201,143,74)"></i>warm spring <i style="background:rgb(143,163,168)"></i>cool</span>`;
 function showSpring(){const fl=SV==='flowers';$('#springs').hidden=fl;$('#fyears').hidden=!fl;$('#apick').hidden=fl;$('#stabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===SV)));
-  $('#shint').innerHTML=fl?'how much earlier or later than usual 14 wild flowers were found · '+WARM()+' · red dot: 2026':'<span class="dt">each dot is the day the birds arrived in force, not the first one seen · pale lines: seven other migrants</span><span class="mo">● day they arrived in force · pale: other migrants</span> · '+WARM();
+  $('#shint').innerHTML=fl?'how much earlier or later than usual 14 wild flowers were found · '+WARM()+' · red dot: 2026':'● day they arrived in force · pale: other migrants · '+WARM();
   $('#ssrc').textContent=fl?'iNaturalist and iRecord, 2015–26 · Met Office Central England Temperature':'eBird, 2014–25 · *2026 from the Birda app · Met Office Central England Temperature';
   if(fl){drawFYears();$('#akey').innerHTML='<span>flowers come about 3 days earlier for every extra 1 °C from February to May</span>'}else drawSprings()}
 function buildSprings(){$('#stabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{SV=b.dataset.v;showSpring()});$('#shint').innerHTML='';picker($('#apick'),SPP.map(([k,n])=>[k,n]),SP.hi,v=>{SP.hi=v;drawSprings()});showSpring()}
@@ -898,29 +899,32 @@ function drawClock(){if(!WHEEL)return;const f=WLIST().find(f=>f.t===FC.hi);WHEEL
 function drawFYears(){const cv=$('#fyears');if(!cv||cv.hidden||!PN._)return;const box=cv.parentElement;const W=box.clientWidth;const H=MOB.matches?Math.max(200,Math.min(300,innerHeight*.42)):Math.max(200,box.clientHeight||320);const x=setup(cv,W,H);const A=PN._.anom;const ys=Object.keys(A).map(Number);
   const T=PN._.cet;
   const L=W<500?44:70,Rr=8,cw=(W-L-Rr)/ys.length,X=i=>L+cw*(i+.5),Y=d=>(H-30)/2+d*(H-90)/16;   // 8 days either way fills the chart
-  strips(x,W,H,ys.map((y,i)=>[X(i)-cw/2+3,6,X(i)+cw/2-3,H-34,warm(T[y],7.3,10)]));
+  ys.forEach((y,i)=>{x.fillStyle=warm(T[y],7.3,10);x.globalAlpha=.4;x.fillRect(X(i)-cw/2+2,6,cw-4,H-40);x.globalAlpha=1});
   x.strokeStyle='rgba(42,33,25,.35)';x.setLineDash([2,4]);x.beginPath();x.moveTo(L,Y(0));x.lineTo(W-Rr,Y(0));x.stroke();x.setLineDash([]);
-  x.font=`${W<500?15:19}px ${hand()}`;x.fillStyle=LT().soft;x.textAlign='left';x.textBaseline='middle';x.fillText('later',0,Y(7));x.fillText('earlier',0,Y(-7));x.fillText('usual',0,Y(0));
+  x.font=`${W<500?15:19}px ${hand()}`;x.fillStyle=C.soft;x.textAlign='left';x.textBaseline='middle';x.fillText('later',0,Y(7));x.fillText('earlier',0,Y(-7));x.fillText('usual',0,Y(0));
   ys.forEach((y,i)=>{const px=X(i),py=Y(A[y]);wobLine(x,px,Y(0),px,py,i*7,1.2,C.ink);blob(x,px,py,y===2026?6:4.5,i*11,y===2026?C.loss:C.ink,1);
-    x.fillStyle=y===2026?LT().now:LT().ink;x.textAlign='center';x.textBaseline='top';x.font=`${W<500?13:16}px ${hand()}`;x.fillText(W<500?`'${String(y).slice(2)}`:String(y),px,H-24);x.fillStyle=y===2026?C.loss:C.ink;
+    x.fillStyle=y===2026?C.loss:C.ink;x.textAlign='center';x.textBaseline='top';x.font=`${W<500?13:16}px ${hand()}`;x.fillText(W<500?`'${String(y).slice(2)}`:String(y),px,H-24);
     if(Math.abs(A[y])>=4){x.textBaseline=A[y]<0?'bottom':'top';x.fillText(`${Math.abs(A[y]).toFixed(0)}${W<500?'d':' days'}`,px,py+(A[y]<0?-8:8))}})}
-function buildClock(){const cv=$('#clock'),sec=$('#wheel');$('#wtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setWheel(b.dataset.v));
-  const pick=ev=>{const r=cv.getBoundingClientRect();return WHEEL&&WHEEL.at(ev.clientX-r.left,ev.clientY-r.top)},take=f=>{FC.sel=f.t;FC.hi=f.t;plantCard(f);drawClock()};
-  cv.addEventListener('mousemove',ev=>{const f=pick(ev),t=f?f.t:FC.sel;if(t!==FC.hi){FC.hi=t;drawClock()}});cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()});
-  cv.addEventListener('click',ev=>{const f=pick(ev);if(f){take(f);openSheet($('#pcard'))}});
-  cv.tabIndex=0;cv.setAttribute('role','application');cv.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];if(!d)return;ev.preventDefault();const L=WLIST().slice().sort((a,b)=>a.pk-b.pk);take(L[(L.findIndex(f=>f.t===FC.sel)+d+L.length)%L.length])});
-  new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();Promise.all([import('./wheel/wheel.js'),document.fonts.load('500 20px Caveat')]).then(async([m])=>{WHEEL=await m.mountWheel(sec,cv);drawClock()})},{rootMargin:'120% 0px'}).observe(sec)}
+/* a list of every plant or fungus on the wheel, in the order of their seasons */
+function wheelList(){const s=document.createElement('select');s.setAttribute('aria-label','Choose from the wheel');s.innerHTML=WLIST().slice().sort((a,b)=>a.pk-b.pk).map(f=>`<option value="${f.t}">${f.v}</option>`).join('');s.value=FC.sel;s.onchange=()=>takePlant(WLIST().find(f=>f.t===s.value));return s}
+function wheelNames(){const b=$('#fsel b');if(b&&!b.querySelector('select'))b.append(wheelList());$('#wpick').replaceChildren(wheelList())}
+function takePlant(f,sliding){FC.sel=f.t;FC.hi=f.t;f.next=0;plantCard(f);if(sliding&&WHEEL)WHEEL.draw(WLIST(),f.t,PN[f.t],thisWeek()+.4);else drawClock()}
+function buildClock(){const cv=$('#clock'),sec=$('#wheel');$('#wtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setWheel(b.dataset.v));$('#wmore').onclick=()=>openSheet($('#pcard'));
+  const pick=(ev,again)=>{const r=cv.getBoundingClientRect();return WHEEL&&WHEEL.at(ev.clientX-r.left,ev.clientY-r.top,again)};
+  if(matchMedia('(hover: hover)').matches){cv.addEventListener('mousemove',ev=>{const f=pick(ev),t=f?f.t:FC.sel;if(t!==FC.hi){FC.hi=t;drawClock()}});cv.addEventListener('mouseleave',()=>{FC.hi=FC.sel;drawClock()})}
+  cv.addEventListener('click',ev=>{if(!WHEEL)return;WHEEL.draw(WLIST(),FC.sel,PN[FC.sel],thisWeek()+.4);const f=pick(ev,1);if(f)takePlant(f)});
+  cv.tabIndex=0;cv.setAttribute('role','application');cv.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];if(!d)return;ev.preventDefault();const L=WLIST().slice().sort((a,b)=>a.pk-b.pk);takePlant(L[(L.findIndex(f=>f.t===FC.sel)+d+L.length)%L.length])});
+  new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();Promise.all([import('./wheel/wheel.js'),document.fonts.load('500 20px Caveat')]).then(async([m])=>{WHEEL=await m.mountWheel(sec,cv,takePlant);drawClock()})},{rootMargin:'120% 0px'}).observe(sec)}
 
 /* ---------- Temperature stripes since 1659 ---------- */
 function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=MOB.matches?66:W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
   const base=ys.filter(y=>y<=1900).map(y=>CETL[y]);const mu=base.reduce((a,b)=>a+b,0)/base.length;const sd=Math.sqrt(base.reduce((a,b)=>a+(b-mu)**2,0)/base.length);const bw=(W-20)/ys.length;
   const col=t=>{const z=Math.max(-2.2,Math.min(2.2,(t-mu)/sd))/2.2;const c0=[233,225,207],cool=[110,145,158],hot=[176,72,44];const e=z<0?cool:hot,f=Math.abs(z);return `rgb(${c0.map((v,i)=>Math.round(v+(e[i]-v)*f)).join(',')})`};
-  strips(x,W,H,[[8,6,W-8,H-42,'rgb(248,240,222)']]);
   ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
-  x.font=`${W<700?15:18}px ${hand()}`;x.fillStyle=LT().soft;x.textBaseline='top';[1700,1800,1900,2000].forEach(y=>{const i=ys.indexOf(y);x.textAlign='center';x.fillText(String(y),10+i*bw,H-40)});
-  const i0=ys.indexOf(2014),i1=ys.indexOf(2025);x.strokeStyle=LT().ink;x.lineWidth=1.4;x.beginPath();x.moveTo(10+i0*bw,H-41);x.lineTo(10+i0*bw,H-35);x.lineTo(10+(i1+1)*bw,H-35);x.lineTo(10+(i1+1)*bw,H-41);x.stroke();
-  x.fillStyle=LT().ink;x.textAlign='right';x.fillText('2014–25',10+(i1+1)*bw,H-22);
-  x.fillStyle=LT().soft;x.textAlign='left';x.fillText(W<700?'every spring since 1659: blue cool, red warm':'one line for every March and April since 1659: blue cooler, red warmer than the 1659–1900 average',10,H-22)}
+  x.font=`${W<700?15:18}px ${hand()}`;x.fillStyle=C.soft;x.textBaseline='top';[1700,1800,1900,2000].forEach(y=>{const i=ys.indexOf(y);x.textAlign='center';x.fillText(String(y),10+i*bw,H-40)});
+  const i0=ys.indexOf(2014),i1=ys.indexOf(2025);x.strokeStyle=C.ink;x.lineWidth=1.4;x.beginPath();x.moveTo(10+i0*bw,H-46);x.lineTo(10+i0*bw,H-40);x.lineTo(10+(i1+1)*bw,H-40);x.lineTo(10+(i1+1)*bw,H-46);x.stroke();
+  x.fillStyle=C.ink;x.textAlign='right';x.fillText('2014–25',10+(i1+1)*bw,H-22);
+  x.fillStyle=C.soft;x.textAlign='left';x.fillText('every spring since 1659: blue cool, red warm',10,H-22)}
 
 /* drop each plant's year-round background, then keep the run of weeks round its peak. Stray records outside that run are left out (METHODS WH). a and b are the ends of the run, area its size */
 function petal(f){const mn=Math.min(...f.w),p=f.w.map(v=>{const q=(v-mn)/(1-mn);return q<.3?0:Math.pow((q-.3)/.7,1.3)}),k=f.pk-1,at=i=>p[(i+530)%53];let a=k,b=k;while(at(a-1)>0&&k-a<26)a--;while(at(b+1)>0&&b-a<52)b++;
@@ -952,7 +956,7 @@ function buildCredits(){
 const FSP=[['Swallow','swallow','swallow'],['Swift','swift','swift'],['House Martin','house_martin','house-martin'],['Cuckoo','cuckoo','cuckoo'],['Willow Warbler','willow_warbler','willow-warbler'],
   ['Blue Tit',null,'blue-tit'],['Wren',null,'wren'],['Starling',null,'starling'],['Skylark',null,'skylark'],['Woodpigeon',null,'woodpigeon'],['Curlew',null,'curlew'],['Buzzard',null,'buzzard']];
 const FN=900;let FL={i:0,p:[],day:1,run:false,anim:0,last:0,s:0,ctx:null,snd:null,soundOn:false};
-const today=()=>{const n=new Date();return Math.max(1,Math.min(365,Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)))};
+const today=()=>{const n=window.sfNow||new Date();return Math.max(1,Math.min(365,Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)))};
 function bandOf(i){return +AR.band[i]}
 function flockStyle(t){const hwi=t['Hand-Wing.Index'],life=t['Primary.Lifestyle'];const v=.15+Math.pow(hwi/72,2)*2.5;   // cells per second
   return {v,life,turn:1.6-hwi/60,size:Math.cbrt(t.Mass)/2.2,
@@ -972,37 +976,30 @@ function seedFlock(){const [n,ak,sk]=FSP[FL.i];const D=flockData(),k=D.spp.index
   $('#fmark').innerHTML='more marks, more birds<span class="dt"> · bird numbers from 2007–09'+(ak?', dates from 2014–25':'')+'</span>';
   $('#fhow').innerHTML=`The ${n} weighs about ${Math.round(t.Mass)} g. ${t['Hand-Wing.Index']>50?'Its wings are long and pointed, made for speed.':t['Hand-Wing.Index']>32?'Its wings are neither very pointed nor very rounded.':'Its wings are short and rounded, better for dodging than for speed.'} ${mv}`+(ak?`<br><br>In a usual year it arrives around ${fmt(median(YRS.map(y=>AR.arr[ak].S[y]&&AR.arr[ak].S[y][0]).filter(v=>v!=null)))} in the south and ${fmt(median(YRS.map(y=>AR.arr[ak].N[y]&&AR.arr[ak].N[y][0]).filter(v=>v!=null)))} in the north of England. ${ak==='cuckoo'?'It falls silent and slips away':'Most leave'} around ${dateOf(BY.dep[ak]*7-3)}.`:' It is here all year.')}
 const dateOf=d=>new Date(2026,0,Math.round(d)).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
-function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=box.clientHeight||Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,(Hmax-24)/ROWS);
-  if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);if(PAPER)meRing(b,s,0,0);else drawLand(b,s,0,0,.42);FL.back&&FL.back();FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
+function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=box.clientHeight||Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
+  if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);drawLand(b,s,0,0,.42);FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
 function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*4;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
   const x=flockSize();const s=FL.s;const st=FL.st,d=FL.day;let here=0;
-  x.globalCompositeOperation='destination-out';x.fillStyle=`rgba(0,0,0,${st.life==='Aerial'?.16:.35})`;x.fillRect(0,0,s*COLS,s*ROWS);x.globalCompositeOperation='source-over';
-  x.fillStyle=x.strokeStyle=LT().ink;
+  x.globalCompositeOperation='destination-out';x.fillStyle=`rgba(0,0,0,${st.life==='Aerial'?MOB.matches?.16:.4:.35})`;x.fillRect(0,0,s*COLS,s*ROWS);x.globalCompositeOperation='source-over';
+  x.fillStyle=C.ink;x.strokeStyle=C.ink;
   for(const p of FL.p){let gone=0;
     if(p.arr!=null){if(d<p.arr)gone=Math.min(1,(p.arr-d)/6);else if(p.dep!=null&&d>p.dep)gone=Math.min(1,(d-p.dep)/6)}
     if(gone>=1){x.globalAlpha=.05;x.beginPath();x.arc(p.hx*s,(ROWS-p.hy)*s,Math.max(.8,s*.12),0,7);x.fill();continue}here++;
     if(gone>0){const sy=-4;p.x=p.hx+(rnd(p.ph)-.5)*6*gone;p.y=p.hy+(sy-p.hy)*gone;p.a=d<p.arr?Math.PI/2:-Math.PI/2;p.flying=true}
     else{if(st.life!=='Aerial'){p.ft-=dt;if(p.ft<=0){p.flying=Math.random()<st.fly*3;p.ft=p.flying?.25+Math.random()*.6:.8+Math.random()*2.5;if(p.flying)p.a=Math.random()*7}}else p.flying=true;
-      const dx=p.hx-p.x,dy=p.hy-p.y;if(Math.hypot(dx,dy)>st.range)p.a=Math.atan2(dy,dx)+(Math.random()-.5)*.8;else p.a+=(Math.random()-.5)*st.turn*dt*8;
+      const dx=p.hx-p.x,dy=p.hy-p.y;if(Math.hypot(dx,dy)>st.range){const t=Math.atan2(dy,dx)-p.a;p.w=(p.w||0)+Math.atan2(Math.sin(t),Math.cos(t))*dt*9}p.w=(p.w||0)*Math.max(0,1-dt*2)+(Math.random()-.5)*st.turn*Math.sqrt(dt)*7;p.a+=p.w*dt;
       const v=p.flying?st.v:(st.life==='Terrestrial'||st.life==='Generalist'?st.v*.08:0);p.x+=Math.cos(p.a)*v*dt;p.y+=Math.sin(p.a)*v*dt}
     const px=p.x*s,py=(ROWS-p.y)*s;const k=s/9;x.globalAlpha=.85;
-    if(p.flying&&st.life==='Aerial'||gone>0){const a=-p.a,w=(1.6+st.size*1.4)*Math.max(1,k);x.lineWidth=Math.max(1,k*.9);x.beginPath();x.moveTo(px-Math.cos(a+.9)*w,py-Math.sin(a+.9)*w);x.quadraticCurveTo(px,py,px-Math.cos(a-.9)*w,py-Math.sin(a-.9)*w);x.stroke()}
+    if(p.flying&&st.life==='Aerial'||gone>0){const a=-p.a,w=(1.6+st.size*1.4)*Math.max(1,k)*(MOB.matches?1:1.5);x.lineWidth=Math.max(1,k*.9);x.beginPath();x.moveTo(px-Math.cos(a+.9)*w,py-Math.sin(a+.9)*w);x.quadraticCurveTo(px,py,px-Math.cos(a-.9)*w,py-Math.sin(a-.9)*w);x.stroke()}
     else{x.beginPath();x.arc(px,py,Math.max(.8,st.size*(p.flying?.9:.7)*Math.max(1,k)),0,7);x.fill()}}
-  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FL.wait?'fetching its map…':FSP[FL.i][1]?(here?(frac>.995?'all here for the summer':`${Math.round(frac*100)}% ${d<180?'have arrived':'still here'}, in a usual year`):'away for the winter · faint dots: where they will be'):'here all year';
+  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FL.wait?'fetching its map…':FSP[FL.i][1]?(here?(frac>.995?FL.away?'in Africa now, here by May':'all here for the summer':`${Math.round(frac*100)}% ${d<180?'have arrived':'still here'}, in a usual year`):'away for the winter · faint dots: where they will be'):'here all year';
   if(FL.snd&&AC){const target=FSP[FL.i][1]?.05+.75*frac:.45;FL.snd.g.gain.setTargetAtTime(here?target:0,AC.currentTime,.3)}
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
   buf(FSP[FL.i][2]).then(b=>{if(!b||!FL.soundOn)return;const a=actx();const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=0;src.connect(g);g.connect(a.destination);src.start();FL.snd={src,g}})}
-/* the bird's year and the springs lie on cut paper (paper2d.js), which arrives after the wood */
-let PAPER=null;const LT=()=>PAPER?PAPER.light():{ink:C.ink,soft:C.soft,now:C.loss};
-function paperScreens(){Promise.all([import('./paper2d.js'),document.fonts.load('20px Caveat')]).then(async([m])=>{const D=await m.coastReady();PAPER=m;
-  FL.back=m.backdrop($('.fhero'),(x,W,H,L,box)=>{const r=$('#flock').getBoundingClientRect();if(!FL.s)return;m.island(x,W,H,L,D,FL.s,r.left,r.top-box.top+FL.s*ROWS,L.hill[0])});
-  m.backdrop($('#spring'),(x,W,H,L,box)=>{m.flat(x,W,H,L.sky[0]);const y=$('#akey').getBoundingClientRect().top-box.top-14;
-    [[.13,2],[.34,1],[.6,3]].forEach(([k,i],j)=>m.sheet(x,m.hill(W,H,H*k,H*.05,20+j*3),m.hill(W,H,H*k,H*.05,20+j*3,3),L.sky[i],8,L));m.sheet(x,m.hill(W,H,y,8,5),m.hill(W,H,y,8,5,3),L.hill[0],8,L)});
-  FL.s=0;showSpring();drawStripes()})}
-function buildFlock(){paperScreens();picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.i=+v;flockPick();flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240)FL.day=121;FL.run=false;$('#fplay').textContent='▶ play the year';
-  $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play the year'};
-  $('#fplay').onclick=()=>{FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play the year'};
+function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.away=0;FL.i=+v;flockPick();flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240){FL.day=121;FL.away=1}FL.run=false;$('#fplay').textContent='▶ play the year';
+  $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.away=0;FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play the year'};
+  $('#fplay').onclick=()=>{FL.away=0;FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play the year'};
   $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';if(FL.soundOn)actx();flockSound()};
   seedFlock();const io=new IntersectionObserver(e=>{cancelAnimationFrame(FL.anim);FL.last=0;if(e[0].isIntersecting&&!reduce)FL.anim=requestAnimationFrame(stepFlock);else{stepFlock(performance.now());cancelAnimationFrame(FL.anim)}},{threshold:.05});io.observe($('#flock'))}
 
@@ -1024,7 +1021,7 @@ const FGW={"Scarlet Elfcup":"Bright red cups on mossy fallen sticks, in the bare
   "Penny Bun":"A brown cap like a crusty roll, under beech, oak or pine.","Death Cap":"Pale green and deadly. It grows with the roots of oak and beech.","Parasol":"A tall, scaly umbrella in open grass.","Fly Agaric":"The red cap with white spots, nearly always near birch.",
   "Shaggy Inkcap":"A white, shaggy column on a verge or lawn. It melts into black ink in a day or two.","Porcelain Fungus":"Shining white caps high on dead beech.","Honey Fungus":"Crowded honey-brown caps at the foot of a tree, which it may be killing.","Amethyst Deceiver":"Small and violet among the fallen leaves, fading as it dries.",
   "Orange Peel Fungus":"Like peel dropped on bare ground beside a path.","Parrot Waxcap":"Green and slimy when young, turning yellow or pink with age.","Scarlet Waxcap":"Red and waxy in old grass that has never been fertilised.","Candlesnuff Fungus":"Black stalks with white tips, like snuffed candle wicks, on rotting stumps.","Oyster Mushroom":"Grey-brown shelves, one above another, on dead beech."};
-let FCUR=null;function plantCard(f){if(f.on)return fungusCard(f);$('#pcard').classList.remove('fung');FCUR=f;$('#fsel').innerHTML=`<b>${f.v||f.t}</b>${f.fm&&f.fm[0]?`${f.next?'next to flower,':'flowers'} ${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`:''}${PN[f.t]?`<small>${RIM.replaceAll('<br>',' ')}</small>`:''}`;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
+let FCUR=null;function plantCard(f){queueMicrotask(wheelNames);if(f.on)return fungusCard(f);$('#pcard').classList.remove('fung');FCUR=f;$('#fsel').innerHTML=`<b>${f.v||f.t}</b>${f.fm&&f.fm[0]?`${f.next?'next to flower,':'flowers'} ${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`:''}${PN[f.t]?`<small>${RIM.replaceAll('<br>',' ')}</small>`:''}`;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
   if(f.fm&&f.fm[0])rows.push([f.next?'Next to flower':'Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Easiest to find',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual']);rows.push(['',`<span class="soft">${RIM}</span>`])}
   if(PT[f.t]){const t=PT[f.t];rows.push([`Since ${t[4]}`,chgSay(plantChg(t)[0],`in ${t[5]}`)])}
   const o=P[f.t];if(o){let a=0,b=0;for(let i=1;i<o.c.length;i+=2){const v=o.c[i];if((v&1)||(v&2))a++;if(v&4)b++}rows.push(['Squares recorded',`${a.toLocaleString()} before 2000 · ${b.toLocaleString()} in 2000–19, when many more people were looking`])}
@@ -1120,9 +1117,9 @@ function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll
     const b=document.createElement('button');b.className='info';b.textContent='i';b.setAttribute('aria-label','How to read this');head.appendChild(b);
     b.onclick=()=>{const a=$('#about');a.innerHTML='';a.insertAdjacentHTML('beforeend',`<div class="sh">${head.querySelector('h2:not([hidden])').textContent}</div>`);bits.filter(n=>n.dataset.for?1:!n.hidden).filter(n=>!n.dataset.for||noteOn(sec,n.dataset.for)).forEach(n=>{const c=n.cloneNode(true);c.removeAttribute('id');c.classList.remove('ab');c.style.margin='0';a.appendChild(c)});openSheet(a)}});
   // chapter dots
-  const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');
+  const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');import('./seams.js').then(m=>m.seams(secs));
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));crossTo(i);nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
   const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
   document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
@@ -1135,7 +1132,7 @@ function clearMe(){ME=null;try{localStorage.removeItem('sf-me')}catch(e){}$('#me
 function refreshMe(){showGains();
   FL.s=0;showSpring();if(FCUR)plantCard(FCUR);todayLine()}
 function buildMe(){$('#meForm').addEventListener('submit',async ev=>{ev.preventDefault();const inp=$('#meIn'),msg=$('#meForm .msg');await placesReady();const r=findPlace(inp.value);
-    if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a postcode such as ME14 5 or a town';return}
+    if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a bigger town nearby';return}
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, where we have no bird numbers`;return}msg.textContent='';setMe(i,r.what,true)});
   $('#meClr').onclick=clearMe;
   try{const m=JSON.parse(localStorage.getItem('sf-me')||'null');if(m&&cells[m.i]&&DN.cells[m.i])setMe(m.i,m.label,false)}catch(e){}}
@@ -1192,8 +1189,11 @@ function robinIn(){const rb=$('#robin');if(rb.style.visibility!=='hidden')return
   for(let k=0;k<=N;k++){const u=k/N,x=far*(1-u),y=-Math.sin(Math.PI*u)*70-Math.abs(Math.sin(u*Math.PI*5))*16*(1-u)+innerHeight*.22*(1-u)*(1-u);K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(-10+22*u*Math.sin(u*Math.PI*5)).toFixed(1)}deg) scaleX(1)`,offset:u*.96})}
   K[N].transform='translate(0px,0px) rotate(0deg) scaleX(1)';K.push({transform:'translate(0px,0px) rotate(0deg) scaleX(-1)',offset:1});
   im.animate(K,{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)'}).onfinish=()=>{rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}}
+/* paper birds cross the page with the reader, once for each screen */
+let CROSS=null,WAS=0;function crossTo(i){const down=i>WAS,on=!document.documentElement.classList.contains('maps');if(i!==WAS&&on&&CROSS)CROSS(i,down);WAS=i;CROSS||import('./cross.js').then(m=>{CROSS=m.cross})}
+if(window.visualViewport){const v=visualViewport;let was=0;v.addEventListener('resize',()=>{const z=v.scale>1.02;document.documentElement.classList.toggle('zoomed',z);if(was&&!z&&scrollX)scrollTo(0,scrollY);was=z})}
 function robinTo(i){const d=$('#dots').children[i];if(!d)return;const r=d.getBoundingClientRect();const g=$('#guide');const y=r.top+r.height/2-30;
-  if(g._y!==undefined&&Math.abs(g._y-y)>2){const rb=$('#robin');rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}g._y=y;g.style.transform=`translate(${MOB.matches?-2:-14}px,${Math.round(y+(MOB.matches?10:0))}px)`}
+  if(g._y!==undefined&&Math.abs(g._y-y)>2){const rb=$('#robin');rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}g._y=y;g.style.transform=`translate(${MOB.matches?0:-14}px,${Math.round(y+(MOB.matches?3:0))}px)`}
 
 /* ---------- One page per bird (METHODS SP) ---------- */
 let SPX=null;const INK={};
