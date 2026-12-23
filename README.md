@@ -12,6 +12,8 @@ To preview locally: `cd site && python3 -m http.server`.
 
 Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per group, each fetched only when a visitor chooses it. `scripts/pack_new_groups.py` makes them. `site/fungi.json` and `site/tay.json` are also fetched only when chosen. The rivers in `site/tay.json` are OpenStreetMap data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
+`site/starlings.html` is a 3D paper prototype: the UK's Starlings as one flock, 1970 to 2024 (METHODS.md, section MU). Its code is in `site/3d/`, and the main page does not link to it or load it.
+
 Fonts are served from `site/fonts/` rather than Google Fonts.
 
 `vercel.json` also sets the security headers. The content security policy allows only the site's own files, so a new outside image, script, font or data source has to be added there. A local preview does not apply these headers; check a Vercel preview.

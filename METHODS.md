@@ -628,6 +628,31 @@ Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.
 
 **Pictures** (`scripts/ill_fungi.py`): Sowerby, *Coloured Figures of English Fungi* (1797–1815); Hussey, *Illustrations of British Mycology* (1847); Cooke (1862, 1881–91, 1894). Names as printed are kept in `site/ill/_sources.json`. Two old names mislead: Sowerby's *Peziza coccinea* is Orange Peel Fungus, and his *Peziza epidendra* is Scarlet Elfcup. His plate cannot show which of the two elfcups it is.
 
+## MU. The UK's Starlings as one flock (3D prototype, `site/starlings.html`)
+
+A separate page, not linked from the main site yet. **The number of birds is an estimate from surveys. The flock's shape, size in the sky and movement are invented.**
+
+**How many birds.**
+1. Starting count: 1,750,000 breeding pairs in the UK in 2016 (range 1,550,000–1,950,000), from *Population estimates of birds in Great Britain and the United Kingdom* (APEP 4, 2020). Two birds a pair = 3.5 million.
+2. Change to 2024 in the UK breeding population: −85.03% from 1970 and −18.81% from 2019 (Defra *Wild bird populations in the UK and England*, worksheet 3, "All species" rows, Starling); −61.12% from 1995 and −23.05% from 2014 (BBS 2025 trend tables).
+3. Level in each of those years, relative to 2024 = 1 ÷ (1 + change). As in SP.
+4. Between those five years the level moves at a constant yearly rate (a straight line in logs). This also gives the 2016 level that ties step 1 to step 3. The five years are dots on the slider, and the "i" note says that the years between are filled in.
+5. Birds in a year = 3.5 million × level(year) ÷ level(2016). One drawn bird = 1,000, rounded.
+
+| Year | Level (2024 = 1) | Birds | Drawn |
+|---|---|---|---|
+| 1970 | 6.68 | 18.4 million | 18,383 |
+| 1995 | 2.57 | 7.1 million | 7,077 |
+| 2014 | 1.30 | 3.6 million | 3,576 |
+| 2019 | 1.23 | 3.4 million | 3,389 |
+| 2024 | 1 | 2.8 million | 2,752 |
+
+*Checks and caveats.* Totals are shown to two figures with "about". The 2016 range alone puts every total 11% lower or higher; the 85% fall does not depend on it. Our loss since 1970 is about 16 million birds. The BTO's own estimate (press release, 11 May 2023) is 20 million, so the page is not overstating it. The 1970 and 2019 figures come from the Defra series and 1995 and 2014 from the BBS alone, so they are close but not one series. Only breeding adults are counted: no young birds, and none of the visitors from northern Europe who fill winter roosts. England alone fell further (−90%).
+
+**What the drawing does.** Each bird has a fixed random rank. A bird is in the flock while its rank is within that year's number, and drifts out and fades as the number passes it, so a few birds on the edge of leaving are part-size. The survivors draw closer together (flock width × level^0.22), a drawing choice so that it still reads as a flock. "Show the lost" keeps the missing birds as cream paper, so dark plus cream is always the 1970 number.
+
+**Pictures and code.** The pair on the branch is Naumann's Starling plate (Internet Archive item Naumann4Naum, image 23; public domain), cut out with `scripts/cut_starling.py`. `site/3d/paper.js` is a small kit for torn-paper scenes, kept apart so other scenes can use it. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`. The main site loads none of these files.
+
 ---
 
 ## How to rerun everything
