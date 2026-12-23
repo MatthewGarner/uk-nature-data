@@ -239,6 +239,8 @@ yet", not as "no change".
 
 ## D. Birds per 10 km square (stipple map and tally)
 
+*December 2026: this map and tally are no longer on the site. AR took their place, and says why. The figures are still used, one bird at a time, in "a year of one bird" (FL) and on the bird pages (SP).*
+
 **Input.** BBS-D: modelled individuals per 1 km square, 2007–09, 49 species. Per the dataset
 metadata the units are *individuals* (not pairs), detection-corrected, and may be summed over
 regions.
@@ -344,6 +346,8 @@ These feed the nine prototypes only. Nothing here is yet used on the main site.
 
 ## C. The dawn chorus of a square (main site)
 
+*December 2026: replaced by the chorus in AR.*
+
 Same inputs as sketch 1 (section S). For the chosen square and atlas period, every species with a breeding record (M2 table) and a recording is a voice. Volume = 0.15 + √(BBS 2007–09 density per km²)/10, capped at 1; species with no density model get 0.18. Up to 14 voices play: all species that bred in only one of the two periods (up to 8, coloured green for "only 2008–11" and red for "only 1968–72"), then the loudest of the rest. The density is from 2007–09 in both periods, because there are no counts for 1968–72, so the "1968–72" chorus has today's loudness balance and differs only in who is singing. Each voice repeats a 6–11 s stretch of its clip with random gaps; this is a listening aid, not a recorded soundscape.
 
 ## FL. A year of one bird over Britain (main site)
@@ -425,7 +429,7 @@ No new data. These reuse figures already described above, for one 10 km square.
 
 - **Your square.** A postcode or town is matched to a square with the same lookup as "Find your square" (GeoNames, section on places), then moved to the nearest square with a bird-number model if needed (within 20 km). It is kept only in the reader's browser (localStorage). Each card then says whether the bird bred or the plant was recorded in that square, using the atlas masks (sections on atlases). The arrival day for the square is the median of 2014–2025 arrival days for the square's latitude band (section on arrivals), not a day measured in the square itself.
 - **Today's line (the Robin).** "Here" lists species whose typical weekly share this week is above 0.55 of their own peak (bird year rings). "Left N weeks ago" uses the typical departure week; it is only shown within 20 weeks. "Due in about N weeks" is the next typical GB arrival date among the eight arrival species.
-- **Postcard.** Birds per km² about 2024 are the same values as the tally (M8). "Bred here in 1968–72, gone by 2008–11" and "New since then" list every species in the atlas data with that pattern in the square, including introduced and escaped birds, which is why a few odd names such as Harris's Hawk appear.
+- **Postcard.** *(December 2026: the postcard is now a picture of what AR shows.)* Birds per km² about 2024 are the same values as the tally (M8). "Bred here in 1968–72, gone by 2008–11" and "New since then" list every species in the atlas data with that pattern in the square, including introduced and escaped birds, which is why a few odd names such as Harris's Hawk appear.
 - **Ink that draws itself.** Drawing order only; nothing about the figures changes.
 
 ## K1. Comebacks (v14)
@@ -557,7 +561,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. They sit under "any species". Comebacks (K1, K2) is no longer a screen of its own: it sits beside them under "six that came back", and the River Tay beavers' button opens there. That leaves six screens. Its file is fetched only when it is opened.
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
-- "Want to help?" (HE) is the last screen, which makes seven: the wood, a year of one bird, risers and fallers, wild flowers, how early spring came, birds in each square, and this one.
+- "Want to help?" (HE) is the last screen, which makes seven: the wood, a year of one bird, risers and fallers, wild flowers, how early spring came, the birds around you (AR, in place of birds in each square), and this one.
 
 ## CP. Copy and labels (v19)
 
@@ -715,6 +719,44 @@ The last screen: a paper garden with four things to tap (one creature, home, joi
 - **Links to it.** `#help` opens the site on this screen, and `#help=curlew` on one creature. The risers and fallers (MU) and the six that came back (K1) each open their own creature here.
 - **If it fails to load**, links to the Wildlife Trusts and the RSPB stay in its place.
 
+## AR. The birds around you (`site/around/`)
+
+The screen that took the place of "How many birds live in each square" (D, M8, C). A reader drags a ring or types a town, and sees every bird that a spring survey walk near there would meet, one drawing for each. **The numbers come from survey counts. The colours, brush marks and places of the groups are drawing.**
+
+**Why the old one was replaced.** The BTO bird numbers model (D) is good for comparing places for one bird. It should not be used to compare one bird with another in a place, which the old tally, its "birds in every square km" total and the loudness of the dawn chorus all did. Near Maidstone it puts Whitethroats above Blackbirds, where survey walks meet about 2 against 13. The old "about 2024" view also moved whole countries by one trend each, so no local change could show.
+
+**Input.** *The Breeding Bird Survey of the United Kingdom*, 1994–2024 (BTO/JNCC/RSPB, doi 10.5281/zenodo.18598453, CC BY-NC): every count on every survey of 1 km squares drawn at random, walked early on two spring mornings along two 1 km lines. Also the BTO model (D) for the finer pattern of each bird.
+
+**Steps.**
+1. `prep.py`. Birds of one kind are added up over all distances and sections of a visit, and the higher of the two visits is kept, as the BTO does. A square walked that year with none seen is a nought. Extra upland and woodland squares, and squares next to others, are left out because they were not part of the random draw.
+2. `fit.py`. Two periods: "the 1990s" is 1994–98, and "now" is 2019 and 2021–24 (hardly anyone could walk in spring 2020). 2,370 and 4,411 squares.
+3. For each bird, the model's 2007–09 pattern *q* gives the shape. A little (3% of the bird's average) is added everywhere so that no place is ruled out.
+4. Near each 10 km square, birds counted ÷ (walks × *q*) gives how far to stretch the pattern up or down. Squares are weighted by distance with a bell curve (standard deviation 30 km), widened to 40, 55, 75, 100 or 140 km until both periods have the weight of 60 walks. 30 km is enough for 64% of places. Half a walk at the bird's overall rate is added, to steady places with few walks.
+5. Birds met = *q* × that stretch. This is "birds met on a walk", not birds living there. Shy and quiet birds are met less often than they should be.
+6. `pack.py` keeps each figure as one byte, on a square root scale up to the bird's highest.
+
+**What is drawn.**
+- *The crowd.* One drawing for each bird met, rounded to whole birds. Pale shapes make up the difference where more were met in 1994–98. A bird that rises has no pale shapes. The total in the sentence adds the unrounded figures and is rounded to the nearest 10. Drawn sizes follow real sizes, pulled closer together. Birds keep one size wherever the ring goes, except in the fullest tenth of places, where all shrink a little to fit.
+- *The painted map.* One brush mark stands for about 18 birds met. Neighbouring marks lean to one colour so that the paint flows, but each mark is ranked against those within about 20 km, so every small area keeps its true mix.
+- *One bird's map.* Solid paint is now, and pale paint is what has gone since 1994–98. An average square has 5 marks in the bird's better period, and the fullest stop at 24.
+- *The ring* rests on one of the 1,100 biggest towns if there is one within about 40 km when let go. The list has 4,302 towns (GeoNames, P). The page does not ask for the reader's location. If the reader gave a place on an earlier screen, it starts there; otherwise at Maidstone.
+- *The dawn chorus.* Up to 12 of the birds met most, from the 29 of these with a recording. Loudness = 0.1 + 0.4 × √(birds met ÷ 30).
+
+**Fixed parameters.** 30–140 km, 60 walks, 3%, half a walk.
+
+**Check.** `fit.py … test` splits the squares into ten parts and predicts each part from the other nine. Share of the variation (deviance) explained, for the middle bird of the 49:
+
+| Period | A plain local average | This method | Better for |
+|---|---|---|---|
+| 1994–98 | 0.170 | 0.217 | 43 of 49 birds |
+| 2019–24 | 0.169 | 0.217 | 48 of 49 birds |
+
+One walk varies a great deal from the next, so no method explains most of it. The figures are right for an area, not for one field.
+
+**Caveats.** 49 common birds, those in the BTO model. Gulls, geese, Pheasant and town pigeons are not included, so the true total is higher. Northern Ireland is not covered. The Highlands and islands have the fewest walks, so figures there borrow from up to 140 km around. The pattern *q* is from 2007–09 for both periods, so a change inside a 30 km area is not shown.
+
+**Pictures.** `cut.py` cuts 23 birds from Lilford's plates; the rest are smaller copies of pictures already on the site. Sources are in `site/around/sources.json`. The Carrion Crow and Jackdaw had the brown taken out of the old ink, and the Crow's head is lifted by turning it 24 degrees. Coastline: Natural Earth 1:10m (public domain).
+
 ## How to rerun everything
 
 ```
@@ -743,6 +785,10 @@ python3 -I scripts/geo.py RAW/geo SITE                  # postcode sectors, dist
 python3 -I scripts/ods_json.py RAW/gov/Wild_bird_populations_in_the_UK_and_England.ods RAW/gov/wild_birds_2025.json
 python3 -I scripts/species_page.py RAW/gov/wild_birds_2025.json SITE   # long-run trends + song ink for the bird pages (SP)
 python3 -I scripts/cut_returned.py             # the four extra pictures in the ending (HE)
+python3 -I scripts/around/prep.py RAW WORK       # Breeding Bird Survey counts, one per square, year and bird (AR)
+python3 -I scripts/around/fit.py WORK SITE       # birds met on a walk; add "test" for the check
+python3 scripts/around/cut.py WORK               # birds from Lilford's plates; look before copying
+python3 -I scripts/around/pack.py WORK SITE
 node scripts/dated.js                          # dated lines that have run out, and facts due another look (HE)
 ```
 Random seeds are fixed (42 for M3/M6, 7 for E), so reruns give identical numbers.

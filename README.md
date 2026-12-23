@@ -14,6 +14,8 @@ Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per gro
 
 The main page opens with a 3D paper wood to walk through for a year, starting today (METHODS section WD) and has eleven paper scenes of wildlife that is rising or falling (section MU). Both live in `site/3d/` and are mounted into `index.html`; `site/wood.html` and `site/flocks.html` show each one alone.
 
+"The birds around you" (METHODS section AR) lives in `site/around/` and loads, about 0.7 MB, when a reader is about a screen away. `scripts/around/` makes its files.
+
 Fonts are served from `site/fonts/` rather than Google Fonts.
 
 `vercel.json` also sets the security headers. The content security policy allows only the site's own files, so a new outside image, script, font or data source has to be added there. A local preview does not apply these headers; check a Vercel preview.
