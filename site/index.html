@@ -41,7 +41,7 @@ canvas{display:block;max-width:100%}
 .card:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
 .card .nm{font-family:var(--f-display);font-size:19px;line-height:1.1}
 .card .ct{font-family:var(--f-hand);font-size:21px;color:var(--ink-soft)}
-.card canvas{width:120px;height:222px} .card canvas.slope{height:86px;margin-top:4px}
+.card canvas{width:120px;height:222px}
 .vig{width:92px;height:92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--paper-2);border:1.5px solid var(--ink);margin-bottom:-18px;position:relative;z-index:1}
 .vig img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.25) contrast(1.05)}
 .vig .ini{font-family:var(--f-display);font-style:italic;font-size:30px;color:var(--ink-soft)}
@@ -63,6 +63,9 @@ canvas{display:block;max-width:100%}
 .play{font-size:22px!important;padding:3px 16px!important}
 .flock{grid-template-columns:minmax(0,1fr) minmax(0,300px)} @media (max-width:760px){.flock{grid-template-columns:1fr}} #flock{width:100%}
 input[type=range]{width:100%;accent-color:#2a2119}
+.card.picked .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.flist{display:grid;gap:0}.flist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--rule);font-family:var(--f-display);font-size:19px}.flist button span{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft);white-space:nowrap}.flist button:focus-visible{outline:2px dashed var(--ink)}
+#about .find input{width:100%;box-sizing:border-box;min-height:44px}
 .card .pc{font-family:var(--f-display);font-size:24px;line-height:1}
 .card .pc.up{color:var(--gain)} .card .pc.down{color:var(--loss)}
 .card .now{font-size:18px} .card .now b{font-weight:400} .card .now b.up{color:var(--gain)} .card .now b.down{color:var(--loss)}
@@ -230,6 +233,7 @@ header{grid-column:1/-1}
   section[aria-label="Bird numbers per square"] .ctrl{flex-wrap:wrap}section[aria-label="Bird numbers per square"] .ctrl .pick{flex:1 0 100%}
   .ctrl .pick{flex-wrap:nowrap}.ctrl .pick .pk{flex:1 1 auto}.pick .spgo{white-space:nowrap;flex:0 0 auto}
   .fhero .ctrl{flex-wrap:wrap}.fhero .ctrl .pick{flex:1 0 100%}.fhero .fh-map{min-height:200px}
+  .gains .ctrl{flex-wrap:wrap}.gains .ctrl .pick{flex:1 0 100%}.gains.solo .ctrl{flex-wrap:nowrap}.gains.solo .ctrl .pick{flex:1 1 0}.gains .plate>.card{zoom:.95}#gdir{gap:5px}#gdir button,#gfind{font-size:18px;padding:4px 10px;min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center}#gfind{margin-left:auto}
   #ghint .mk{white-space:normal}#ghint .mk span{white-space:nowrap}.gains .vig{width:72px;height:72px}
   #dwhen button,.ptabs button{font-size:18px;padding:4px 9px}#dwhen+.ptabs{margin-left:auto}
   section[aria-label="Early and late springs"] .ctrl{flex-wrap:wrap}section[aria-label="Early and late springs"] .ctrl .pick{flex:1 0 100%}
@@ -243,7 +247,7 @@ header{grid-column:1/-1}
     .hint{font-size:16px}
     section,footer{padding-top:calc(env(safe-area-inset-top,0px) + 10px);gap:8px}
     .fill{min-height:240px}.fhero .fh-map{min-height:170px}.dens{min-height:220px}
-    .gains .plate>.card{zoom:.78}section[aria-label="Early and late springs"] .fig:not(.fill){display:none}section[aria-label="Early and late springs"] #shint{display:none}
+    .gains .plate>.card{zoom:.66}section[aria-label="Early and late springs"] .fig:not(.fill){display:none}section[aria-label="Early and late springs"] #shint{display:none}
   }
 }
 
@@ -341,7 +345,6 @@ footer details p{margin:8px 0 0}
   #pcard>canvas{grid-column:1;grid-row:4/7}
   #pcard>.plate-img{grid-column:2;grid-row:4;width:min(110px,13vh);justify-self:center}
   #pcard>.hand{grid-column:2;grid-row:5;align-self:end}
-  #pcard>.slope{grid-column:2;grid-row:6}
   .spcard h3{font-size:30px}
   /* arrivals */
   #akey{font-size:19px}
@@ -433,10 +436,11 @@ footer details p{margin:8px 0 0}
 
 <section aria-label="Gains and losses" class="gains">
   <div class="plate-h"><h2>Species that gained and lost ground</h2></div>
-  <div class="cap" data-for="birds">Birds: the big figure is the change in the number of 10 km squares in Britain where the bird was found breeding, between two national bird atlases (BTO, BirdWatch Ireland and SOC; Gillings et al. 2019). It measures how widespread a bird is, not how many there are. Only birds that bred in at least 100 squares in one of the two atlases are ranked. The latest atlas is the most recent full map; the next one is still years away. So each card also gives how the bird's numbers changed from 2014 to 2024 in the UK Breeding Bird Survey (BTO/JNCC/RSPB, published April 2026), with “not clear” where the 95% range includes no change. The two can disagree: the Corn Bunting bred in 56% fewer squares by 2008–11, yet its numbers rose 48% from 2014 to 2024. Tap a bird to open its page.</div>
-  <div class="cap" data-for="plants">Wild plants: eleven chosen to show clear change, not a ranking. The two dot grids say, of every 100 squares with surroundings that suit the plant, how many it is found in, 1949 and 2019 (BSBI Plant Atlas estimate, corrected for how hard botanists looked). The maps are raw records, and botanists looked much harder after 2000, so trust the grids over the maps: brown, recorded before 2000 and in 2000–19 · green, only 2000–19 · pale red, recorded in 1930–69 and not found again · black dots, seen 2020–26. Tap a plant for its figures.</div>
+  <div class="cap" data-for="known">Well known: familiar species, chosen because most people know them, whatever has happened to them. For birds here the big figure is the change in how many breed in the UK, from the year shown to 2024 (Defra, BTO, RSPB and JNCC index). Many common birds live nearly everywhere, so their maps barely change even when their numbers fall.</div>
+  <div class="cap" data-for="birds">Gained and lost, birds: the big figure is the change in the number of 10 km squares in Britain where the bird was found breeding, between two national bird atlases (BTO, BirdWatch Ireland and SOC; Gillings et al. 2019). It measures how widespread a bird is, not how many there are. Only birds that bred in at least 100 squares in one of the two atlases are ranked. The latest atlas is the most recent full map; the next one is still years away. So each card also gives how the bird's numbers changed from 2014 to 2024 in the UK Breeding Bird Survey (BTO/JNCC/RSPB, published April 2026), with “not clear” where the 95% range includes no change. The two can disagree: the Corn Bunting bred in 56% fewer squares by 2008–11, yet its numbers rose 48% from 2014 to 2024. Tap a bird to open its page.</div>
+  <div class="cap" data-for="plants">Wild plants: the big figure is how much more or less often the plant is found than in 1949. ×13 means 13 times as often; −97% means it has all but gone. It is the BSBI Plant Atlas estimate for 1949 to 2019, corrected because botanists look much harder now than they used to. The maps are the raw records without that correction, so trust the figure over the map: brown, recorded before 2000 and in 2000–19 · green, only 2000–19 · pale red, recorded in 1930–69 and not found again · black dots, seen 2020–26. Tap a plant for more.</div>
   <div class="cap" data-for="winter">Summer birds that now stay the winter: 10 km squares where each was found in winter, 1981–84 and 2007–11. Brown, both times · green, new · red, not found in 2007–11 · black dots, squares with winter sightings 2020/21–2025/26 (eBird, Birda, iNaturalist, Observation.org; at least two records), a looser measure than the atlas survey.</div>
-  <div class="ctrl"><div class="pick" id="gsub"></div><div class="periods" id="gdir" role="group" aria-label="Gained or lost"><button data-d="up" aria-pressed="true">gained</button><button data-d="down" aria-pressed="false">lost</button></div></div>
+  <div class="ctrl"><div class="pick" id="gsub"></div><div class="periods" id="gdir" role="group" aria-label="Gained or lost"><button data-d="known" aria-pressed="true">well known</button><button data-d="up" aria-pressed="false">gained</button><button data-d="down" aria-pressed="false">lost</button></div><button class="pill" id="gfind" type="button">find one…</button></div>
   <p class="hint" id="ghint"></p>
   <div class="plate" id="gplate"></div>
 </section>
@@ -660,23 +664,24 @@ function buildPlate(){const names=["Red Kite","Cetti's Warbler","Little Egret","
     b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);
     b.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="ct">${o.a.toLocaleString()} → ${o.b.toLocaleString()}</span>`);
     b.onclick=()=>{watchSel(n);$('#watch').scrollIntoView({behavior:'smooth',block:'center'})};pl.appendChild(b);mini(cv,o,'bird')})}
-function plantCardMini(o){const b=document.createElement('button');b.className='card';b.appendChild(vignette(o.v));const cv=document.createElement('canvas');b.appendChild(cv);
-  b.insertAdjacentHTML('beforeend',`<span class="nm">${o.v}</span>`);const t=PT[o.s];b.setAttribute('aria-label',`${o.v}: found in ${Math.round(t[0]*100)} of 100 suitable squares in ${t[4]}, ${Math.round(t[1]*100)} in ${t[5]}, corrected for recording effort`);
-  const sl=document.createElement('canvas');sl.className='slope';b.appendChild(sl);slope(sl,t);b.insertAdjacentHTML('beforeend','<span class="ct now">of 100 suitable squares</span>');
+/* how much more or less often a plant is found, first to last year of its corrected trend (METHODS M7) */
+function chg(a,b,small){if(small)return ['little change',''];if(!a)return ['new','up'];if(!b)return ['gone','down'];const r=b/a;return r<.01?['almost gone','down']:r>=2?['×'+(r>=9.95?Math.round(r):r.toFixed(1).replace(/\.0$/,'')),'up']:[(r>=1?'+':'−')+Math.abs(Math.round((r-1)*100))+'%',r>=1?'up':'down']}
+const plantChg=t=>chg(t[0],Math.max(.001,t[1]),Math.abs(t[1]-t[0])<=.03);
+const plantWhen=t=>`how often it is found, ${t[4]} → ${t[5]}`;
+function plantCardMini(o){const b=document.createElement('button');b.className='card';b.appendChild(vignette(o.v));const cv=document.createElement('canvas');b.appendChild(cv);const t=PT[o.s],[g,cl]=plantChg(t);
+  b.insertAdjacentHTML('beforeend',`<span class="nm">${o.v}</span><span class="pc ${cl}">${g}</span><span class="ct">${plantWhen(t)}</span>`);b.setAttribute('aria-label',`${o.v}: ${g}, ${plantWhen(t)}. More about this plant`);
   const mx=mini(cv,o,'plant');if(RC[o.s]){drawRecent(mx,120/COLS,RC[o.s]);meRing(mx,120/COLS,0,0)}b.onclick=()=>plantSheet(o);return b}
-/* a plant's own details, in the same drawer as the "how to read" notes */
-function plantSheet(o){const a=$('#about');a.innerHTML='';const t=PT[o.s];const pi=plateImg(o.v);pi.style.width='132px';const card=document.createElement('div');card.className='spcard';a.appendChild(card);card.appendChild(pi);
-  const rec=[0,0];for(let i=1;i<o.c.length;i+=2){if(o.c[i]&3)rec[0]++;if(o.c[i]&4)rec[1]++}
-  const rows=[['Of 100 squares that suit it',`${Math.round(t[0]*100)} in ${t[4]} → ${Math.round(t[1]*100)} in ${t[5]}`],['Squares recorded',`${rec[0].toLocaleString()} before 2000 · ${rec[1].toLocaleString()} in 2000–19`]];
+/* details for a species without a page of its own, in the same drawer as the "how to read" notes */
+function speciesSheet(name,latin,rows,o,mode){const a=$('#about');a.innerHTML='';const card=document.createElement('div');card.className='spcard';a.appendChild(card);const pi=plateImg(name);pi.style.width='132px';card.appendChild(pi);
+  card.insertAdjacentHTML('beforeend',`<h3>${name}</h3>${latin?`<div class="lat">${latin}</div>`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);const cv=document.createElement('canvas');cv._noink=true;card.appendChild(cv);mini(cv,o,mode);openSheet(a)}
+function plantSheet(o){const t=PT[o.s],rec=[0,0];for(let i=1;i<o.c.length;i+=2){if(o.c[i]&3)rec[0]++;if(o.c[i]&4)rec[1]++}
+  const rows=[[`${t[4]} → ${t[5]}`,plantChg(t)[0]+' in how often it is found'],['Squares recorded',`${rec[0].toLocaleString()} before 2000 · ${rec[1].toLocaleString()} in 2000–19, with much more looking`]];
   if(RC[o.s])rows.push(['Seen 2020–26',`${RC[o.s].length.toLocaleString()} squares`]);
   if(ME){const v=maskMap(o).get(ME.i)||0;rows.push(['Your square',v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there'])}
-  card.insertAdjacentHTML('beforeend',`<h3>${o.v}</h3><div class="lat">${o.s}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);openSheet(a)}
-function slope(cv,t){const w=120,h=86;const x=setup(cv,w,h);const g=4.6,r=1.45;
-  [[0,t[0],t[4]],[1,t[1],t[5]]].forEach(([k,f,y])=>{const n=Math.min(100,Math.round(f*100));const ox=k?66:6,oy=4;
-    for(let d=0;d<100;d++){const cx=ox+(d%10)*g+2,cy=oy+Math.floor(d/10)*g+2;x.beginPath();x.arc(cx,cy,d<n?r:r*.8,0,7);
-      if(d<n){x.fillStyle=k?(t[1]>t[0]+.03?C.gain:t[1]<t[0]-.03?C.loss:C.ink):C.ink;x.fill()}else{x.strokeStyle='rgba(42,33,25,.3)';x.lineWidth=.6;x.stroke()}}
-    x.textAlign='center';x.fillStyle=C.ink;x.font=`17px ${getComputedStyle(document.body).getPropertyValue('--f-display')}`;x.fillText(String(n),ox+23,oy+64);x.fillStyle=C.soft;x.font=`14px ${hand()}`;x.fillText(String(y),ox+23,oy+80)});
-  x.fillStyle=C.soft;x.font=`16px ${hand()}`;x.fillText('→',60,28)}
+  speciesSheet(o.v,o.s,rows,o,'plant')}
+function birdSheet(n,o,a,b){const t=BN[n]&&BN[n]['14'];const rows=[['Bred in',`${a.toLocaleString()} squares in 1968–72 → ${b.toLocaleString()} in 2008–11`],['Numbers 2014–24',t?`${t[0]>0?'+':''}${t[0]}%${t[1]>0||t[2]<0?'':' (not clear)'}`:'too scarce for the yearly count']];
+  if(ME){const v=maskMap(o).get(ME.i)||0;rows.push(['Your square',v&2?(v&1?'bred there in both atlases':'new there since 1968–72'):v&1?'gone from there since 1968–72':'not breeding there'])}
+  speciesSheet(n,'',rows,o,'bird')}
 
 /* ---------- One range, three atlases ---------- */
 const PER=[{k:1,l:'1968–72'},{k:16,l:'1988–91'},{k:2,l:'2008–11'}];
@@ -950,11 +955,11 @@ function monthsOver(v,th){const per=MONTHS.map((_,m)=>{const ws=v.filter((_,w)=>
   return st===en?MONTHS[st]:`${MONTHS[st]} to ${MONTHS[en]}`}
 let FCUR=null;function plantCard(f){FCUR=f;$('#fsel').textContent=`${f.v||f.t}${f.fm&&f.fm[0]?` · flowers ${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`:''}`;const box=$('#pcard');box.innerHTML='';const n=f.v||f.t;box.appendChild(plateImg(n));const rows=[];
   if(f.fm&&f.fm[0])rows.push(['Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Most often found',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual'])}
+  if(PT[f.t]){const t=PT[f.t];rows.push(['How often found',`${plantChg(t)[0]}, ${t[4]} → ${t[5]}`])}
   const o=P[f.t];if(o){let a=0,b=0;for(let i=1;i<o.c.length;i+=2){const v=o.c[i];if((v&1)||(v&2))a++;if(v&4)b++}rows.push(['Squares recorded',`${a.toLocaleString()} before 2000 · ${b.toLocaleString()} in 2000–19`])}
   if(ME&&o){const v=maskMap(o).get(ME.i)||0;const seen=RC[f.t]&&RC[f.t].includes(ME.i);rows.push(['Your square',(v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there')+(seen?' · seen there 2020–26':'')])}
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${f.t}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
-  if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant')}
-  if(PT[f.t]){const sl=document.createElement('canvas');sl.className='slope';box.insertAdjacentHTML('beforeend','<div class="hand" style="font-size:17px">of 100 squares that suit it, found in:</div>');box.appendChild(sl);slope(sl,PT[f.t])}}
+  if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant')}}
 function buildCards(){  const wk=Math.min(52,Math.floor((new Date()-new Date(new Date().getFullYear(),0,1))/6048e5)+1);
   const best=FLW.slice().sort((a,b)=>b.p[Math.min(52,wk)-1]-a.p[Math.min(52,wk)-1])[0];FC.sel=best.t;FC.hi=best.t;drawClock();plantCard(best)}
 
@@ -962,31 +967,44 @@ function buildCards(){  const wk=Math.min(52,Math.floor((new Date()-new Date(new
 const INTRO=new Set(['Ruddy Duck','Egyptian Goose','Mandarin Duck','Black Swan','Indian Peafowl','Canada Goose','Red-legged Partridge','Pheasant','Golden Pheasant',"Lady Amherst's Pheasant",'Ring-necked Parakeet','Rose-ringed Parakeet','Little Owl','Wood Duck','Muscovy Duck','Feral Pigeon',"Reeves's Pheasant",'Bar-headed Goose','Snow Goose','Swan Goose','Greylag Goose','Barnacle Goose']);
 function sq(o){let a=0,b=0;const c=o.c;for(let i=1;i<c.length;i+=2){if(c[i]&1)a++;if(c[i]&2)b++}return [a,b]}
 function bbsLine(n){const t=BN&&BN[n]&&BN[n]['14'];if(!t)return '<span class="ct now">too scarce for the yearly count</span>';const sig=t[1]>0||(t[2]!=null&&t[2]<0);return `<span class="ct now">population 2014–24: <b class="${t[0]>=0?'up':'down'}">${t[0]>0?'+':''}${t[0]}%</b>${sig?'':' (not clear)'}</span>`}
-function changeCard(n,o,a,b){const k=slugOf(n);const el=document.createElement(k?'button':'div');el.className='card';if(!k)el.style.cursor='default';
+function changeCard(n,o,a,b,known){const k=slugOf(n),lt=known&&k&&SPX&&SPX[k]&&SPX[k].lt;const el=document.createElement('button');el.className='card';
   el.appendChild(vignette(n));const cv=document.createElement('canvas');el.appendChild(cv);
-  const pc=!a?'new':(b>=2*a?'×'+(b/a).toFixed(b>=10*a?0:1):(b>=a?'+':'−')+Math.abs(Math.round((b-a)/a*100))+'%');
-  el.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="pc ${b>=a?'up':'down'}">${pc}</span><span class="ct">${a.toLocaleString()} → ${b.toLocaleString()} squares</span>${bbsLine(n)}`);
-  if(k){el.setAttribute('aria-label',`${n}: ${a} to ${b} breeding squares. About this bird`);el.onclick=()=>openSpecies(k)}
+  const [pc,cl]=lt?chg(1,1+lt[2]/100,Math.abs(lt[2])<5):chg(a,b,a===b);const big=lt?`in number since ${lt[0]}`:'';
+  el.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="pc ${cl}">${pc}</span>${lt?`<span class="ct">${big}</span>`:`<span class="ct">${a.toLocaleString()} → ${b.toLocaleString()} squares</span>${bbsLine(n)}`}`);
+  el.setAttribute('aria-label',`${n}: ${pc} ${big}; ${a} to ${b} breeding squares. About this bird`);el.onclick=()=>k?openSpecies(k):birdSheet(n,o,a,b);
   mini(cv,o,'bird');return el}
-const PLUP=['Allium triquetrum','Acer platanoides','Cochlearia danica','Anacamptis pyramidalis','Tilia cordata','Taxus baccata'],PLDN=['Lolium temulentum','Ranunculus arvensis','Scandix pecten-veneris','Marrubium vulgare','Scleranthus annuus'];
+/* plants we hold data for but have no picture of: they can be looked up, but are not ranked */
+const NOPIC=new Set(["American Willowherb", "Butterfly-bush", "Cherry Laurel", "Fox-and-cubs", "Himalayan Balsam", "Japanese Knotweed", "Mexican Fleabane", "New Zealand Pigmyweed", "Oxford Ragwort", "Red Valerian", "Rhododendron", "Sitka Spruce", "Spanish & Hybrid Bluebells", "Wild Service-tree"]);
+/* familiar species, whatever happened to them; the other two views are rankings */
+const KNOWN={birds:['Robin','Starling','Goldfinch','House Sparrow','Blue Tit','Swallow','Wren','Song Thrush','Woodpigeon','Cuckoo','Blackbird','Skylark'],plants:['Bluebell','Common Poppy','Bee Orchid','Primrose','Pedunculate Oak','Cornflower','Yew','Beech']};
 /* One screen, one question (who gained and lost ground?); the subject is a choice within it. A new subject is one more entry here. */
-const GL={sub:'mix',dir:'up',rank:null};
+const GL={sub:'mix',dir:'known',rank:null,picks:[]};
 const GKEY=(a,b,c)=>`<span class="mk"><span><i class="s"></i>${a}</span> <span><i class="g"></i>${b}</span> <span><i class="l"></i>${c}</span></span>`;
+const birdCards=d=>d==='known'?KNOWN.birds.map(n=>GL.all.find(r=>r.n===n)).map(r=>()=>changeCard(r.n,r.o,r.a,r.b,true)):GL.rank[d].map(r=>()=>changeCard(r.n,r.o,r.a,r.b));
+const plantCards=d=>GL.plants[d].map(o=>()=>plantCardMini(o));
+const WHY={known:()=>'familiar species, whatever happened to them',up:s=>s==='plants'?`biggest rises of ${GL.nP} pictured plants`:`the 10 birds that spread most, of ${GL.nB}`,down:s=>s==='plants'?`biggest falls of ${GL.nP} pictured plants`:`the 10 birds that shrank most, of ${GL.nB}`};
 const GSUB={
-  mix:{l:'Birds and plants',both:true,cards:d=>{const b=GL.rank[d].slice(0,5).map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),p=(d==='up'?PLUP:PLDN).slice(0,5).map(s=>()=>plantCardMini(P[s]));return b.flatMap((f,i)=>[f,p[i]])},
-    hint:()=>'birds 1968–72 → 2008–11 · plants 1949 → 2019 · '+GKEY('before and since','new','gone')},
-  birds:{l:'Birds',both:true,cards:d=>GL.rank[d].map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),hint:d=>(d==='up'?'spread the most':'lost the most')+' · breeding squares, 1968–72 → 2008–11 · '+GKEY('both','new','gone')},
-  plants:{l:'Wild plants',both:true,cards:d=>(d==='up'?PLUP:PLDN).map(s=>()=>plantCardMini(P[s])),hint:()=>'1949 → 2019 · map: '+GKEY('before and since 2000','only since','1930–69 only')+' · <b>●</b> seen 2020–26'},
-  intro:{l:'Introduced birds',cards:()=>GL.rank.intro.map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),hint:()=>'introduced or feral birds that spread · breeding squares, 1968–72 → 2008–11 · '+GKEY('both','new','gone')},
+  mix:{l:'Birds and plants',views:true,cards:d=>{const b=birdCards(d).slice(0,8),p=plantCards(d).slice(0,8);return b.flatMap((f,i)=>p[i]?[f,p[i]]:[f])},
+    hint:d=>(d==='known'?WHY.known():d==='up'?'the biggest rises among birds and plants':'the biggest falls among birds and plants')+' · '+GKEY('before and since','new','gone')},
+  birds:{l:'Birds',views:true,cards:birdCards,hint:d=>WHY[d]('birds')+(d==='known'?' · map: ':' · squares bred in, ')+'1968–72 → 2008–11 · '+GKEY('both','new','gone')},
+  plants:{l:'Wild plants',views:true,cards:plantCards,hint:d=>WHY[d]('plants')+' · '+GKEY('before and since 2000','only since','1930–69 only')+' · <b>●</b> seen 2020–26'},
+  intro:{l:'Introduced birds',cards:()=>GL.rank.intro.map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),hint:()=>'the 5 introduced or feral birds that spread most · breeding squares, 1968–72 → 2008–11 · '+GKEY('both','new','gone')},
   winter:{l:'Summer birds now wintering',cards:()=>['Stonechat','Firecrest','Chiffchaff','Blackcap'].map(n=>()=>winterCard(n)),hint:()=>'winter squares, 1981–84 → 2007–11 · '+GKEY('both','new','gone')+' · <b>●</b> seen 2020–26'}};
-function showGains(){const g=GSUB[GL.sub],d=g.both?GL.dir:'up';const pl=$('#gplate');pl.innerHTML='';g.cards(d).forEach(f=>pl.appendChild(f()));pl.scrollLeft=0;$('#ghint').innerHTML=g.hint(d);
-  $('#gdir').hidden=!g.both;$('#gdir').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===GL.dir)))}
-function buildChanges(){const rows=Object.values(B).map(o=>{const [a,b]=sq(o);return {n:o.s,o,a,b,r:Math.log((b+10)/(a+10))}}).filter(r=>Math.max(r.a,r.b)>=100);
-  const nat=rows.filter(r=>!INTRO.has(r.n)).sort((p,q)=>q.r-p.r);
+function showGains(){const g=GSUB[GL.sub],d=g.views?GL.dir:'up';const pl=$('#gplate');pl.innerHTML='';const picked=GL.picks.map(f=>()=>{const c=f();c.classList.add('picked');return c});[...picked,...g.cards(d)].forEach(f=>pl.appendChild(f()));pl.scrollLeft=0;$('#ghint').innerHTML=g.hint(d);
+  $('#gdir').hidden=!g.views;$('.gains').classList.toggle('solo',!g.views);$('#gdir').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===GL.dir)))}
+/* any species we hold can be looked up; its card goes to the front of the row */
+function findSpecies(){const a=$('#about');a.innerHTML='<div class="sh">Find a bird or plant</div><div class="find"><input type="search" placeholder="start typing a name" autocomplete="off" aria-label="Name of a bird or plant"></div><div class="flist"></div>';const inp=a.querySelector('input'),list=a.querySelector('.flist');
+  const all=[...GL.all.filter(r=>Math.max(r.a,r.b)>=10).map(r=>({n:r.n,k:'bird',f:()=>changeCard(r.n,r.o,r.a,r.b,true)})),...GL.allP.map(o=>({n:o.v,k:'plant',f:()=>plantCardMini(o)}))].sort((p,q)=>p.n.localeCompare(q.n));
+  const fill=()=>{const q=inp.value.trim().toLowerCase();const hit=all.filter(s=>s.n.toLowerCase().includes(q));list.innerHTML='';if(!hit.length){list.innerHTML='<p class="hand">Not one we hold yet.</p>';return}
+    hit.forEach(s=>{const b=document.createElement('button');b.type='button';b.innerHTML=`${s.n}<span>${s.k}</span>`;b.onclick=()=>{GL.picks=[s.f];closeSheet();showGains()};list.appendChild(b)})};inp.oninput=fill;fill();openSheet(a);if(!MOB.matches)inp.focus({preventScroll:true})}
+function buildChanges(){GL.all=Object.values(B).map(o=>{const [a,b]=sq(o);return {n:o.s,o,a,b,r:Math.log((b+10)/(a+10))}});const rows=GL.all.filter(r=>Math.max(r.a,r.b)>=100);
+  const nat=rows.filter(r=>!INTRO.has(r.n)).sort((p,q)=>q.r-p.r);GL.nB=nat.length;
   GL.rank={up:nat.slice(0,10),down:nat.slice(-10).reverse(),intro:rows.filter(r=>INTRO.has(r.n)&&r.b>r.a).sort((p,q)=>q.r-p.r).slice(0,5)};
+  GL.allP=Object.values(P).filter(o=>o.v&&PT[o.s]);const pic=GL.allP.filter(o=>!NOPIC.has(o.v)),rt=o=>(Math.max(0,PT[o.s][1])+.02)/(PT[o.s][0]+.02),mv=pic.filter(o=>Math.abs(PT[o.s][1]-PT[o.s][0])>.03).sort((p,q)=>rt(q)-rt(p));GL.nP=pic.length;
+  GL.plants={known:KNOWN.plants.map(v=>pic.find(o=>o.v===v)),up:mv.filter(o=>rt(o)>1).slice(0,8),down:mv.filter(o=>rt(o)<1).slice(-8).reverse()};
   $('#gsub').innerHTML='<label class="pk"><select aria-label="What to show">'+Object.entries(GSUB).map(([k,g])=>`<option value="${k}">${g.l}</option>`).join('')+'</select></label>';
-  $('#gsub select').onchange=e=>{GL.sub=e.target.value;showGains()};
-  $('#gdir').querySelectorAll('button').forEach(b=>b.onclick=()=>{GL.dir=b.dataset.d;showGains()});showGains()}
+  $('#gsub select').onchange=e=>{GL.sub=e.target.value;GL.picks=[];showGains()};$('#gfind').onclick=findSpecies;
+  $('#gdir').querySelectorAll('button').forEach(b=>b.onclick=()=>{GL.dir=b.dataset.d;GL.picks=[];showGains()});showGains()}
 
 /* ---------- Find your square ---------- */
 let PLACES=null;
@@ -1008,7 +1026,7 @@ function openSheet(el){if(!MOB.matches&&el.id!=='about')return;if(SHEET&&SHEET!=
   if(!el.querySelector(':scope>.x')){const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=closeSheet;el.prepend(x)}
   el.scrollTop=0;el.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden'}
 function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}
-function noteOn(sec,k){if(sec.classList.contains('gains'))return GL.sub==='mix'?k!=='winter':k===(GL.sub==='intro'?'birds':GL.sub);return k===SV}
+function noteOn(sec,k){if(sec.classList.contains('gains')){const kn=GSUB[GL.sub].views&&GL.dir==='known';if(k==='known')return kn&&GL.sub!=='plants';if(GL.sub==='mix')return k==='plants'||(k==='birds'&&!kn);return k===(GL.sub==='intro'?'birds':GL.sub)&&!(k==='birds'&&kn)}return k===SV}
 function buildPhone(){$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
     sh.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})});
@@ -1212,11 +1230,11 @@ async function boot(){
   // the first screen's own files go first, so they are not sharing a slow connection with the rest
   const first=Promise.all([J('grid.json'),J('dens.min.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
   const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
-    ...['names','credits','bbsnow','plantnow','recent','comebacks'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
+    ...['names','credits','bbsnow','plantnow','recent','comebacks','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
   buildFlock();performance.mark('sf-first');await nextFrame();
-  const [b,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd]=await after;
+  const [b,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd,spx]=await after;SPX=spx;
   PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
   for(const f of [buildChanges,buildKb,buildClock,buildCards,buildSprings,drawStripes,buildDens,buildChorus,buildFind]){f();await nextFrame()}

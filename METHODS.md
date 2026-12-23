@@ -145,7 +145,7 @@ it "where the birds now are, by country trend".
 Taken as published by the Plant Atlas (effort-corrected relative frequency, GAM-smoothed). We
 take the first and last year of each series and their 5–95% limits. No further modelling.
 
-**Shown as (from v7).** Two 10 × 10 dot grids per plant: filled dots = the first- and last-year relative frequency × 100, rounded. Frescalo's frequency is the estimated chance of the plant being recorded in a hectad, at a standard recording effort, given how common it is among hectads with similar neighbouring flora, so the grid reads "of every 100 squares with surroundings that suit it". The second grid is green or red only when the change is more than 3 dots. The 5–95% limits are not drawn. The published relative frequency can go slightly above 1 for very common plants (Heather in 1949: 1.07); the grid shows those as 100 (from v17). Map squares "recorded in 1930–69, not found since" (M4) are drawn faint because square-level losses are not robust.
+**Shown as (from v17).** One figure per plant: last-year ÷ first-year relative frequency, written as ×n (when at least doubled) or a percentage, with the words "how often it is found, 1949 → 2019". A change of 0.03 or less in frequency reads "little change", and a fall to under 1% of the first value reads "almost gone" (Darnel, whose fitted 2019 value is just below zero; it is treated as zero). The published 5–95% limits are for the last year only, so no interval for the ratio is given. The earlier 10 × 10 dot grids ("of 100 squares that suit it") were dropped because the phrase did not mean anything to readers. Map squares "recorded in 1930–69, not found since" (M4) are drawn faint because square-level losses are not robust.
 
 ---
 
@@ -368,6 +368,16 @@ GeoNames GB postcodes and places (CC-BY 4.0), downloaded 29 Nov 2026 (scripts/ge
 
 Replaces the "most-voted clip" rule in S. For each species, up to 8 candidates (most-voted research-grade iNaturalist observations with an open licence; UK first, topped up from Europe only if fewer than 4 UK clips). Each is processed exactly as in S, then scored (scripts/audio_snr.py): energy between 300 Hz and 10 kHz in 46 ms frames; score = 95th-percentile frame level minus 20th-percentile level, in dB. The quiet frames measure steady background (wind, traffic, hum) and the loud frames the song, so a higher score means the bird stands out more. The highest-scoring candidate is kept (or the earlier most-voted clip, where that scored higher: 5 species); its score and the number of candidates are in credits.json. The score only compares clips of the same species: birds that sing without pause (Skylark, Nightjar) score low however clean the clip is. It cannot detect other birds singing in the background.
 
+## A4. Recordings replaced after a phone was heard (v17)
+
+A reader heard a phone sound in the dawn chorus. The loudness score in A2 rewards anything that stands out, so it had picked a Wren clip with a phone melody 3–5 s in, and a Curlew clip with a chime at the same point.
+
+1. *Check for level notes* (`scripts/audio_tones.py`). Counts the different pitches between 300 Hz and 1.5 kHz held level (within 0.3%) for at least 0.14 s and 22 dB above the rest of the band. Of the 59 clips only Wren (9) and Curlew (7) reached the flag of 6; every other clip had 0 or 1.
+2. *Spectrograms of all 59 clips were looked at.* Nine more were replaced: Redstart, Redwing, Spotted Flycatcher and Blackbird (patterns that look like people talking), and Fieldfare, Great Tit, Collared Dove, Turtle Dove and Stonechat (mostly wind).
+3. *Replacements* (`scripts/fetch_audio_picked.py`): 14 candidates per species (UK and European), chosen by the spectrogram for clear song or calls and no speech or tones. Four are from the UK and seven from elsewhere in Europe. Each has a low and high cut suited to that bird, then the A2 loudness and length rules. All pass the check in 1. Their song drawings (SP) were remade.
+
+**Limit.** Nobody has checked the clips by ear: the choice was made from pictures of the sound, which cannot rule out another bird singing or faint speech.
+
 ## V7. Species cards, flock hero and layout changes (v7)
 
 - **Bird card** (tap a ring). Every figure is read from files already described above, nothing new is modelled. "Here" = months whose mean weekly value in the typical-year curve (Y, scaled so the peak week = 1) is at least 0.5. "Busiest" = the peak week of the typical-year curve, shown as the Monday of that week. "Arrives" = median across 2014–2025 of the GB arrival day (E: the day the reporting rate reaches half its settled level, i.e. the main arrival, not the first bird). "Leaves" = departure week (Y). "Biggest winter" (irruptive species only) = the winter with the highest ratio to that species' 2014–2025 median, as in Y. "Breeding squares" = 10 km squares with breeding evidence in the 1968–72 and 2008–11 atlases (section B). "Birds per km²" = the mean BBS 2007–09 density over squares where it is modelled (section D). "Weighs, wing" = AVONET mass and wing length. "Since 2014" = the UK Breeding Bird Survey 10-year population trend (bbs_trends_2025.csv, section D), shown only where BTO publish one.
@@ -478,7 +488,8 @@ Every number on the page was traced to its data file and to the section above th
 | Birds per square | "Blue Tit in England: −8% since 2007–09" | country scaling factor as a % | 2007–09 → 2024 | M8 |
 | Your square, dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
 | Gains and losses, birds now wintering | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
-| Gains and losses, wild plants | dot grids "6 → 42" | Frescalo **relative frequency** × 100 ("of 100 squares that suit it"), effort-corrected | 1949 → 2019 | M7 |
+| Gains and losses, wild plants | "×13", "−97%" | ratio of Frescalo **relative frequency**, effort-corrected | 1949 → 2019 | M7 |
+| Gains and losses, well-known birds | "−85% in number" | change in the UK breeding **population index** | start year shown → 2024 | SP |
 | Gains and losses, wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
 | Bird page, "When it is here" | thickness of each week's mark | share of eBird records, scaled to the bird's own busiest week (compares weeks, not species) | typical year 2014–25 | Y |
 | Waxwing's page | "×8" | winter reporting rate ÷ median winter (a ratio of shares of records, not a count of birds) | Nov–Mar, 2013/14–2024/25 | Y |
@@ -516,8 +527,10 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 | How early each spring came | migrant arrivals, or flower timing | E, A3, T, F2 |
 | How many birds live in each square | bird numbers, with the dawn chorus as a button | D, M8, C |
 
-- **The opening mix is not one ranking.** "Birds and plants" alternates the five birds at the top of the G ranking with five chosen plants. Birds are measured by breeding squares (1968–72 to 2008–11), plants by Frescalo frequency (1949 to 2019), so a bird's change must not be compared with a plant's. Each card names its own measure.
-- **Plants are chosen, not ranked.** Eleven plants from the earlier twelve, ordered by hand and sorted into gained or lost by the sign of their M7 trend. Corncockle was left out because its trend is flat (19 to 20 of 100 squares), so it belongs in neither list.
+- **Three views, so it is clear why a species is there.** "Well known" is a hand-made list of familiar species, whatever happened to them (12 birds, 8 plants). "Gained" and "lost" are rankings: the 10 native birds with the largest rise or fall in breeding squares (G; the number ranked is shown on screen), and up to 8 plants with the largest rise or fall in corrected frequency, by (last + 0.02) ÷ (first + 0.02), among the plants we hold a picture for. Plants outside that set are not ranked, so this is not a national ranking of plants.
+- **Well-known birds use a different figure**, and say so: change in UK breeding numbers since the year shown (SP), because birds found nearly everywhere barely change on a map of squares.
+- **A bird's figure is not comparable with a plant's.** Birds: squares or numbers. Plants: how often found (M7). Each card names its own.
+- **Find one** lists every bird that bred in at least 10 squares in either atlas and every plant with a trend, including those without a picture.
 - **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
