@@ -664,7 +664,7 @@ A separate page, not linked from the main site yet. Eleven subjects are chosen f
 
 **What the drawing does.** Each bird has a fixed random rank and is shown while its rank is within that year's number, drifting out and shrinking as the number passes it, so a few birds on the edge are part-size. "Show the lost" keeps the missing ones as cream paper, so colour plus cream is always the first year's number. For risers, "mark the new" turns everything above the first year's number cream. In the Starling and Goldfinch flocks the birds draw closer together as numbers fall (width × level^0.22), so that it still reads as a flock.
 
-**Movement.** With the device's reduced motion setting on, nothing moves by itself, and the page follows that setting if it changes. The pause button does the same for anyone. While still, "play the years" shows each year or period with a figure in turn, 1.8 seconds apart. Nothing is drawn while the scene is off screen or the tab is hidden.
+**Movement.** With the device's reduced motion setting on, nothing moves by itself, and the page follows that setting if it changes. The pause button does the same for anyone. While still, "play the years" shows each year or period with a figure in turn, 1.8 seconds apart. Nothing is drawn while the scene is off screen or the tab is hidden. Changing subject turns the page: a copy of the old scene curls away over the new one (`site/3d/turn.js`). While still, it fades instead.
 
 **Size.** The first visit loads about 400 kB compressed, including the first subject. Each further subject adds one picture of 28–111 kB when it is chosen, and its call (40–99 kB) only when "hear one" is pressed. A device that cannot draw 3D gets the old drawing, the slider and the figures.
 
