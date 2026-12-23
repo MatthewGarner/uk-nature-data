@@ -5,12 +5,14 @@ Not on the live site. On this branch `site/3d/three.min.js` is built from `scrip
 | | three.js | small engine |
 |---|---|---|
 | Sent to the visitor (compressed as Vercel does) | 147 kB | 12 kB |
-| Wood moving, slow phone (1.6 Mbit/s, 150 ms, processor slowed 4 times; middle of 6 runs) | 4.5 s | 3.1 s |
-| Wood moving, better connection (9 Mbit/s, 60 ms, slowed 2 times; middle of 5) | 1.9 s | 1.4 s |
+| Wood moving, slow phone (1.6 Mbit/s, 150 ms, processor slowed 4 times; middle of 6 runs) | 5.2 s | 3.6 s |
+| Wood moving, better connection (9 Mbit/s, 60 ms, slowed 2 times; middle of 5) | 2.3 s | 1.8 s |
 | Starling page on its own, slow phone (middle of 5) | 4.1 s | 2.4 s |
 | Time to draw a picture | | about the same |
 
 On the main site the wood has already fetched the engine, so the Starling scene saves no download there: the gain is in the wood. Moving only the Starlings would send both engines and make the site slower. It is all or nothing.
+
+The two wood rows were timed on the site as of PR 23 (first picture in the page, life in the still picture). Before it they were 4.5 and 3.1 s, and 1.9 and 1.4 s. The Starling row was timed before PR 23, which does not touch that page.
 
 **Pictures.** The same moment drawn by both and compared pixel by pixel: the Starlings five ways (phone, turned, 2024, the lost, wide), the other ten subjects, and the wood in spring, summer, autumn, winter (tall and wide), at night and standing still. At most 0.007% of pixels differ by more than 8 levels in 255 (worst: lichens). A page turn half way through looks the same.
 
