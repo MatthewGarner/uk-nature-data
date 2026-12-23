@@ -12,9 +12,7 @@ To preview locally: `cd site && python3 -m http.server`.
 
 Lichens, dragonflies, butterflies and moths live in `site/ng/`, one file per group, each fetched only when a visitor chooses it. `scripts/pack_new_groups.py` makes them. `site/fungi.json` and `site/tay.json` are also fetched only when chosen. The rivers in `site/tay.json` are OpenStreetMap data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
-`site/flocks.html` is a 3D paper prototype: eleven kinds of UK wildlife that are rising or falling, one scene each (METHODS.md, section MU). Its code is in `site/3d/`, and the main page does not link to it or load it.
-
-`site/wood.html` is a paper wood to walk through for a year, starting today (prototype, METHODS section WD).
+The main page opens with a 3D paper wood to walk through for a year, starting today (METHODS section WD) and has eleven paper scenes of wildlife that is rising or falling (section MU). Both live in `site/3d/` and are mounted into `index.html`; `site/wood.html` and `site/flocks.html` show each one alone.
 
 Fonts are served from `site/fonts/` rather than Google Fonts.
 

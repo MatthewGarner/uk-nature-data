@@ -553,6 +553,11 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
+**Seven screens (whole-site preview, December 2026).** No figure was recalculated.
+- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
+- The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. The River Tay beavers have no card, so that button opens the general list.
+- The wood loads first (about 0.9 MB with fonts). The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
+
 ## CP. Copy and labels (v19)
 
 All the words on the page were rewritten in plainer language and every visual now carries its own labels. No figure was recalculated. Rules for new text:
@@ -630,7 +635,7 @@ Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.
 
 ## MU. Rising and falling in 3D paper (`site/flocks.html`)
 
-A separate page, not linked from the main site yet. Eleven subjects are chosen from one list. Rising: Red Kite, Goldfinch, Chiffchaff, River Tay beavers, lichens on bark. Falling: Starling, Swift, Turtle Dove, Curlew, Greenfinch, High Brown Fritillary. **The figures come from surveys and records. The settings, the shapes of the flocks and all movement are invented**, and the "i" note says so for each subject. The numbers are in `site/3d/subjects.js`.
+The third screen of the main site, also a page of its own. Eleven subjects are chosen from one list. Rising: Red Kite, Goldfinch, Chiffchaff, River Tay beavers, lichens on bark. Falling: Starling, Swift, Turtle Dove, Curlew, Greenfinch, High Brown Fritillary. **The figures come from surveys and records. The settings, the shapes of the flocks and all movement are invented**, and the "i" note says so for each subject. The numbers are in `site/3d/subjects.js`.
 
 **How many birds (eight species).**
 1. Starting count: UK breeding pairs or territories in 2016 from *Population estimates of birds in Great Britain and the United Kingdom* (APEP 4, 2020). Two birds each.
@@ -668,13 +673,13 @@ A separate page, not linked from the main site yet. Eleven subjects are chosen f
 
 **Size.** The first visit loads about 400 kB compressed, including the first subject. Each further subject adds one picture of 28–111 kB when it is chosen, and its call (40–99 kB) only when "hear one" is pressed. A device that cannot draw 3D gets the old drawing, the slider and the figures.
 
-**Pictures, sounds and code.** The old plates are public-domain scans from the Internet Archive; item and image numbers are in `scripts/cut_plates.py` (and `scripts/cut_starling.py`), which cut them out. The *Lecanora* crust and the settings are drawn in code. Calls are the site's own recordings plus a new Greenfinch (© Rachel, CC BY, iNaturalist observation 275508477), the cleanest of eight clips and clear of tones in `scripts/audio_tones.py`. `site/3d/paper.js` is a kit for torn-paper scenes, `movers.js` the birds and cards, `scenes.js` the settings. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`. The main site loads none of these files.
+**Pictures, sounds and code.** The old plates are public-domain scans from the Internet Archive; item and image numbers are in `scripts/cut_plates.py` (and `scripts/cut_starling.py`), which cut them out. The *Lecanora* crust and the settings are drawn in code. Calls are the site's own recordings plus a new Greenfinch (© Rachel, CC BY, iNaturalist observation 275508477), the cleanest of eight clips and clear of tones in `scripts/audio_tones.py`. `site/3d/paper.js` is a kit for torn-paper scenes, `movers.js` the birds and cards, `scenes.js` the settings. `site/3d/three.min.js` is the needed part of three.js 0.187.0 (MIT), built from `scripts/three_parts.js`.
 
 ---
 
 ## WD. A paper wood through the year (`site/wood.html`)
 
-A separate page, not linked from the main site yet. Scrolling walks down a path for a year, starting on today's date. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
+The opening of the main site, also a page of its own. Scrolling walks down a path for a year, starting on today's date. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
 
 **Weekly curves** (`scripts/wood_season.py`, written to `site/3d/wood.json`). Each subject has a level from 0 to 1 for each week. Every card has a fixed rank and stands while its rank is below the level, so more of them stand nearer the best weeks. Levels are scaled to each subject's own best week and can't be compared between subjects.
 - **Flowers (6):** the petals of section F, kept only inside the flowering months of the Plant Atlas, easing in and out over two weeks. Without that step early leaves would count as flowers (Bluebell leaves are recorded from February).

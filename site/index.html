@@ -1,11 +1,10 @@
-<!doctype html><html lang="en-GB"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en-GB" class="walking"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>The Shifting Field</title>
 <meta name="description" content="Maps, old drawings and birdsong showing which birds, plants and insects have gained and lost ground in Britain, and which live near you.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- the first map needs these five files; asking for them here saves waiting for the script -->
-<link rel="preload" as="fetch" crossorigin href="grid.min.json"><link rel="preload" as="fetch" crossorigin href="dens.first.json"><link rel="preload" as="fetch" crossorigin href="arrive.json"><link rel="preload" as="fetch" crossorigin href="birdyear.json"><link rel="preload" as="fetch" crossorigin href="traits.json">
+<link rel="modulepreload" href="3d/three.min.js"><link rel="modulepreload" href="3d/paper.js"><link rel="modulepreload" href="3d/wood.js"><link rel="modulepreload" href="3d/walk.js"><link rel="modulepreload" href="3d/walk-ui.js"><link rel="preload" as="fetch" crossorigin href="3d/wood.json">
 <style>
 /* Fonts are kept on this site (Latin letters only, SIL Open Font Licence, see fonts/) */
 @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -432,15 +431,32 @@ footer details p{margin:8px 0 0}
   .sppage .cr{font-size:11.5px}
   .spgo{font-size:17px;padding:3px 8px}
 }
+/* ---------- The paper scenes: edge to edge ---------- */
+section.full{padding:0!important;gap:0;display:block;position:relative}
+section.full>.host{min-height:100vh;min-height:100svh}
+#wood>.host{min-height:1100vh}#wood.set>.host{min-height:0}#wood.plain{min-height:0}#wood.plain>.host{min-height:0;padding:28px max(24px,4vw)}#wood.plain .on{display:none}
+html.walking{scroll-snap-type:none}
+.site{margin:0 0 12px;gap:2px;color:var(--ink);background:var(--paper);padding:14px 20px 12px 18px;border-radius:5px 3px 6px 4px/4px 6px 3px 5px;box-shadow:0 3px 9px #0005;width:max-content;max-width:100%;box-sizing:border-box}.site .by{min-height:32px;margin:-6px 0 -2px;pointer-events:auto}.site .by{color:var(--ink)}.site h1{font-size:clamp(38px,5vw,66px)}.site p{margin:2px 0 0;font:500 clamp(20px,1.7vw,24px)/1.15 var(--f-hand);max-width:30ch;text-wrap:pretty}@media (max-width:760px){.site h1{font-size:36px}.site p{font-size:19px}}@media (max-width:350px){.site{padding:10px 14px 9px}.site h1{font-size:32px}.site p{font-size:18px}}
+.on{all:unset;white-space:nowrap;flex:none;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:500 21px/1 var(--f-hand);color:var(--ink);background:var(--paper);border-radius:4px 3px 6px 4px;box-shadow:0 3px 9px #0005}.on:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+@media (max-width:350px){#wood .on[slot=skip]{padding:0 9px;font-size:18px}}
+/* the maps and cards, one tap behind the paper scenes */
+#maps{position:fixed;inset:0;z-index:38;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+#maps.open{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#maps .wrap{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+#mapsX{align-self:flex-start;margin-top:calc(env(safe-area-inset-top,0px) + 14px);min-height:40px}
+#maps section{min-height:0;flex:1;padding-top:14px}
+html.maps #dots,html.maps #guide{visibility:hidden}
 </style>
+
+<section aria-label="A wood through the year" class="full" id="wood"><div class="host">
+  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
+  <button slot="skip" class="on" type="button" data-next aria-label="Skip the walk">skip<span class="dt">&nbsp;the walk</span>&nbsp;↓</button>
+  <button slot="after" class="on" type="button" data-next>on to the birds ↓</button>
+</div></section>
 
 <div class="wrap">
 <section aria-label="A year of birds over Britain" class="fhero">
 <header>
-  <a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a>
-  <div class="sc">Britain's wildlife, square by square</div>
-  <h1>The <i>Shifting</i> Field</h1>
-  <div class="hand">Britain's wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</div>
   <form class="me" id="meForm"><p class="me-why"><span class="dt">If you like, add your postcode. Each map will ring your own patch, and you can hear its dawn chorus. It stays on this device.</span><span class="mo">If you like, add your postcode to ring your own patch on each map. It stays on this device.</span></p>
     <span class="me-row"><input id="meIn" list="towns" placeholder="your postcode or town" autocomplete="off" aria-label="Your postcode or town"><button>go</button><span class="msg"></span></span></form>
   <div class="me-on" id="meOn" hidden>Your square: <b id="meLab"></b> <button id="meClr" type="button" aria-label="Forget my square">✕</button></div>
@@ -459,18 +475,10 @@ footer details p{margin:8px 0 0}
 </section>
 
 
-<section aria-label="Gains and losses" class="gains">
-  <div class="plate-h"><h2>Who gained ground, and who lost it</h2></div>
-  <div class="cap" data-for="known">These are familiar species, chosen because most people know them, whatever their fortunes.<br><br>For birds, the big figure is the change in how many breed in the UK, from the year shown to 2024. The map beside it shows something else: the 10 km squares where the bird bred in 1968–72 and in 2008–11. A common bird can lose most of its numbers and still be found nearly everywhere. The Starling has.<br><br>Sources: Defra, BTO, RSPB and JNCC for numbers; the national bird atlases for maps.</div>
-  <div class="cap" data-for="birds">For birds that gained or lost ground, the big figure is the change in the number of 10 km squares where the bird bred, between the national bird atlases of 1968–72 and 2008–11. It tells you how widespread a bird is, not how many there are.<br><br>The atlas of 2008–11 is the latest full map, so each card also says how the bird’s UK numbers have changed since 2014. “Not clear” means the change is too small to be sure of.<br><br>The two can pull apart. The Corn Bunting bred in 56% fewer squares by 2008–11, yet there were 48% more of them in 2024 than in 2014.<br><br>Only birds that bred in at least 100 squares in one atlas are ranked. Tap a bird to read more.<br><br>Sources: BTO, BirdWatch Ireland and SOC atlases; BTO/JNCC/RSPB Breeding Bird Survey.</div>
-  <div class="cap" data-for="plants">For wild plants, the big figure is how much more or less often the plant was found in 2019 than in 1949. ×13 means 13 times as often. −97% means it has all but gone. Botanists look much harder now than they used to, and the figure allows for that.<br><br>The maps do not. They show every square with a record, so trust the figure over the map.<br><br>Brown: found before 2000 and in 2000–19. Green: found only in 2000–19. Pale red: found in 1930–69 and not since. Black dots: seen in 2020–26.<br><br>Sources: BSBI Plant Atlas; iNaturalist and iRecord for the black dots. Tap a plant to read more.</div>
-  <div class="cap" data-for="ng">The big figure is how much more or less often the species is found now than in 1970–89. “Now” is 2010–19 for butterflies and moths, and 2020–26 for dragonflies and lichens. It tells you how widespread a species is, not how many there are.<br><br>It is our own estimate, made from records shared on GBIF. Far more people are looking now, and it allows for that. “No clear change” means the change could be chance, or that one of our checks disagreed. “New” means it was hardly ever found before. “Was rare” means it was too rare then to give a fair figure.<br><br>Brown: found both times. Green: found only lately. Red: found in 1970–89 and not lately, though people have looked. Pale brown: found, but the square was not searched well enough both times to compare. Trust the figure over the map.<br><br>Most crusty lichens are left out, because only specialists can name them. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (NG).</div>
-  <div class="cap" data-for="winter">These four were once much scarcer in a British winter. Not all are summer birds that stayed: many of our winter Blackcaps fly in from Europe as our own fly south.<br><br>The big figure is how many times more 10 km squares each was found in by the winters of 2007–11, compared with 1981–84.<br><br>Brown: there in both. Green: new by 2007–11. Red: gone by 2007–11. Black dots: seen in winter at least twice between 2020 and 2026. Those are chance sightings, not a full survey, so a missing dot does not mean a missing bird.<br><br>Sources: BTO, BirdWatch Ireland and SOC winter atlases; eBird, Birda, iNaturalist and Observation.org.</div>
-  <div class="ctrl"><div class="pick" id="gsub"></div><div class="periods" id="gdir" role="group" aria-label="Gained or lost"><button data-d="known" aria-pressed="true">well known</button><button data-d="up" aria-pressed="false">gained</button><button data-d="down" aria-pressed="false">lost</button></div><button class="pill" id="gfind" type="button">find one…</button></div>
-  <p class="hint" id="ghint"></p>
-  <div class="plate" id="gplate"></div>
-  <p class="src" id="gsrc"></p>
-</section>
+</div>
+<section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
+<div class="wrap">
+
 
 
 <section aria-label="Comebacks">
@@ -529,6 +537,21 @@ footer details p{margin:8px 0 0}
   </div>
   <p class="src">BTO bird numbers model, 2007–09, brought up to date with Breeding Bird Survey trends</p>
 </section>
+
+<div id="maps" role="dialog" aria-label="Find any species" inert><div class="wrap"><button class="pill" id="mapsX" type="button">← back to the paper scenes</button>
+<section aria-label="Gains and losses" class="gains">
+  <div class="plate-h"><h2>Who gained ground, and who lost it</h2></div>
+  <div class="cap" data-for="known">These are familiar species, chosen because most people know them, whatever their fortunes.<br><br>For birds, the big figure is the change in how many breed in the UK, from the year shown to 2024. The map beside it shows something else: the 10 km squares where the bird bred in 1968–72 and in 2008–11. A common bird can lose most of its numbers and still be found nearly everywhere. The Starling has.<br><br>Sources: Defra, BTO, RSPB and JNCC for numbers; the national bird atlases for maps.</div>
+  <div class="cap" data-for="birds">For birds that gained or lost ground, the big figure is the change in the number of 10 km squares where the bird bred, between the national bird atlases of 1968–72 and 2008–11. It tells you how widespread a bird is, not how many there are.<br><br>The atlas of 2008–11 is the latest full map, so each card also says how the bird’s UK numbers have changed since 2014. “Not clear” means the change is too small to be sure of.<br><br>The two can pull apart. The Corn Bunting bred in 56% fewer squares by 2008–11, yet there were 48% more of them in 2024 than in 2014.<br><br>Only birds that bred in at least 100 squares in one atlas are ranked. Tap a bird to read more.<br><br>Sources: BTO, BirdWatch Ireland and SOC atlases; BTO/JNCC/RSPB Breeding Bird Survey.</div>
+  <div class="cap" data-for="plants">For wild plants, the big figure is how much more or less often the plant was found in 2019 than in 1949. ×13 means 13 times as often. −97% means it has all but gone. Botanists look much harder now than they used to, and the figure allows for that.<br><br>The maps do not. They show every square with a record, so trust the figure over the map.<br><br>Brown: found before 2000 and in 2000–19. Green: found only in 2000–19. Pale red: found in 1930–69 and not since. Black dots: seen in 2020–26.<br><br>Sources: BSBI Plant Atlas; iNaturalist and iRecord for the black dots. Tap a plant to read more.</div>
+  <div class="cap" data-for="ng">The big figure is how much more or less often the species is found now than in 1970–89. “Now” is 2010–19 for butterflies and moths, and 2020–26 for dragonflies and lichens. It tells you how widespread a species is, not how many there are.<br><br>It is our own estimate, made from records shared on GBIF. Far more people are looking now, and it allows for that. “No clear change” means the change could be chance, or that one of our checks disagreed. “New” means it was hardly ever found before. “Was rare” means it was too rare then to give a fair figure.<br><br>Brown: found both times. Green: found only lately. Red: found in 1970–89 and not lately, though people have looked. Pale brown: found, but the square was not searched well enough both times to compare. Trust the figure over the map.<br><br>Most crusty lichens are left out, because only specialists can name them. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (NG).</div>
+  <div class="cap" data-for="winter">These four were once much scarcer in a British winter. Not all are summer birds that stayed: many of our winter Blackcaps fly in from Europe as our own fly south.<br><br>The big figure is how many times more 10 km squares each was found in by the winters of 2007–11, compared with 1981–84.<br><br>Brown: there in both. Green: new by 2007–11. Red: gone by 2007–11. Black dots: seen in winter at least twice between 2020 and 2026. Those are chance sightings, not a full survey, so a missing dot does not mean a missing bird.<br><br>Sources: BTO, BirdWatch Ireland and SOC winter atlases; eBird, Birda, iNaturalist and Observation.org.</div>
+  <div class="ctrl"><div class="pick" id="gsub"></div><div class="periods" id="gdir" role="group" aria-label="Gained or lost"><button data-d="known" aria-pressed="true">well known</button><button data-d="up" aria-pressed="false">gained</button><button data-d="down" aria-pressed="false">lost</button></div><button class="pill" id="gfind" type="button">find one…</button></div>
+  <p class="hint" id="ghint"></p>
+  <div class="plate" id="gplate"></div>
+  <p class="src" id="gsrc"></p>
+</section>
+</div></div>
 
 <div id="scrim"></div>
 <div id="about" class="sheet" role="dialog" aria-label="How to read this"></div>
@@ -1115,7 +1138,7 @@ const GSUB={
     hint:d=>(d==='known'?WHY.known():(G.d[d].length<10?`the ${G.d[d].length} clear`:'the 10 biggest clear')+` ${d==='up'?'rises':'falls'} among ${G.d.of} ${k}`)+' · '+DOT+GKEY('both times','new','not refound'),src:()=>`Records shared on GBIF, ${G.d.when.replace(' → ',' and ')} · trust the figure over the map`}])),
   intro:{l:'Introduced birds',cards:()=>GL.rank.intro.map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),hint:()=>'birds that people brought here, now living wild: the 5 that spread most · '+DOT+GKEY('bred in 1968–72 and 2008–11','new','gone'),src:'Maps: 1968–72 and 2008–11, national bird atlases · UK numbers: Breeding Bird Survey'},
   winter:{l:'Summer birds now seen in winter',cards:()=>['Stonechat','Firecrest','Chiffchaff','Blackcap'].map(n=>()=>winterCard(n)),hint:()=>'four birds now found in many more places in winter · '+DOT+GKEY('1981–84 and 2007–11','new','gone')+' · <b>●</b> seen 2020–26',src:'Maps: winters of 1981–84 and 2007–11, national bird atlases · black dots: eBird, Birda and others'}};
-function showGains(){const g=GSUB[GL.sub],d=g.views?GL.dir:'up',pl=$('#gplate');
+function showGains(){if(!MAPS)return;const g=GSUB[GL.sub],d=g.views?GL.dir:'up',pl=$('#gplate');
   $('#gdir').hidden=!g.views;$('.gains').classList.toggle('solo',!g.views);$('#gdir').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===GL.dir)));
   if(g.load&&!NG[GL.sub].d){const s=GL.sub;pl.innerHTML='';$('#ghint').textContent='fetching the '+s+'…';g.load().then(()=>{if(GL.sub===s)showGains()},()=>{if(GL.sub===s)$('#ghint').textContent=`The ${s} did not load. Choose them again to retry.`});return}
   pl.innerHTML='';const picked=GL.picks.map(f=>()=>{const c=f();c.classList.add('picked');return c});[...picked,...g.cards(d)].forEach(f=>pl.appendChild(f()));pl.scrollLeft=0;$('#ghint').innerHTML=g.hint(d);$('#gsrc').textContent=typeof g.src==='function'?g.src():g.src}
@@ -1150,13 +1173,20 @@ function buildFind(){const dl=$('#towns');placesReady().then(()=>{dl.innerHTML=O
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, where we have no bird numbers`;return}
     msg.textContent=`${r.what} → ${cells[i].h}`;setSquare(i)}))}
 /* ---------- Phone layer: sheets, chapter dots, tabs ---------- */
-let SHEET=null;
+let SHEET=null,MAPS=false;
+/* the species cards and maps open over the paper scenes, with the scene's own subject first */
+async function openMaps(id){if(!GL.rank)return;const m=$('#maps'),n={beaver:null,lichen:'Parmotrema perlatum',fritillary:'High Brown Fritillary'}[id],g={lichen:'lichens',fritillary:'butterflies'}[id];
+  MAPS=m._from=document.activeElement||true;m.inert=false;m.classList.add('open');document.documentElement.classList.add('maps');document.documentElement.style.overflow='hidden';m.scrollTop=0;$('#mapsX').focus({preventScroll:true});
+  GL.dir='known';GL.sub=g||'mix';GL.picks=[];$('#gsub select').value=GL.sub;
+  if(g){showGains();try{await ngLoad(g)}catch(e){return}if(GL.sub!==g)return;const o=NG[g].d.sp[n];if(o)GL.picks=[()=>ngCard(o)]}
+  else{const r=GL.all.find(r=>slugOf(r.n)===id);if(r)GL.picks=[()=>changeCard(r.n,r.o,r.a,r.b,true)]}showGains()}
+function closeMaps(){if(!MAPS)return;const m=$('#maps'),f=MAPS;MAPS=false;m.inert=true;m.classList.remove('open');document.documentElement.classList.remove('maps');document.documentElement.style.overflow='';if(SND.sec&&SND.sec.closest('#maps'))sndStop();if(f.focus)f.focus({preventScroll:true})}
 function openSheet(el){if(!MOB.matches&&el.id!=='about')return;if(SHEET&&SHEET!==el)SHEET.classList.remove('open');SHEET=el;
   if(!el.querySelector(':scope>.x')){const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=closeSheet;el.prepend(x)}
   el.scrollTop=0;el.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden'}
-function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}
+function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=MAPS?'hidden':''}
 function noteOn(sec,k){if(sec.classList.contains('gains')){if(NG[GL.sub])return k==='ng';const kn=GSUB[GL.sub].views&&GL.dir==='known';if(k==='known')return kn&&GL.sub!=='plants';if(GL.sub==='mix')return k==='plants'||(k==='birds'&&!kn);return k===(GL.sub==='intro'?'birds':GL.sub)&&!(k==='birds'&&kn)}if(k==='fungi')return WG==='fungi';if(k==='tay')return KB.tay&&KB.sp==='Beaver';return k===SV}
-function buildPhone(){$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function buildPhone(){$('#mapsX').onclick=closeMaps;addEventListener('keydown',e=>{if(e.key==='Escape'&&MAPS&&!SHEET&&!$('#sp').classList.contains('open'))closeMaps()},true);$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
     sh.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})});
   // "how to read this": the long captions move into a sheet on phones
@@ -1169,7 +1199,7 @@ function buildPhone(){$('#scrim').onclick=closeSheet;addEventListener('keydown',
     pg.addEventListener('scroll',()=>{const i=Math.round(pg.scrollLeft/pg.clientWidth);bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))},{passive:true})});
   $('#dpager').previousElementSibling&&document.querySelector('section[aria-label="Bird numbers per square"] [data-find]').addEventListener('submit',()=>setTimeout(showSquare,50));
   // chapter dots
-  const secs=[...document.querySelectorAll('section,footer')];const nav=$('#dots');
+  const secs=[...document.querySelectorAll('section,footer')].filter(s=>!s.closest('#maps'));const nav=$('#dots');
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label')||'Sources and credits');b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));robinTo(i);if(e.target.tagName==='SECTION')sndArrive(e.target);else sndArrive(null)}}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
@@ -1193,7 +1223,7 @@ function buildMe(){$('#meForm').addEventListener('submit',async ev=>{ev.preventD
 const SND={sec:null,follow:false,run:0,h:null,t:0,cur:null};
 const au=n=>{const k=slugOf(n);return k&&CRED[k]?k:null};
 function bedList(sec){const L=sec.getAttribute('aria-label');let names=[];
-  if(L==='Gains and losses')names=GL.sub==='plants'||NG[GL.sub]?['Skylark','Corn Bunting','Yellowhammer','Grey Partridge']:[...sec.querySelectorAll('.nm')].map(e=>e.textContent);
+  if(L==='Gains and losses')names=!MAPS||GL.sub==='plants'||NG[GL.sub]?['Skylark','Corn Bunting','Yellowhammer','Grey Partridge']:[...sec.querySelectorAll('.nm')].map(e=>e.textContent);
   else if(L==='Bird numbers per square')names=[DS.sp];
   else if(L==='Flowering year')names=['Blackbird','Song Thrush','Robin','Wren','Chaffinch'];
   else if(L==='Comebacks')names=[KB.sp];
@@ -1348,7 +1378,7 @@ async function openSpecies(k){const n=spName(k);if(!n)return;const box=$('#sp');
     if(bits.length)box.insertAdjacentHTML('beforeend',`<div class="me">In ${cells[ME.i].h}: ${bits.join(' · ')}</div>`)}
   const cr=CRED[k];box.insertAdjacentHTML('beforeend',`<div class="cr">BTO/BWI/SOC atlases · BTO/JNCC/RSPB Breeding Bird Survey and Defra bird statistics${SPX[k]&&SPX[k].lt?` from ${SPX[k].lt[0]}`:''} to 2024 · AVONET${cr?` · recording: ${cr.attribution.replace(/</g,'&lt;')}`:''}</div>`);
   box.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden';box.scrollTop=0;x.focus({preventScroll:true});box.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
-function closeSpecies(){const b=$('#sp');if(!b.classList.contains('open'))return;b.classList.remove('open');stopAll();if(!SHEET){$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}}
+function closeSpecies(){const b=$('#sp');if(!b.classList.contains('open'))return;b.classList.remove('open');stopAll();if(!SHEET){$('#scrim').classList.remove('on');document.documentElement.style.overflow=MAPS?'hidden':''}}
 // a small "about this bird" button beside any bird picker
 function spGo(box,get){if(box.querySelector('.spgo'))return;const b=document.createElement('button');b.className='spgo';b.type='button';b.innerHTML='<span class="dt">about this bird →</span><span class="mo">more →</span>';
   const upd=()=>{const k=get();b.hidden=!k||!NM[k];b.setAttribute('aria-label',k&&NM[k]?`About the ${NM[k].name}`:'About this bird')};upd();b.onclick=()=>{const k=get();if(k)openSpecies(k)};box.appendChild(b);return upd}
@@ -1382,7 +1412,22 @@ async function boot(){
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{showSpring();drawDens();if(CH.on)drawChorus();drawClock();drawStripes();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawTally()});
 }
-boot().catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
+/* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 8 seconds, or as soon as someone moves on. */
+const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>nextUp.scrollIntoView({behavior:'smooth'}));
+/* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
+const freely=()=>document.documentElement.classList.toggle('walking',nextUp.getBoundingClientRect().top>2);addEventListener('scroll',freely,{passive:true});addEventListener('resize',freely);freely();
+/* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
+const loosen=()=>{if(Math.abs(nextUp.getBoundingClientRect().top)<4)document.documentElement.classList.add('walking')};let ty=0,touching=false,idle;
+addEventListener('wheel',e=>{if(e.deltaY<0)loosen()},{passive:true});addEventListener('keydown',e=>{if(['ArrowUp','PageUp','Home'].includes(e.key)&&!e.target.closest('input,select,dialog'))loosen()});
+addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',e=>{if(e.touches[0].clientY>ty+3)loosen()},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{touching=false;settle()},{passive:true});
+/* and never rest half in the wood and half on the next screen */
+function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoundingClientRect().top,h=innerHeight;if(touching||t<=2||t>=h-2)return;scrollBy({top:t<h*.6?t:t-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},260)}addEventListener('scroll',settle,{passive:true});
+let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(location.hash.startsWith('#bird='))r()});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
+mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>
 
 </body></html>
