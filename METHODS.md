@@ -556,7 +556,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 **Seven screens (whole-site preview, December 2026).** No figure was recalculated.
 - The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. The River Tay beavers have no card, so that button opens the general list.
-- The wood loads first (about 0.9 MB with fonts). The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
+- A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
 
 ## CP. Copy and labels (v19)
 
