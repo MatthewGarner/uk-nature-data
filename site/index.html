@@ -668,6 +668,11 @@ function dir(dn,de){const a=(Math.atan2(de,dn)*180/Math.PI+360)%360;return ['nor
 /* ---------- Small range maps ---------- */
 function vignette(name,latin){const v=document.createElement('div');v.className='vig';
   const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src='ill/t/'+slug(name)+'.jpg';im.onerror=()=>{im.remove();v.insertAdjacentHTML('beforeend',`<span class="ini">${name.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2)}</span>`)};v.appendChild(im);return v}
+/* The small maps on the cards are drawn one per frame, so a row of them never holds up scrolling or taps. Each still sketches itself in as before */
+const CARDQ=[];let cardBusy=false;
+function drawSoon(cv,draw){cv.style.width='120px';cv.style.height=120/COLS*ROWS+'px';CARDQ.push([cv,draw]);if(!cardBusy){cardBusy=true;requestAnimationFrame(drawNext)}}
+function drawNext(){let j;while((j=CARDQ.shift())&&!j[0].isConnected);if(!j){cardBusy=false;return}   // cards replaced before their turn are skipped
+  requestAnimationFrame(drawNext);const [cv,draw]=j;if(INK_ON)cv._ink='wait';draw();if(cv._ink==='wait'&&cv.closest('section.inked'))inkPlay(cv)}
 function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode);meRing(x,s,0,0);return x}
 function buildPlate(){const names=["Red Kite","Cetti's Warbler","Little Egret","Avocet","Marsh Harrier","Dartford Warbler","Buzzard","Nuthatch","Blue Tit","Wren","Cuckoo","Wood Warbler","Nightingale","Turtle Dove","Willow Tit","Corn Bunting","Corncrake","Hawfinch","Red-backed Shrike"];
   const pl=$('#plate');names.filter(n=>B[n]).forEach(n=>{const o=B[n];const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',`${n}: ${o.a} to ${o.b} squares. Show it redrawn for each atlas`);
@@ -680,7 +685,7 @@ const plantChg=t=>chg(t[0],Math.max(.001,t[1]),Math.abs(t[1]-t[0])<=.03);
 const plantWhen=t=>`how often it is found, ${t[4]} → ${t[5]}`;
 function plantCardMini(o){const b=document.createElement('button');b.className='card';b.appendChild(vignette(o.v));const cv=document.createElement('canvas');b.appendChild(cv);const t=PT[o.s],[g,cl]=plantChg(t);
   b.insertAdjacentHTML('beforeend',`<span class="nm">${o.v}</span><span class="pc ${cl}">${g}</span><span class="ct">${plantWhen(t)}</span>`);b.setAttribute('aria-label',`${o.v}: ${g}, ${plantWhen(t)}. More about this plant`);
-  const mx=mini(cv,o,'plant');if(RC[o.s]){drawRecent(mx,120/COLS,RC[o.s]);meRing(mx,120/COLS,0,0)}b.onclick=()=>plantSheet(o);return b}
+  drawSoon(cv,()=>{const mx=mini(cv,o,'plant');if(RC[o.s]){drawRecent(mx,120/COLS,RC[o.s]);meRing(mx,120/COLS,0,0)}});b.onclick=()=>plantSheet(o);return b}
 /* details for a species without a page of its own, in the same drawer as the "how to read" notes */
 function speciesSheet(name,latin,rows,o,mode){const a=$('#about');a.innerHTML='';const card=document.createElement('div');card.className='spcard';a.appendChild(card);const pi=plateImg(name);pi.style.width='132px';card.appendChild(pi);
   card.insertAdjacentHTML('beforeend',`<h3>${name}</h3>${latin?`<div class="lat">${latin}</div>`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);const cv=document.createElement('canvas');cv._noink=true;card.appendChild(cv);mini(cv,o,mode);openSheet(a)}
@@ -805,7 +810,7 @@ function showSquare(){const pg=$('#dpager');if(MOB.matches&&pg.scrollLeft<10)pg.
 function winterCard(n){const o=WI[n],k=slugOf(n);const b=document.createElement('button');b.className='card';b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);
   const m=new Map();for(let i=0;i<o.w.length;i+=2)m.set(o.w[i],o.w[i+1]);let a=0,z=0;m.forEach(v=>{if(v&1)a++;if(v&2)z++});
   b.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="pc up">×${(z/a).toFixed(1)}</span><span class="ct">${a.toLocaleString()} → ${z.toLocaleString()} winter squares</span>${RC[n]?`<span class="ct now">● ${RC[n].length.toLocaleString()} with winter sightings 2020–26</span>`:''}`);
-  const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n]);meRing(x,s,0,0);b.onclick=()=>openSpecies(k);return b}
+  drawSoon(cv,()=>{const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n]);meRing(x,s,0,0)});b.onclick=()=>openSpecies(k);return b}
 
 /* ---------- Flower clock ---------- */
 let FC={hi:null,geom:[]};
@@ -919,7 +924,11 @@ function flockStyle(t){const hwi=t['Hand-Wing.Index'],life=t['Primary.Lifestyle'
   return {v,life,turn:1.6-hwi/60,size:Math.cbrt(t.Mass)/2.2,
     fly:life==='Aerial'?1:life==='Insessorial'?.15:life==='Terrestrial'?.05:.1,          // share of time on the wing
     range:life==='Aerial'?1.6:.45}}
-function seedFlock(){const [n,ak,sk]=FSP[FL.i];const k=DN.spp.indexOf(n);const ent=Object.entries(DN.cells).map(([i,v])=>[+i,v[k]]);const tot=ent.reduce((a,b)=>a+b[1],0);
+/* The first bird's numbers come with the opening map (DN); the other birds' follow in their own file (FD), until the full table replaces both */
+let FD=null;const flockData=()=>[DN,FD].find(d=>d&&d.spp.includes(FSP[FL.i][0]));
+function flockPick(){FL.wait=!flockData();if(FL.wait){FL.p=[];$('#fhow').textContent=`${FSP[FL.i][0]}: fetching its map…`}else seedFlock();FL.ctx&&FL.ctx.clearRect(0,0,9999,9999)}
+function flockArrived(){if(FL.wait&&flockData())flockPick()}
+function seedFlock(){const [n,ak,sk]=FSP[FL.i];const D=flockData(),k=D.spp.indexOf(n);const ent=Object.entries(D.cells).map(([i,v])=>[+i,v[k]]);const tot=ent.reduce((a,b)=>a+b[1],0);
   const dep=ak&&BY.dep[ak]!=null?BY.dep[ak]*7-3:null;
   FL.p=[];for(let j=0;j<FN;j++){let r=rnd(j*7.3+FL.i)*tot,q=0;while(r>ent[q][1]&&q<ent.length-1){r-=ent[q][1];q++}const c=cells[ent[q][0]];
     let arr=null;if(ak){const A=AR.arr[ak][BANDS[bandOf(ent[q][0])]];arr=median(YRS.map(y=>A[y]&&A[y][0]).filter(v=>v!=null))+(rnd(j*3.1)-.5)*10}
@@ -944,12 +953,12 @@ function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last
     const px=p.x*s,py=(ROWS-p.y)*s;const k=s/9;x.globalAlpha=.85;
     if(p.flying&&st.life==='Aerial'||gone>0){const a=-p.a,w=(1.6+st.size*1.4)*Math.max(1,k);x.lineWidth=Math.max(1,k*.9);x.beginPath();x.moveTo(px-Math.cos(a+.9)*w,py-Math.sin(a+.9)*w);x.quadraticCurveTo(px,py,px-Math.cos(a-.9)*w,py-Math.sin(a-.9)*w);x.stroke()}
     else{x.beginPath();x.arc(px,py,Math.max(.8,st.size*(p.flying?.9:.7)*Math.max(1,k)),0,7);x.fill()}}
-  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FSP[FL.i][1]?(here?`typical year: ${Math.round(frac*100)}% of its summer birds here`:'away for the winter · faint dots: where they will be'):'here all year';
+  x.globalAlpha=1;const frac=here/FN;$('#fdate').textContent=dateOf(d);$('#fnote').textContent=FL.wait?'fetching its map…':FSP[FL.i][1]?(here?`typical year: ${Math.round(frac*100)}% of its summer birds here`:'away for the winter · faint dots: where they will be'):'here all year';
   if(FL.snd&&AC){const target=FSP[FL.i][1]?.05+.75*frac:.45;FL.snd.g.gain.setTargetAtTime(here?target:0,AC.currentTime,.3)}
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
   buf(FSP[FL.i][2]).then(b=>{if(!b||!FL.soundOn)return;const a=actx();const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=0;src.connect(g);g.connect(a.destination);src.start();FL.snd={src,g}})}
-function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.i=+v;seedFlock();FL.ctx&&FL.ctx.clearRect(0,0,9999,9999);flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240)FL.day=121;FL.run=false;$('#fplay').textContent='▶ play the year';
+function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.i=+v;flockPick();flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240)FL.day=121;FL.run=false;$('#fplay').textContent='▶ play the year';
   $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play the year'};
   $('#fplay').onclick=()=>{FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play the year'};
   $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';if(FL.soundOn)actx();flockSound()};
@@ -982,7 +991,7 @@ function changeCard(n,o,a,b,known){const k=slugOf(n),lt=known&&k&&SPX&&SPX[k]&&S
   const [pc,cl]=lt?chg(1,1+lt[2]/100,Math.abs(lt[2])<5):chg(a,b,a===b);const big=lt?`in number since ${lt[0]}`:'';
   el.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="pc ${cl}">${pc}</span>${lt?`<span class="ct">${big}</span>`:`<span class="ct">${a.toLocaleString()} → ${b.toLocaleString()} squares</span>${bbsLine(n)}`}`);
   el.setAttribute('aria-label',`${n}: ${pc} ${big}; ${a} to ${b} breeding squares. About this bird`);el.onclick=()=>k?openSpecies(k):birdSheet(n,o,a,b);
-  mini(cv,o,'bird');return el}
+  drawSoon(cv,()=>mini(cv,o,'bird'));return el}
 /* plants we hold data for but have no picture of: they can be looked up, but are not ranked */
 const NOPIC=new Set(["American Willowherb", "Butterfly-bush", "Cherry Laurel", "Fox-and-cubs", "Himalayan Balsam", "Japanese Knotweed", "Mexican Fleabane", "New Zealand Pigmyweed", "Oxford Ragwort", "Red Valerian", "Rhododendron", "Sitka Spruce", "Spanish & Hybrid Bluebells", "Wild Service-tree"]);
 /* familiar species, whatever happened to them; the other two views are rankings */
@@ -1239,22 +1248,24 @@ function buildSpecies(){$('#scrim').addEventListener('click',closeSpecies);addEv
   const hs=location.hash.match(/^#bird=([a-z-]+)$/);if(hs&&NM[hs[1]])openSpecies(hs[1])}
 /* Loading: every file is requested at once; the first screen (a year of one bird) is drawn as soon as its own
    small files arrive, and the other chapters are built one at a time after it, letting the page paint in between. */
-const J=f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()});
+const J=(f,o)=>fetch(f,o).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()});
 let placesP=null;const placesReady=()=>placesP||(placesP=J('places.json').then(d=>(PLACES=d)).catch(()=>(PLACES={sec:{},dist:{},town:{}})));
 function unpackBirds(a){const A='0123456789abcdefghijklmnopqrstuv';return a.map(o=>{const c=[],m=o.m;for(let i=0;i<m.length;i++){const ch=m.charCodeAt(i);if(ch!==48)c.push(i,A.indexOf(m[i]))}const r={...o,c};delete r.m;return r})}
 function unpackDens(d){const cs={};d.ids.forEach((id,j)=>{cs[id]=d.v.map(col=>col[j]/10)});const r={...d,cells:cs};delete r.ids;delete r.v;return r}
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function boot(){
   const opt=f=>J(f).catch(()=>({}));
-  // the first screen's own files go first, so they are not sharing a slow connection with the rest; dens.first.json holds only the flock's birds
+  // the first screen's own files go first, so they are not sharing a slow connection with the rest; dens.first.json holds only the bird the page opens on, and dens.flock.json the rest of its picker
   const first=Promise.all([J('grid.min.json'),J('dens.first.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
-  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
+  // the picker's other birds: asked for now, behind the map's own files, and finished before the big files start
+  const flock=J('dens.flock.json',{priority:'low'}).then(d=>{if(!SPX){FD=unpackDens(d);flockArrived()}}).catch(()=>{});
+  const after=Promise.all([first.catch(()=>{}),flock]).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
     ...['names','credits','bbsnow','plantnow','recent','comebacks','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
   buildFlock();performance.mark('sf-first');await nextFrame();
   const [b,dAll,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd,spx]=await after;SPX=spx;
-  DN=dAll;PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
+  DN=dAll;FD=null;flockArrived();PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
   for(const f of [buildChanges,buildKb,buildClock,buildCards,buildSprings,drawStripes,buildDens,buildChorus,buildFind]){f();await nextFrame()}
   buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;performance.mark('sf-built');robinIn();
