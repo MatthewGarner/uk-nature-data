@@ -36,15 +36,19 @@ button[aria-pressed=true]{background:var(--paper);color:var(--deep)}button:focus
 #walk{min-width:4.4em}#info,#pause{flex:none}#info{font:italic 400 21px/1 var(--disp);width:44px;padding:0;border-radius:52% 48% 50% 50%/48% 52% 48% 52%}
 #pause{width:44px;padding:0;border-radius:48% 52% 50% 50%/52% 48% 50% 50%}#pause::before{content:'';width:12px;height:15px;border:solid;border-width:0 4px}#pause.go::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor;margin-left:4px}
 #say:not(:empty)::before{content:': '}
-#again{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center}#again{display:flex;flex-direction:column;gap:12px;align-items:center}#again button{font-size:25px;padding:0 24px;min-height:54px;background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:0 4px 14px #0005}
+/* the signpost at the end of the path. walk.js stands its foot on the ground and sizes it by how far off it is */
+#again{position:absolute;z-index:1;left:0;top:0;transform-origin:0 0;text-align:center;display:flex;flex-direction:column;align-items:center;padding:13px 0 44px;isolation:isolate}
+#again::before{content:'';position:absolute;z-index:-1;left:calc(50% - 10px);top:0;bottom:0;width:20px;background:linear-gradient(90deg,#7a6555,#5b4a3d);border:solid var(--paper);border-width:2px 2px 0;border-radius:5px 7px 0 0;clip-path:polygon(0 0,100% 0,97% 100%,3% 99%)}
+#again button{border:0;border-radius:0;min-height:44px;height:44px;padding:0 20px 0 30px;margin-top:2px;font-size:20px;background:linear-gradient(var(--deep),var(--deep)) center/100% 34px no-repeat;clip-path:polygon(12% 12%,100% 14%,99% 87%,12% 89%,0 50%)}#again button:focus-visible{outline-offset:-9px}
 [hidden]{display:none!important}
 dialog{border:0;padding:26px 26px 22px;max-width:min(600px,calc(100vw - 28px));max-height:86svh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 18px 60px #0008;border-radius:3px 5px 4px 6px}dialog::backdrop{background:#262a1f99}
 dialog h2{outline:0;font:400 28px/1.05 var(--disp);margin:0 0 10px}dialog p{margin:0 0 10px}dialog button{color:var(--ink);border-color:var(--ink);background:none;margin-top:8px}dialog button:focus-visible{outline-color:var(--ink)}
 .cal{margin:4px 0 14px}.cal h3{font:400 19px/1 var(--disp);margin:12px 0 2px}.cal .r{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:8px;align-items:end;font:500 17px/1.1 var(--hand)}.cal svg{height:20px;width:100%;fill:#5f7d3c;border-bottom:1px solid #2a211933}.cal .ms div{display:grid;grid-template-columns:repeat(12,1fr);text-align:center}.cal i{font-style:normal}
-#none,#flat{display:none}.no3d #track{height:auto}.no3d #stage{position:static;height:auto;background:var(--paper)}.no3d #flat,.no3d #none{display:block;max-width:640px;margin:0 auto 10px}.no3d :is(slot[name=first],#date,#go,#poster,#dusk,#scene,#old,#tags,#panel,#again button){display:none}.no3d #head{position:static;padding:0;max-width:640px;margin:0 auto 14px}.no3d #again{position:static;transform:none;margin-top:18px}.no3d #stage{padding:40px 24px}.no3d #none h2{font:400 34px/1.05 var(--disp);margin:0 0 8px}
+#none,#flat{display:none}.no3d #track{height:auto}.no3d #stage{position:static;height:auto;background:var(--paper)}.no3d #flat,.no3d #none{display:block;max-width:640px;margin:0 auto 10px}.no3d :is(slot[name=first],#date,#go,#poster,#dusk,#scene,#old,#tags,#panel,#again button){display:none}.no3d #head{position:static;padding:0;max-width:640px;margin:0 auto 14px}.no3d #again{position:static;transform:none!important;opacity:1!important;margin-top:18px}.no3d #again::before{display:none}.no3d #stage{padding:40px 24px}.no3d #none h2{font:400 34px/1.05 var(--disp);margin:0 0 8px}
 @media (max-width:760px){#panel{flex-direction:column;align-items:stretch;padding-inline:16px;gap:2px}.time{flex:none}.btns{gap:7px}.btns #walk,.btns #sound{flex:1;min-width:0}#ms span{display:none}#head{padding-inline:16px}.tag{max-width:190px;padding:4px 10px 6px}.tag b{font-size:18px}.tag span{font-size:17px}.btns button{font-size:20px}}
 @media (max-width:350px){.btns{gap:5px}.btns #walk,.btns #sound{padding:0 7px;font-size:18px}}
-@media (max-height:460px){#date{font-size:32px}#panel{padding-top:10px;padding-bottom:4px}}
+@media (max-height:600px){#again{padding:9px 0 20px}#again button{height:38px;min-height:38px}}
+@media (max-height:460px){#again{padding-bottom:4px}#again button{display:none}#date{font-size:32px}#panel{padding-top:10px;padding-bottom:4px}}
 @media (prefers-reduced-motion:reduce){#scene,#poster,.tag,#go,#title{transition:none}.ready :is(#poster,#dusk){transition:none}}
 `;
 export const HTML = `<div id="wood">
@@ -54,13 +58,13 @@ export const HTML = `<div id="wood">
     <canvas id="scene" role="img" aria-label="A wood cut from paper, changing through the year as you walk along its path."></canvas>
     <canvas id="old" aria-hidden="true"></canvas>
     <div id="tags" aria-hidden="true"></div>
-    <div id="head"><h2 id="name">A wood through the year</h2><div id="title"><div><slot name="title"></slot></div></div><p id="date"><span id="a"></span><span id="m"></span></p><p id="go" hidden>scroll to walk through the year</p></div>
+    <div id="head"><h2 id="name">A wood through the year</h2><div id="title"><div><slot name="title"></slot></div></div><p id="date"><span id="a"></span><span id="m"></span></p><p id="go" hidden>scroll to walk through the year<slot name="more"></slot></p></div>
     <div id="panel">
       <div class="time"><input id="yr" type="range" min="0" max="51.9" step="any" value="0" aria-label="Time of year"><div id="ms" aria-hidden="true"></div></div>
       <div class="btns"><slot name="skip"></slot><button id="walk" aria-pressed="false">walk</button><button id="sound" aria-pressed="false">♪ birds<span id="say"></span></button><button id="pause" aria-label="Hold the wood still"></button><button id="info" aria-label="How to read this">i</button></div>
     </div>
     <div id="none"><h2>A wood through the year</h2><p>This device can’t draw the paper wood, but here is its calendar: when each thing is out, from January to December.</p></div><div id="flat"></div>
-    <div id="again" hidden><button>back to today</button><slot name="after"></slot></div>
+    <div id="again" hidden><slot name="after"></slot><button>back to today</button></div>
   </div>
 </div>
 <dialog id="how" aria-labelledby="howt">
