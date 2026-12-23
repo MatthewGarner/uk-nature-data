@@ -302,6 +302,7 @@ h2.fg,h2.ty{order:-1}
 @media (max-width:760px){
   .kb{display:flex!important;flex-direction:column;align-items:stretch;flex:1 1 0;min-height:0;gap:6px}
   #kpick{flex:1 1 auto;min-width:0}
+  @media (max-width:350px){#kpick .pk>:not(select){display:none}}
   .kb>.fig{flex:1 1 0;min-height:220px;position:relative}
   .kb>.fig canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
   #kside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}#kside canvas{grid-column:2;grid-row:1/3}
@@ -526,6 +527,10 @@ html.maps #dots,html.maps #guide{visibility:hidden}
   <p class="src">BTO bird numbers model, 2007–09, brought up to date with Breeding Bird Survey trends</p>
 </section>
 
+</div>
+<section aria-label="Ways to help" class="full" id="help"><div class="host"><p class="hand" style="margin:0;padding:18vh 24px 0;max-width:34ch;--link:#1f6153">Want to help? Start with <a style="color:var(--link)" href="https://www.wildlifetrusts.org/find-wildlife-trust">your local Wildlife Trust</a> or <a style="color:var(--link)" href="https://www.rspb.org.uk/helping-nature/what-you-can-do">the RSPB’s ideas for things to do</a>.</p></div></section>
+<div class="wrap">
+
 <div id="maps" role="dialog" aria-label="Species maps" inert><div class="wrap"><div class="mtop"><button class="pill" id="mapsX" type="button" aria-label="Back to the paper scenes">← back<span class="dt">&nbsp;to the paper scenes</span></button><div class="periods" id="mview" role="group" aria-label="Which maps to show"><button type="button" data-v="any" aria-pressed="true">any species</button><button type="button" data-v="kb" aria-pressed="false">six that came back</button></div></div>
 <section aria-label="Gains and losses" class="gains">
   <div class="plate-h"><h2>Who gained ground, and who lost it</h2></div>
@@ -544,7 +549,7 @@ html.maps #dots,html.maps #guide{visibility:hidden}
   <div class="cap" data-for="tay">Beavers leave plain signs: a felled birch, a pile of peeled sticks, a dam across a ditch. Surveyors walked and paddled the rivers around the Tay three times to look for them.<br><br>Each dot is a 1 km square where they found signs. Its colour is the survey that first found them there: dark brown for 2012, orange-brown for 2017–18 and green for 2020–21. Squares stay on the map once found, even if a later survey found nothing there.<br><br>The bars count beaver territories: stretches of water held by beavers, most often one family. There were 39 in 2012, 114 in 2017–18 and 251 in 2020–21. The newest survey, in 2024–26, counted 349 for certain and perhaps 405, over a wider area that takes in the Forth. Its records have not been published yet, so it is not on the map.<br><br>The surveys were not equal. The first was quick, and later ones covered more water, so part of the spread is better looking. The dots are placed to the nearest kilometre or so.<br><br>Sources: NatureScot surveys, shared on GBIF; NatureScot, November 2026, for the newest count. Rivers © OpenStreetMap contributors, through Overture Maps. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (K2).</div>
   <p class="hint"><span class="dt">each dot is a 10 km square, coloured by when it was first seen there: </span><span class="mo">10 km squares, by when first seen: </span><span class="mk kk"><i style="background:#3b2a1c"></i><span class="dt">19</span>90s <i style="background:#8a6a44"></i><span class="dt">20</span>00s <i style="background:#8fae8c"></i><span class="dt">20</span>10s <i style="background:#2f7a6a"></i><span class="dt">20</span>20s</span> · ✚ released · ○ turned up unplanned</p>
   <p class="hint ty" hidden>each dot is a 1 km square with beaver signs, first found in <span class="mk kk"><i style="background:#3b2a1c"></i>2012 <i style="background:#b4793a"></i>2017–18 <i style="background:#2f7a6a"></i>2020–21</span></p>
-  <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods" id="ktabs" role="group" aria-label="All of Britain or the River Tay" hidden><button data-v="gb" aria-pressed="true">Britain</button><button data-v="tay" aria-pressed="false">River Tay</button></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button></div></div>
+  <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods" id="ktabs" role="group" aria-label="All of Britain or the River Tay" hidden><button data-v="gb" aria-pressed="true">Britain</button><button data-v="tay" aria-pressed="false">River Tay</button></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button><button id="kwhy" type="button" aria-label="Why it came back, and how to help">why<span class="dt">, and how to help</span><span class="mo">?</span></button></div></div>
   <div class="watch kb"><div class="fig fill"><canvas id="kmap" aria-label="Map of Britain showing where the chosen animal has been recorded in each decade since 1990, with release sites marked"></canvas></div><div class="side" id="kside" aria-live="polite"></div></div>
   <p class="src">GBIF records, 1990–2026 · seen there, not always living there</p>
   <p class="src ty" hidden>NatureScot surveys · rivers © OpenStreetMap contributors</p>
@@ -681,7 +686,7 @@ function kPlay(){const b=$('#kplay');if(KB.timer){clearInterval(KB.timer);KB.tim
   KB.upto=0;b.textContent='❚❚ '+KLAB(0);drawKb();KB.timer=setInterval(()=>{KB.upto++;if(KB.upto>KMAX()){clearInterval(KB.timer);KB.timer=null;KB.upto=3;b.textContent=KPL();return}b.textContent='❚❚ '+KLAB(KB.upto);drawKb()},2200)}
 async function showKb(){if(!KD){const n=$('#kside');n.innerHTML='<p class="hand">fetching the maps…</p>';try{KD=await J('comebacks.json')}catch(e){n.innerHTML='<p class="hand">These maps did not load. Tap “six that came back” to try again.</p>';return}}
   if(MAPS&&MV==='kb')buildKb()}
-function buildKb(){picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;kbText();drawKb()});$('#ktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTay(b.dataset.v==='tay'));kbText();$('#kplay').onclick=kPlay;$('#kplay').textContent=KPL();drawKb()}
+function buildKb(){picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;kbText();drawKb()});$('#ktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTay(b.dataset.v==='tay'));kbText();$('#kplay').onclick=kPlay;$('#kwhy').onclick=()=>openHelp('one',KB.sp.toLowerCase().replace(/ /g,'-'));$('#kplay').textContent=KPL();drawKb()}
 function maskMap(o){const m=new Map();for(let i=0;i<o.c.length;i+=2)m.set(o.c[i],o.c[i+1]);return m}
 function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end();meRing(ctx,s,ox,oy)}
 /* your square, ringed on every map */
@@ -1188,7 +1193,8 @@ function openSheet(el){if(!MOB.matches&&el.id!=='about')return;if(SHEET&&SHEET!=
   el.scrollTop=0;el.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden'}
 function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=MAPS?'hidden':''}
 function noteOn(sec,k){if(sec.classList.contains('gains')){if(NG[GL.sub])return k==='ng';const kn=GSUB[GL.sub].views&&GL.dir==='known';if(k==='known')return kn&&GL.sub!=='plants';if(GL.sub==='mix')return k==='plants'||(k==='birds'&&!kn);return k===(GL.sub==='intro'?'birds':GL.sub)&&!(k==='birds'&&kn)}if(k==='fungi')return WG==='fungi';if(k==='tay')return KB.tay&&KB.sp==='Beaver';return k===SV}
-function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll('button').forEach(b=>b.onclick=()=>mapsView(b.dataset.v));addEventListener('keydown',e=>{if(e.key==='Escape'&&MAPS&&!SHEET&&!$('#sp').classList.contains('open'))closeMaps()},true);$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+let HELPUI=null;
+function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll('button').forEach(b=>b.onclick=()=>mapsView(b.dataset.v));addEventListener('keydown',e=>{if(e.key==='Escape'&&MAPS&&!(HELPUI&&HELPUI.isOpen())&&!SHEET&&!$('#sp').classList.contains('open'))closeMaps()},true);$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
     sh.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})});
   // "how to read this": the long captions move into a sheet on phones
@@ -1425,9 +1431,14 @@ addEventListener('wheel',e=>{if(e.deltaY<0)loosen()},{passive:true});addEventLis
 addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',e=>{if(e.touches[0].clientY>ty+3)loosen()},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{touching=false;settle()},{passive:true});
 /* and never rest half in the wood and half on the next screen */
 function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoundingClientRect().top,h=innerHeight;if(touching||t<=2||t>=h-2)return;scrollBy({top:t<h*.6?t:t-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},260)}addEventListener('scroll',settle,{passive:true});
-let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(location.hash.startsWith('#bird='))r()});
+let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(/^#(bird=|help)/.test(location.hash))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+/* the ending: made when it is near, or when something asks for it. #help opens on it, and #help=curlew on one creature. If it can't load, the two links in its place stay. */
+const helpHost=$('#help .host');let HELP;const getHelp=()=>HELP||(HELP=import('./help/help.js').then(m=>HELPUI=m.mountHelp(helpHost)).catch(e=>{HELP=null;throw e}));
+const openHelp=(way,id)=>getHelp().then(h=>h.open(way,id)).catch(()=>{if(!$('#maps').inert)$('#mapsX').click();helpHost.scrollIntoView()});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();getHelp().catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
+if(/^#help(=|$)/.test(location.hash)){const id=location.hash.slice(6);mayStart.then(()=>nextFrame()).then(()=>{document.documentElement.classList.remove('walking');helpHost.scrollIntoView({behavior:'instant'});if(id)openHelp('one',id)})}
 import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
 mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>

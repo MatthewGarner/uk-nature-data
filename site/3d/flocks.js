@@ -8,8 +8,8 @@ const rest = () => new Promise(f => { const c = new MessageChannel(); c.port1.on
 
 try { self.CSS.registerProperty({ name: '--deep', syntax: '<color>', inherits: true, initialValue: '#211a1e' }) } catch (e) { }      // lets the panel's colour melt from one scene's to the next's
 // Its own HTML and styles sit in a shadow root, so it can live inside any page without clashing.
-// alone: it is the whole page, so the address and title follow the subject. maps(id): shows a button to look up any species.
-export function mountFlocks(host, { alone = false, maps } = {}) {
+// alone: it is the whole page, so the address and title follow the subject. maps(id): shows a button to look up any species. help(id): shows one that opens the ending’s sheet for this subject.
+export function mountFlocks(host, { alone = false, maps, help } = {}) {
 const root = host.attachShadow({ mode: 'open' }); root.innerHTML = `<style>${CSS}</style>${HTML}`; const $ = q => root.querySelector(q), box = $('#stage'), less = matchMedia('(prefers-reduced-motion: reduce)'), IDS = Object.keys(SUBJECTS);
 const st = { id: null, pos: 0, shown: 0, show: 0, showTo: 0, t: 40, yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, play: null };
 // calm: nothing moves unless asked. It follows the device's reduced motion setting, also when that changes, until the pause button is used.
@@ -43,7 +43,7 @@ $('#call').onclick = () => { if (call.paused) { call.currentTime = 0; call.play(
 const dlg = $('#how'); $('#info').onclick = () => { $('#howto').innerHTML = howTo(S()); dlg.showModal(); dlg.scrollTop = 0 }; dlg.onclick = e => { if (e.target === dlg || e.target.closest('.x')) dlg.close() };
 pick.innerHTML = [['Rising', 1], ['Falling', 0]].map(([g, u]) => `<optgroup label="${g}">${IDS.filter(i => !!SUBJECTS[i].up === !!u).map(i => `<option value="${i}">${SUBJECTS[i].name}</option>`).join('')}</optgroup>`).join('');
 pick.onchange = () => choose(pick.value); const turn = d => choose(IDS[(IDS.indexOf(pick.value) + d + IDS.length) % IDS.length], d); $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
-$('#maps').hidden = !maps; $('#maps').onclick = () => maps(st.id);
+$('#maps').hidden = !maps; $('#why').hidden = !help; $('#why').onclick = () => help(st.id); $('#maps').onclick = () => maps(st.id);
 if (alone) addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SUBJECTS[h] && h !== st.id) choose(h) });
 
 // ---------- the world ----------
@@ -170,7 +170,7 @@ const CSS = `:host{display:block;color-scheme:light;color:var(--ink);font:18px/1
 .marks b{position:absolute;left:calc(var(--p)*1%);top:19px;transform:translateX(-50%);font-weight:500;white-space:nowrap}
 .marks.few b:first-of-type{transform:translateX(-14px)}.marks.few b:last-of-type{transform:translateX(calc(-100% + 14px))}
 [hidden]{display:none!important}
-#maps{border-color:var(--ink);color:var(--ink);background:#f6eedcb3;min-height:44px;pointer-events:auto;margin-top:8px}#maps:focus-visible{outline-color:var(--ink)}
+#maps,#why{border-color:var(--ink);color:var(--ink);background:#f6eedcb3;min-height:44px;pointer-events:auto;margin-top:8px}.off{display:flex;flex-wrap:wrap;gap:0 8px}#maps:focus-visible,#why:focus-visible{outline-color:var(--ink)}
 .btns{display:flex;gap:10px;align-items:center}
 button{all:unset;box-sizing:border-box;cursor:pointer;font:500 21px/1 var(--hand);color:var(--paper);border:1.5px solid var(--paper);border-radius:18px 14px 20px 12px/14px 20px 12px 18px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:color-mix(in srgb,var(--deep) 55%,transparent)}
 button[aria-pressed=true]{background:var(--paper);color:var(--deep)}
@@ -193,7 +193,8 @@ dialog button{color:var(--ink);border-color:var(--ink);background:none}dialog bu
   .btns button{flex:1 1 auto;padding:0 8px;font-size:19px;min-width:0}#play{min-width:5.6em}#info,#pause{flex:0 0 44px;padding:0}
   #pick.long{font-size:25px;padding-right:34px}#head p{font-size:19.5px}#way{font-size:19px;padding:3px 9px 4px}#yy{font-size:50px}#yy.long{font-size:33px}#nn{font-size:20px;min-width:0}#gone{font-size:20px}
 }
-@media (max-width:480px){.btns button span{display:none}#play{min-width:3.6em}}
+@media (max-width:480px){.btns button span,.off span{display:none}.off button{padding:0 11px;font-size:19.5px}#play{min-width:3.6em}}
+@media (max-width:350px){.off{gap:0 5px}.off button{padding:0 8px;font-size:17.5px}}
 @media (max-width:350px){#yy{font-size:42px}#yy.long{font-size:28px}.marks.few{font-size:15px}#pick{font-size:29px;padding-right:32px}#pick.long{font-size:19px}#nn{font-size:16px}#gone{font-size:19px}.now{gap:0 10px}.btns{gap:5px}.btns button{font-size:18px;padding:0 4px}.btns em{display:none}#call{min-width:36px}}
 @media (prefers-reduced-motion:reduce){#scene,#poster{transition:none}.ready>#poster{transition:none}}`;
 const HTML = `<div id="stage">
@@ -202,7 +203,7 @@ const HTML = `<div id="stage">
   <img id="flat" alt="">
   <div id="head"><h2 class="name">UK wildlife that is rising and falling</h2>
     <div class="choose"><span class="sel"><select id="pick" aria-label="Choose an animal or lichen"></select></span><button class="turn" id="prev" aria-label="Previous subject">‹</button><button class="turn" id="next" aria-label="Next subject">›</button></div>
-    <p><span id="way"></span><span id="key"></span></p><button id="maps" hidden>find any species on the maps</button></div>
+    <p><span id="way"></span><span id="key"></span></p><div class="off"><button id="why" hidden>why, and how to help</button><button id="maps" hidden>find any species<span>&nbsp;on the maps</span></button></div></div>
   <p class="none">This device can’t draw the paper scenes, but the numbers below still work.</p>
   <div id="panel">
     <div class="now"><div id="yy"></div><div id="nn"></div><div id="gone"></div></div>

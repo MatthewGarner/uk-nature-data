@@ -557,6 +557,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. They sit under "any species". Comebacks (K1, K2) is no longer a screen of its own: it sits beside them under "six that came back", and the River Tay beavers' button opens there. That leaves six screens. Its file is fetched only when it is opened.
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
+- "Want to help?" (HE) is the last screen, which makes seven: the wood, a year of one bird, risers and fallers, wild flowers, how early spring came, birds in each square, and this one.
 
 ## CP. Copy and labels (v19)
 
@@ -702,6 +703,18 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 **Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
 
+## HE. Want to help? (the ending, `site/help/`)
+
+The last screen: a paper garden with four things to tap (one creature, home, join in, give). It draws nothing from the site's own data. Every sentence, figure and link is in `site/help/data.js`, and each creature's sources are the links under its "Read more".
+
+- **Who is recommended.** The RSPB and the Wildlife Trusts, then groups that work with a species on this site. Nobody paid. The buttons go to each group's own page.
+- **"What's behind it" keeps the doubt in.** Where the cause is not known (Swift, Starling) it says so. Nothing people did is credited for the Chiffchaff. "Does it work?" appears only where there is something to report, and says when a local gain has not changed the UK trend.
+- **What kind of number.** Swift: nests in use in one suburb of Winchester, 2018 and 2026. Turtle Dove: estimated breeding pairs in western Europe, 2021 to 2024. High Brown Fritillary: butterflies counted at one Welsh site. Crane and White Stork: UK pairs or young in the year named. Long grass: butterfly numbers in gardens with long grass against gardens without, Butterfly Conservation's garden counts ("up to" is the study's upper figure). House Sparrows: a link found across 615 gardens, not a proof of cause.
+- **Pictures.** White-tailed Eagle, Crane, White Stork and Pine Marten are cut from plates the site already uses (`site/ill/_sources.json`) by `scripts/cut_returned.py`. The rest come from MU and WD.
+- **Dates.** A sentence with a date in it lives in `DATED`, with a line for before, during and after, and the page picks one by the day in the UK. So the Big Garden Birdwatch line stops naming 2027 once 31 January has passed. Facts that age without a set day, here and elsewhere on the site, are listed in `CHECK` with a day to look again. `node scripts/dated.js` lists both. Add `?now=2027-01-30` to the address to see the page on another day.
+- **Links to it.** `#help` opens the site on this screen, and `#help=curlew` on one creature. The risers and fallers (MU) and the six that came back (K1) each open their own creature here.
+- **If it fails to load**, links to the Wildlife Trusts and the RSPB stay in its place.
+
 ## How to rerun everything
 
 ```
@@ -729,5 +742,7 @@ python3 -I scripts/fetch_audio_best.py RAW/audio2      # cleanest of up to 8 cli
 python3 -I scripts/geo.py RAW/geo SITE                  # postcode sectors, districts, towns -> 10 km squares
 python3 -I scripts/ods_json.py RAW/gov/Wild_bird_populations_in_the_UK_and_England.ods RAW/gov/wild_birds_2025.json
 python3 -I scripts/species_page.py RAW/gov/wild_birds_2025.json SITE   # long-run trends + song ink for the bird pages (SP)
+python3 -I scripts/cut_returned.py             # the four extra pictures in the ending (HE)
+node scripts/dated.js                          # dated lines that have run out, and facts due another look (HE)
 ```
 Random seeds are fixed (42 for M3/M6, 7 for E), so reruns give identical numbers.
