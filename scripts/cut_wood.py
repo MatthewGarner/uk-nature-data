@@ -1,8 +1,8 @@
-"""Cut the flowers, fungi, birds and butterflies of the paper wood out of the old plates and pack them on one sheet (METHODS, section WD).
-Usage: cut_wood.py PLATES_DIR site OUT_WEBP OUT_JSON
+"""Cut the flowers, fungi, birds and butterflies of the paper wood out of the old plates and pack them into one picture for each part of the year (METHODS, section WD).
+Usage: cut_wood.py PLATES_DIR site OUT_DIR OUT_JSON
   PLATES_DIR holds <name>.jpg, 1500 px wide, from iiif.archive.org: the item is in site/ill/_sources.json and the image number in PLATE below.
 Subjects without an image number use the site's own copy in site/ill. Outlines were traced by eye; the tidying is the same as in cut_plates.py."""
-import sys, json, numpy as np, cv2
+import sys, os, json, numpy as np, cv2
 from cut_plates import E3, tidy
 R = lambda k, p: [(x / k, y / k) for x, y in p]
 # name: (image number or None, crop, longest side on the sheet, how, outline). 'key' separates ink from plain paper; 'trace' trusts the outline
@@ -43,8 +43,10 @@ def finish(im, ink, side):                                       # cream scissor
     paper = np.where(cv2.GaussianBlur(cv2.dilate(ink, E3(mar)), (0, 0), mar * .5) > 127, 255, 0).astype(np.uint8); a = cv2.GaussianBlur(ink, (0, 0), 1)[..., None] / 255.0
     out = np.dstack([im * a + np.array([208, 228, 238]) * (1 - a), cv2.GaussianBlur(paper, (0, 0), .8)]).astype(np.uint8); x, y, w, h = cv2.boundingRect(paper); out = out[y:y+h, x:x+w]
     k = side * .9 / max(w, h); out = cv2.resize(out, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA); out[..., :3][out[..., 3] == 0] = (208, 228, 238); return out
+GROUPS = dict(autumn=['pennybun', 'flyagaric', 'amethyst'], always=['oak', 'robin', 'lichen'], winter=['snowdrop', 'elfcup', 'velvet', 'redwing', 'brambling'], spring=['celandine', 'primrose', 'anemone', 'bluebell', 'cuckooflower', 'brimstone'], birds=['chiffchaff', 'willow-warbler', 'blackcap', 'cuckoo'], summer=['speckled-wood', 'silver-washed', 'dryad', 'beefsteak'])
+SPOT = dict(always=(976, 0))                                    # beside the autumn picture
 if __name__ == '__main__':
-    IN, SITE, WEBP, JS = sys.argv[1:5]; cut = {}
+    IN, SITE, OUT, JS = sys.argv[1:5]; cut = {}
     for k, (n, crop, side, how, pts) in PLATE.items():
         im = cv2.imread(f'{IN}/{k}.jpg' if n else f'{SITE}/ill/{FILE.get(k, k)}.jpg'); x0, y0, x1, y1 = crop or (0, 0, im.shape[1], im.shape[0]); im = im[y0:y1, x0:x1].copy(); inside = np.full(im.shape[:2], 255, np.uint8)
         if pts: inside[:] = 0; cv2.fillPoly(inside, [np.int32(np.array(pts))], 255)
@@ -54,9 +56,16 @@ if __name__ == '__main__':
     b[..., :3] = (c * (1 - bell) + (c * .55 + c.mean(2, keepdims=True) * .45) * np.array([1.12, .70, .78]) * bell).clip(0, 255)   # the plate's bells have faded: bring them back towards blue
     def small(path, side): i = cv2.imread(path, cv2.IMREAD_UNCHANGED); s = side / max(i.shape[:2]); return cv2.resize(i, (round(i.shape[1] * s), round(i.shape[0] * s)), interpolation=cv2.INTER_AREA)
     cut['chiffchaff'] = small(f'{SITE}/3d/cut/chiffchaff.webp', 440); cut['lichen'] = small(f'{SITE}/3d/cut/parmotrema.webp', 300); cut['robin'] = small(f'{SITE}/ill/robin-cut.png', 440)
-    S = 2048; print({k: i.shape[:2] for k, i in cut.items()}); sheet = np.zeros((S, S, 4), np.uint8); sheet[..., :3] = (208, 228, 238); at = {}; x = y = row = 8; row = 0
-    for k, i in sorted(cut.items(), key=lambda q: -q[1].shape[0]):
-        h, w = i.shape[:2]
-        if x + w + 8 > S: x = 8; y += row + 8; row = 0
-        assert y + h + 8 <= S, k; sheet[y:y+h, x:x+w] = i; at[k] = [round(x / S, 5), round(1 - (y + h) / S, 5), round(w / S, 5), round(h / S, 5)]; x += w + 8; row = max(row, h)
-    cv2.imwrite(WEBP, sheet, [cv2.IMWRITE_WEBP_QUALITY, 82]); json.dump(at, open(JS, 'w')); print(y + row, len(at))
+    # one picture for each part of the year, so that only what is out now has to arrive first. They share one 2048-pixel sheet on the device
+    S, T = 2048, 2176; at = {}; files = {}; top = 0; beside = None                      # width and height of that sheet
+    for name, ks in GROUPS.items():
+        x = y = 8; row = 0; put = {}; wide = 0
+        for k in sorted(ks, key=lambda k: -cut[k].shape[0]):
+            h, w = cut[k].shape[:2]
+            if x + w + 8 > S: x = 8; y += row + 8; row = 0
+            put[k] = (x, y); x += w + 8; row = max(row, h); wide = max(wide, x)
+        high = y + row + 8; wide += -wide % 4; high += -high % 4; pic = np.zeros((high, wide, 4), np.uint8); pic[..., :3] = (208, 228, 238)
+        ox, oy = SPOT.get(name) or (0, top); top = max(top, oy + high)
+        for k, (x, y) in put.items(): h, w = cut[k].shape[:2]; pic[y:y+h, x:x+w] = cut[k]; at[k] = [round((ox + x) / S, 5), round(1 - (oy + y + h) / T, 5), round(w / S, 5), round(h / T, 5)]
+        cv2.imwrite(f'{OUT}/wood-{name}.webp', pic, [cv2.IMWRITE_WEBP_QUALITY, 74]); files[name] = dict(x=ox, y=T - oy - high, has=list(put)); print(name, pic.shape, os.path.getsize(f'{OUT}/wood-{name}.webp'))
+    assert top <= T, top; json.dump(dict(at=at, files=files, size=[S, T]), open(JS, 'w'))
