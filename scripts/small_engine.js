@@ -1,7 +1,7 @@
 // A small 3D engine for the paper scenes: flat lit sheets, one sun with soft shadows, a sky light, and our own shaders.
-// TRIAL, on this branch only: built over site/3d/three.min.js in place of three.js 0.187.0, to see whether it is worth it (see small_engine.md).
+// It is built into site/3d/three.min.js, which held three.js 0.187.0 until December 2026 (why, how it was checked and its limits: small_engine.md).
 //   npm i three@0.187.0 esbuild && npx esbuild scripts/small_engine.js --bundle --minify --format=esm --outfile=site/3d/three.min.js --banner:js="/* Small paper engine. Lighting and shadow sums from three.js (MIT, three.js authors); earcut (ISC, Mapbox). */"
-// To go back: git checkout main -- site/3d/three.min.js
+// To go back to three.js: git checkout 072af4e -- site/3d/three.min.js, or rebuild it with three_parts.js
 // It answers to the same names as the parts of three.js the scenes use, so none of the scene files need changes. It only knows what they use today.
 // The lighting and shadow sums are three.js's (MIT), so that the pictures match. WebGL 2 only.
 import earcut from 'three/src/extras/lib/earcut.js';

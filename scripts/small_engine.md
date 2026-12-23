@@ -1,6 +1,6 @@
-# Trial: a small 3D engine of our own (23 December 2026)
+# A small 3D engine of our own (23 December 2026)
 
-Not on the live site. On this branch `site/3d/three.min.js` is built from `scripts/small_engine.js` instead of three.js. No other site file is changed, so going back is that one file.
+`site/3d/three.min.js` is built from `scripts/small_engine.js` instead of three.js (the file keeps its old name, so nothing else had to change). To go back: `git checkout 072af4e -- site/3d/three.min.js`.
 
 | | three.js | small engine |
 |---|---|---|
@@ -18,7 +18,7 @@ The two wood rows were timed on the site as of PR 23 (first picture in the page,
 
 **Behaviour.** Twelve changes of subject, a resize and a walk of 52 weeks leave no growing pile of things on the graphics chip. After the device takes the graphics chip away and gives it back, both scenes draw again. The first version failed that test in the wood; fixed.
 
-**Not tested.** Everything here ran in Chromium with a software graphics chip. No iPhone, Safari, Firefox or real phone graphics chip. Starting the shaders is likely to cost different time there.
+**Tested on a phone:** the wood, once, on an iPhone (looked at in stills from a screen recording: nothing missing). **Not tested:** the risers and fallers on an iPhone, Android phones, Firefox. The figures above come from Chromium with a software graphics chip. Starting the shaders is likely to cost different time there.
 
 **What it would mean to keep.** About 200 dense lines that are ours to mend. It knows only what the scenes use today: one sun, one sky light, flat matt paper, linear fog, our own shaders. New kinds of light or model would need adding, or three.js back. It leaves out three.js's workarounds for particular phones, and skipping of things out of view.
 
