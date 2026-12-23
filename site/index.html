@@ -443,7 +443,7 @@ html.walking{scroll-snap-type:none}
 #maps{position:fixed;inset:0;z-index:38;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 #maps.open{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #maps .wrap{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
-#mapsX{align-self:flex-start;margin-top:calc(env(safe-area-inset-top,0px) + 14px);min-height:40px}
+#maps .mtop{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:calc(env(safe-area-inset-top,0px) + 14px)}#mapsX,#mview button{min-height:40px;box-sizing:border-box;white-space:nowrap}#mview button{display:inline-flex;align-items:center}@media (max-width:760px){#maps .mtop{gap:6px}#mview{gap:6px}}@media (max-width:350px){#mapsX,#mview button{font-size:17px;padding:2px 7px}#mview,#maps .mtop{flex-wrap:nowrap;gap:4px}}
 #maps section{min-height:0;flex:1;padding-top:14px}
 html.maps #dots,html.maps #guide{visibility:hidden}
 </style>
@@ -479,18 +479,6 @@ html.maps #dots,html.maps #guide{visibility:hidden}
 <section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
 <div class="wrap">
 
-
-
-<section aria-label="Comebacks">
-  <div class="plate-h"><h2>Six animals that came back</h2><h2 class="ty" hidden>Beavers on the River Tay</h2><span class="hand">All six were lost from Britain, or very nearly. Now they are spreading again.<br><br>Each dot is a 10 km square where the animal was recorded at least once since 1990. Its colour is the decade of the first record there. ✚ marks where people released them. ○ marks where they turned up without a planned release.<br><br>The bars count the squares with a record in each decade. The last bar covers only 2020–26.<br><br>This shows where an animal has been seen, not where it lives. A stork passing over counts. Many more people send in sightings now than in the 1990s, which explains some of the spread, but not all: nearly every square already had bird records back then. Some eagle and crane sites are kept vague to protect the nests.<br><br>Source: records shared on GBIF. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (K1).</span></div>
-  <div class="cap" data-for="tay">Beavers leave plain signs: a felled birch, a pile of peeled sticks, a dam across a ditch. Surveyors walked and paddled the rivers around the Tay three times to look for them.<br><br>Each dot is a 1 km square where they found signs. Its colour is the survey that first found them there: dark brown for 2012, orange-brown for 2017–18 and green for 2020–21. Squares stay on the map once found, even if a later survey found nothing there.<br><br>The bars count beaver territories: stretches of water held by beavers, most often one family. There were 39 in 2012, 114 in 2017–18 and 251 in 2020–21. The newest survey, in 2024–26, counted 349 for certain and perhaps 405, over a wider area that takes in the Forth. Its records have not been published yet, so it is not on the map.<br><br>The surveys were not equal. The first was quick, and later ones covered more water, so part of the spread is better looking. The dots are placed to the nearest kilometre or so.<br><br>Sources: NatureScot surveys, shared on GBIF; NatureScot, November 2026, for the newest count. Rivers © OpenStreetMap contributors, through Overture Maps. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (K2).</div>
-  <p class="hint"><span class="dt">each dot is a 10 km square, coloured by when it was first seen there: </span><span class="mo">10 km squares, by when first seen: </span><span class="mk kk"><i style="background:#3b2a1c"></i><span class="dt">19</span>90s <i style="background:#8a6a44"></i><span class="dt">20</span>00s <i style="background:#8fae8c"></i><span class="dt">20</span>10s <i style="background:#2f7a6a"></i><span class="dt">20</span>20s</span> · ✚ released · ○ turned up unplanned</p>
-  <p class="hint ty" hidden>each dot is a 1 km square with beaver signs, first found in <span class="mk kk"><i style="background:#3b2a1c"></i>2012 <i style="background:#b4793a"></i>2017–18 <i style="background:#2f7a6a"></i>2020–21</span></p>
-  <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods" id="ktabs" role="group" aria-label="All of Britain or the River Tay" hidden><button data-v="gb" aria-pressed="true">Britain</button><button data-v="tay" aria-pressed="false">River Tay</button></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button></div></div>
-  <div class="watch kb"><div class="fig fill"><canvas id="kmap" aria-label="Map of Britain showing where the chosen animal has been recorded in each decade since 1990, with release sites marked"></canvas></div><div class="side" id="kside" aria-live="polite"></div></div>
-  <p class="src">GBIF records, 1990–2026 · seen there, not always living there</p>
-  <p class="src ty" hidden>NatureScot surveys · rivers © OpenStreetMap contributors</p>
-</section>
 
 
 <section aria-label="Flowering year">
@@ -538,7 +526,7 @@ html.maps #dots,html.maps #guide{visibility:hidden}
   <p class="src">BTO bird numbers model, 2007–09, brought up to date with Breeding Bird Survey trends</p>
 </section>
 
-<div id="maps" role="dialog" aria-label="Find any species" inert><div class="wrap"><button class="pill" id="mapsX" type="button">← back to the paper scenes</button>
+<div id="maps" role="dialog" aria-label="Species maps" inert><div class="wrap"><div class="mtop"><button class="pill" id="mapsX" type="button" aria-label="Back to the paper scenes">← back<span class="dt">&nbsp;to the paper scenes</span></button><div class="periods" id="mview" role="group" aria-label="Which maps to show"><button type="button" data-v="any" aria-pressed="true">any species</button><button type="button" data-v="kb" aria-pressed="false">six that came back</button></div></div>
 <section aria-label="Gains and losses" class="gains">
   <div class="plate-h"><h2>Who gained ground, and who lost it</h2></div>
   <div class="cap" data-for="known">These are familiar species, chosen because most people know them, whatever their fortunes.<br><br>For birds, the big figure is the change in how many breed in the UK, from the year shown to 2024. The map beside it shows something else: the 10 km squares where the bird bred in 1968–72 and in 2008–11. A common bird can lose most of its numbers and still be found nearly everywhere. The Starling has.<br><br>Sources: Defra, BTO, RSPB and JNCC for numbers; the national bird atlases for maps.</div>
@@ -550,6 +538,16 @@ html.maps #dots,html.maps #guide{visibility:hidden}
   <p class="hint" id="ghint"></p>
   <div class="plate" id="gplate"></div>
   <p class="src" id="gsrc"></p>
+</section>
+<section aria-label="Comebacks" hidden>
+  <div class="plate-h"><h2>Six animals that came back</h2><h2 class="ty" hidden>Beavers on the River Tay</h2><span class="hand">All six were lost from Britain, or very nearly. Now they are spreading again.<br><br>Each dot is a 10 km square where the animal was recorded at least once since 1990. Its colour is the decade of the first record there. ✚ marks where people released them. ○ marks where they turned up without a planned release.<br><br>The bars count the squares with a record in each decade. The last bar covers only 2020–26.<br><br>This shows where an animal has been seen, not where it lives. A stork passing over counts. Many more people send in sightings now than in the 1990s, which explains some of the spread, but not all: nearly every square already had bird records back then. Some eagle and crane sites are kept vague to protect the nests.<br><br>Source: records shared on GBIF. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (K1).</span></div>
+  <div class="cap" data-for="tay">Beavers leave plain signs: a felled birch, a pile of peeled sticks, a dam across a ditch. Surveyors walked and paddled the rivers around the Tay three times to look for them.<br><br>Each dot is a 1 km square where they found signs. Its colour is the survey that first found them there: dark brown for 2012, orange-brown for 2017–18 and green for 2020–21. Squares stay on the map once found, even if a later survey found nothing there.<br><br>The bars count beaver territories: stretches of water held by beavers, most often one family. There were 39 in 2012, 114 in 2017–18 and 251 in 2020–21. The newest survey, in 2024–26, counted 349 for certain and perhaps 405, over a wider area that takes in the Forth. Its records have not been published yet, so it is not on the map.<br><br>The surveys were not equal. The first was quick, and later ones covered more water, so part of the spread is better looking. The dots are placed to the nearest kilometre or so.<br><br>Sources: NatureScot surveys, shared on GBIF; NatureScot, November 2026, for the newest count. Rivers © OpenStreetMap contributors, through Overture Maps. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (K2).</div>
+  <p class="hint"><span class="dt">each dot is a 10 km square, coloured by when it was first seen there: </span><span class="mo">10 km squares, by when first seen: </span><span class="mk kk"><i style="background:#3b2a1c"></i><span class="dt">19</span>90s <i style="background:#8a6a44"></i><span class="dt">20</span>00s <i style="background:#8fae8c"></i><span class="dt">20</span>10s <i style="background:#2f7a6a"></i><span class="dt">20</span>20s</span> · ✚ released · ○ turned up unplanned</p>
+  <p class="hint ty" hidden>each dot is a 1 km square with beaver signs, first found in <span class="mk kk"><i style="background:#3b2a1c"></i>2012 <i style="background:#b4793a"></i>2017–18 <i style="background:#2f7a6a"></i>2020–21</span></p>
+  <div class="ctrl"><div class="pick" id="kpick" aria-label="Animal to follow"></div><div class="periods" id="ktabs" role="group" aria-label="All of Britain or the River Tay" hidden><button data-v="gb" aria-pressed="true">Britain</button><button data-v="tay" aria-pressed="false">River Tay</button></div><div class="periods"><button id="kplay" class="play" type="button">▶ watch them spread</button></div></div>
+  <div class="watch kb"><div class="fig fill"><canvas id="kmap" aria-label="Map of Britain showing where the chosen animal has been recorded in each decade since 1990, with release sites marked"></canvas></div><div class="side" id="kside" aria-live="polite"></div></div>
+  <p class="src">GBIF records, 1990–2026 · seen there, not always living there</p>
+  <p class="src ty" hidden>NatureScot surveys · rivers © OpenStreetMap contributors</p>
 </section>
 </div></div>
 
@@ -628,12 +626,12 @@ function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.style.width=w+
   const sec=cv.closest('section');if(sec&&sec.classList.contains('inked')&&cv._ink!=='wait'){cv._ink='done';return x}
   cv._ink='wait';if(!cv.isConnected)queueMicrotask(inkFlush);return recorder(x,cv)}
 /* ---------- Comebacks ---------- */
-let KD=null,KB={sp:'Beaver',upto:3,timer:null};
+let KD=null,KB={sp:'Beaver',upto:3,timer:null};      // the maps behind the paper scenes; comebacks.json is fetched the first time they are opened
 const KPL=()=>MOB.matches?'▶ play':'▶ watch them spread';
 const KCOL=['#3b2a1c','#8a6a44','#8fae8c','#2f7a6a'],KDEC=['1990s','2000s','2010s','2020s'];
 const KWHO={'Red Kite':'Hunted down to a handful of pairs in the hills of mid Wales by the 1930s. Set free in England and Scotland from 1989.','White-tailed Eagle':'Gone from Britain by 1918. Brought back to the island of Rum from 1975, and to the Isle of Wight from 2019.','Crane':'Gone for about 400 years. In 1979 a few came back to the Norfolk Broads by themselves.','White Stork':'The last known nest was in 1416. Released in Sussex from 2019. In 2020 wild chicks hatched there.','Beaver':'Hunted out by the 1500s for fur, meat and scent. Back on rivers in Scotland and Devon since the 2000s.','Pine Marten':'Clung on in the Scottish Highlands. Moved to Wales from 2015, then to England.'};
 function kFirst(m){let k=0;while(k<4&&!(m>>k&1))k++;return k}
-function drawKb(){const cv=$('#kmap');if(!cv||!KD)return;if(tayOn())return drawTay(cv);kSide();const box=cv.parentElement;const s=Math.min(box.clientWidth/COLS,(box.clientHeight||600)/ROWS);const W=s*COLS,H=s*ROWS;const x=setup(cv,W,H);
+function drawKb(){const cv=$('#kmap');if(!KD||!MAPS||MV!=='kb')return;if(tayOn())return drawTay(cv);kSide();const box=cv.parentElement;const s=Math.min(box.clientWidth/COLS,(box.clientHeight||600)/ROWS);const W=s*COLS,H=s*ROWS;const x=setup(cv,W,H);
   drawLand(x,s,0,0,.55);const o=KD.sp[KB.sp];const L=[];for(let i=0;i<o.c.length;i+=2)L.push([o.c[i],kFirst(o.c[i+1])]);L.sort((a,b)=>a[1]-b[1]);
   for(const [ci,k] of L){if(k>KB.upto)continue;const c=cells[ci];blob(x,(c.e+.5)*s,(ROWS-c.n-.5)*s,s*.5,ci+11,KCOL[k],k===3?.8:.88)}
   const fs=Math.max(13,Math.min(17,s*2.6));x.font=`${fs}px ${hand()}`;x.textBaseline='middle';
@@ -681,7 +679,9 @@ function taySide(){const box=$('#kside'),F=TAY.fam;box.innerHTML='';box.appendCh
   box.insertAdjacentHTML('beforeend','<p class="who">Beavers turned up here in the early 2000s. Nobody had planned it. They have since followed the water, from the big rivers up into the burns.</p><p class="who">Bars: territories counted in each survey. The dashed bar, 2024–26, takes in a wider area around the Tay and the Forth, and its records are not on the map yet.</p>')}
 function kPlay(){const b=$('#kplay');if(KB.timer){clearInterval(KB.timer);KB.timer=null;KB.upto=3;b.textContent=KPL();drawKb();return}
   KB.upto=0;b.textContent='❚❚ '+KLAB(0);drawKb();KB.timer=setInterval(()=>{KB.upto++;if(KB.upto>KMAX()){clearInterval(KB.timer);KB.timer=null;KB.upto=3;b.textContent=KPL();return}b.textContent='❚❚ '+KLAB(KB.upto);drawKb()},2200)}
-function buildKb(){if(!KD||!KD.sp)return;picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;kbText();drawKb()});$('#ktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTay(b.dataset.v==='tay'));kbText();$('#kplay').onclick=kPlay;$('#kplay').textContent=KPL();drawKb()}
+async function showKb(){if(!KD){const n=$('#kside');n.innerHTML='<p class="hand">fetching the maps…</p>';try{KD=await J('comebacks.json')}catch(e){n.innerHTML='<p class="hand">These maps did not load. Tap “six that came back” to try again.</p>';return}}
+  if(MAPS&&MV==='kb')buildKb()}
+function buildKb(){picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;kbText();drawKb()});$('#ktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTay(b.dataset.v==='tay'));kbText();$('#kplay').onclick=kPlay;$('#kplay').textContent=KPL();drawKb()}
 function maskMap(o){const m=new Map();for(let i=0;i<o.c.length;i+=2)m.set(o.c[i],o.c[i+1]);return m}
 function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end();meRing(ctx,s,ox,oy)}
 /* your square, ringed on every map */
@@ -1138,7 +1138,7 @@ const GSUB={
     hint:d=>(d==='known'?WHY.known():(G.d[d].length<10?`the ${G.d[d].length} clear`:'the 10 biggest clear')+` ${d==='up'?'rises':'falls'} among ${G.d.of} ${k}`)+' · '+DOT+GKEY('both times','new','not refound'),src:()=>`Records shared on GBIF, ${G.d.when.replace(' → ',' and ')} · trust the figure over the map`}])),
   intro:{l:'Introduced birds',cards:()=>GL.rank.intro.map(r=>()=>changeCard(r.n,r.o,r.a,r.b)),hint:()=>'birds that people brought here, now living wild: the 5 that spread most · '+DOT+GKEY('bred in 1968–72 and 2008–11','new','gone'),src:'Maps: 1968–72 and 2008–11, national bird atlases · UK numbers: Breeding Bird Survey'},
   winter:{l:'Summer birds now seen in winter',cards:()=>['Stonechat','Firecrest','Chiffchaff','Blackcap'].map(n=>()=>winterCard(n)),hint:()=>'four birds now found in many more places in winter · '+DOT+GKEY('1981–84 and 2007–11','new','gone')+' · <b>●</b> seen 2020–26',src:'Maps: winters of 1981–84 and 2007–11, national bird atlases · black dots: eBird, Birda and others'}};
-function showGains(){if(!MAPS)return;const g=GSUB[GL.sub],d=g.views?GL.dir:'up',pl=$('#gplate');
+function showGains(){if(!MAPS||MV!=='any')return;const g=GSUB[GL.sub],d=g.views?GL.dir:'up',pl=$('#gplate');
   $('#gdir').hidden=!g.views;$('.gains').classList.toggle('solo',!g.views);$('#gdir').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===GL.dir)));
   if(g.load&&!NG[GL.sub].d){const s=GL.sub;pl.innerHTML='';$('#ghint').textContent='fetching the '+s+'…';g.load().then(()=>{if(GL.sub===s)showGains()},()=>{if(GL.sub===s)$('#ghint').textContent=`The ${s} did not load. Choose them again to retry.`});return}
   pl.innerHTML='';const picked=GL.picks.map(f=>()=>{const c=f();c.classList.add('picked');return c});[...picked,...g.cards(d)].forEach(f=>pl.appendChild(f()));pl.scrollLeft=0;$('#ghint').innerHTML=g.hint(d);$('#gsrc').textContent=typeof g.src==='function'?g.src():g.src}
@@ -1173,20 +1173,22 @@ function buildFind(){const dl=$('#towns');placesReady().then(()=>{dl.innerHTML=O
     const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, where we have no bird numbers`;return}
     msg.textContent=`${r.what} → ${cells[i].h}`;setSquare(i)}))}
 /* ---------- Phone layer: sheets, chapter dots, tabs ---------- */
-let SHEET=null,MAPS=false;
+let SHEET=null,MAPS=false,MV='any';
+function mapsView(v){if(v!==MV)sndStop();MV=v;kStop();$('#maps').scrollTop=0;$('#mview').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));$('#maps section.gains').hidden=v!=='any';$('#kmap').closest('section').hidden=v!=='kb';if(v==='kb')showKb();else showGains()}
 /* the species cards and maps open over the paper scenes, with the scene's own subject first */
-async function openMaps(id){if(!GL.rank)return;const m=$('#maps'),n={beaver:null,lichen:'Parmotrema perlatum',fritillary:'High Brown Fritillary'}[id],g={lichen:'lichens',fritillary:'butterflies'}[id];
+async function openMaps(id){if(!GL.rank)return;const m=$('#maps'),n={lichen:'Parmotrema perlatum',fritillary:'High Brown Fritillary'}[id],g={lichen:'lichens',fritillary:'butterflies'}[id];
   MAPS=m._from=document.activeElement||true;m.inert=false;m.classList.add('open');document.documentElement.classList.add('maps');document.documentElement.style.overflow='hidden';m.scrollTop=0;$('#mapsX').focus({preventScroll:true});
-  GL.dir='known';GL.sub=g||'mix';GL.picks=[];$('#gsub select').value=GL.sub;
+  GL.dir='known';GL.sub=g||'mix';GL.picks=[];$('#gsub select').value=GL.sub;KB.sp=id==='red-kite'?'Red Kite':'Beaver';KB.tay=false;
+  mapsView(id==='beaver'?'kb':'any');
   if(g){showGains();try{await ngLoad(g)}catch(e){return}if(GL.sub!==g)return;const o=NG[g].d.sp[n];if(o)GL.picks=[()=>ngCard(o)]}
   else{const r=GL.all.find(r=>slugOf(r.n)===id);if(r)GL.picks=[()=>changeCard(r.n,r.o,r.a,r.b,true)]}showGains()}
-function closeMaps(){if(!MAPS)return;const m=$('#maps'),f=MAPS;MAPS=false;m.inert=true;m.classList.remove('open');document.documentElement.classList.remove('maps');document.documentElement.style.overflow='';if(SND.sec&&SND.sec.closest('#maps'))sndStop();if(f.focus)f.focus({preventScroll:true})}
+function closeMaps(){if(!MAPS)return;const m=$('#maps'),f=MAPS;MAPS=false;m.inert=true;m.classList.remove('open');document.documentElement.classList.remove('maps');document.documentElement.style.overflow='';kStop();if(SND.sec&&SND.sec.closest('#maps'))sndStop();if(f.focus)f.focus({preventScroll:true})}
 function openSheet(el){if(!MOB.matches&&el.id!=='about')return;if(SHEET&&SHEET!==el)SHEET.classList.remove('open');SHEET=el;
   if(!el.querySelector(':scope>.x')){const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';x.onclick=closeSheet;el.prepend(x)}
   el.scrollTop=0;el.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden'}
 function closeSheet(){if(SHEET)SHEET.classList.remove('open');SHEET=null;$('#scrim').classList.remove('on');document.documentElement.style.overflow=MAPS?'hidden':''}
 function noteOn(sec,k){if(sec.classList.contains('gains')){if(NG[GL.sub])return k==='ng';const kn=GSUB[GL.sub].views&&GL.dir==='known';if(k==='known')return kn&&GL.sub!=='plants';if(GL.sub==='mix')return k==='plants'||(k==='birds'&&!kn);return k===(GL.sub==='intro'?'birds':GL.sub)&&!(k==='birds'&&kn)}if(k==='fungi')return WG==='fungi';if(k==='tay')return KB.tay&&KB.sp==='Beaver';return k===SV}
-function buildPhone(){$('#mapsX').onclick=closeMaps;addEventListener('keydown',e=>{if(e.key==='Escape'&&MAPS&&!SHEET&&!$('#sp').classList.contains('open'))closeMaps()},true);$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll('button').forEach(b=>b.onclick=()=>mapsView(b.dataset.v));addEventListener('keydown',e=>{if(e.key==='Escape'&&MAPS&&!SHEET&&!$('#sp').classList.contains('open'))closeMaps()},true);$('#scrim').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
     sh.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})});
   // "how to read this": the long captions move into a sheet on phones
@@ -1400,14 +1402,14 @@ async function boot(){
   // the picker's other birds: asked for now, behind the map's own files, and finished before the big files start
   const flock=J('dens.flock.json',{priority:'low'}).then(d=>{if(!SPX){FD=unpackDens(d);flockArrived()}}).catch(()=>{});
   const after=Promise.all([first.catch(()=>{}),flock]).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
-    ...['names','credits','bbsnow','plantnow','recent','comebacks','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
+    ...['names','credits','bbsnow','plantnow','recent','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
   buildFlock();performance.mark('sf-first');await nextFrame();
-  const [b,dAll,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd,spx]=await after;SPX=spx;
-  DN=dAll;FD=null;flockArrived();PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
+  const [b,dAll,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,spx]=await after;SPX=spx;
+  DN=dAll;FD=null;flockArrived();PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  for(const f of [buildChanges,buildKb,buildClock,buildCards,buildSprings,drawStripes,buildDens,buildChorus,buildFind]){f();await nextFrame()}
+  for(const f of [buildChanges,buildClock,buildCards,buildSprings,drawStripes,buildDens,buildChorus,buildFind]){f();await nextFrame()}
   buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;performance.mark('sf-built');robinIn();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{showSpring();drawDens();if(CH.on)drawChorus();drawClock();drawStripes();drawKb();FL.s=0},150)});
   document.fonts&&document.fonts.ready.then(()=>{CH.plc={};drawTally()});
