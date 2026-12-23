@@ -1,9 +1,9 @@
 // One paper world, eleven subjects: what is rising and what is falling. The figures are real; the scenes are made up.
-import * as T from './three.min.js';
-import * as P from './paper.js';
+// This file is only the page parts and the figures, so it is small and quick. The first subject's scene is shown as a finished picture
+// (poster/kite-*.webp) while the 3D is fetched and made behind it, a piece at a time.
 import { SUBJECTS, figures, howTo } from './subjects.js';
-import { SCENES, drawing } from './scenes.js';
-import { pageTurn } from './turn.js';
+let T, P, SCENES, drawing, pageTurn; const heavy = async () => { [T, P, { SCENES, drawing }, { pageTurn }] = await Promise.all([import('./three.min.js'), import('./paper.js'), import('./scenes.js'), import('./turn.js'), import('./movers.js')]) };
+const rest = () => new Promise(f => { const c = new MessageChannel(); c.port1.onmessage = f; c.port2.postMessage(0) });      // let the page breathe
 
 
 try { self.CSS.registerProperty({ name: '--deep', syntax: '<color>', inherits: true, initialValue: '#211a1e' }) } catch (e) { }      // lets the panel's colour melt from one scene's to the next's
@@ -47,20 +47,19 @@ $('#maps').hidden = !maps; $('#maps').onclick = () => maps(st.id);
 if (alone) addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SUBJECTS[h] && h !== st.id) choose(h) });
 
 // ---------- the world ----------
-const canvas = $('#scene'); let W = null, now = null, pal = null; try { W = P.world(canvas) } catch (e) { box.classList.add('no3d', 'ready') }
-const page = W && pageTurn(W); let ask = 0, came = false, hold = 0;
-const FOV = 30, tan = Math.tan(FOV / 2 * Math.PI / 180), aim = new T.Vector3(); let dist = 45, F = null;
+const canvas = $('#scene'); let W = null, now = null, pal = null, page = null, up = false, made = ''; let ask = 0, came = false, hold = 0;
+const FOV = 30, tan = Math.tan(FOV / 2 * Math.PI / 180), view = { y: 0 }; let dist = 45, F = null;
 // A phone sees a tall slice of the world, a wide screen a broad one. Settings are built to fit, so every bird that is counted can be seen.
 function frame() {
   const w = canvas.clientWidth, h = canvas.clientHeight, A = w / h, panel = $('#panel').offsetHeight / h, head = Math.min(.3, $('#head').offsetHeight / h), H = Math.max(24, 19 / A), tall = A < .9, cy = tall ? H * .5 - 5.6 - H * panel : 4.4;
-  dist = H / 2 / tan; aim.set(0, cy, 0); Object.assign(W.cam, { fov: FOV, aspect: A, far: dist + 60, near: 4 }); W.cam.updateProjectionMatrix();
+  dist = H / 2 / tan; view.y = cy; Object.assign(W.cam, { fov: FOV, aspect: A, far: dist + 60, near: 4 }); W.cam.updateProjectionMatrix();
   const see = z => { const hh = (dist - z) * tan; return { l: -hh * A, r: hh * A, b: cy - hh, t: cy + hh, h: hh * 2, w: hh * 2 * A } };
   const base = (z, i) => { const s = see(z), q = tall ? [.075, .035, -.005] : [.04, -.03, -.095], a = Math.floor(i), b = Math.min(2, a + 1); return s.b + s.h * ((tall ? panel : Math.max(panel, .13)) + q[a] + (q[b] - q[a]) * (i - a)) };
   F = { W, tall, see, base, panel, head, wake: sh => { came = true; W.touch(!!sh); wake() } };
 }
 function build() {
   if (now) { P.clear(now.back); P.clear(now.front); now.mover.mesh.removeFromParent(); now.mover.free(); if (pal) { pal.userData.free(); P.clear(pal) } }
-  const s = S(); now = SCENES[st.id](F, s); now.front.traverse(m => m.layers.set(P.FRONT)); W.scene.add(now.back, now.front); W.stage.add(now.mover.mesh); W.hemi.color.set(now.light[0]); W.hemi.groundColor.set(now.light[1]);
+  const s = S(); made = st.id; now = SCENES[st.id](F, s); now.front.traverse(m => m.layers.set(P.FRONT)); W.scene.add(now.back, now.front); W.stage.add(now.mover.mesh); W.hemi.color.set(now.light[0]); W.hemi.groundColor.set(now.light[1]);
   pal = drawing(st.id, F, F.wake); if (pal) W.scene.add(pal); box.style.setProperty('--deep', now.dark);
   const u = now.mover.u; if (s.bird) {
     const v = F.see(0), floor = -.6, top = v.t - v.h * (F.tall || ['red-kite', 'swift', 'curlew'].includes(st.id) ? F.head + .02 : .05), ry = (top - floor) / 2, E = u.uExt.value, M = u.uMid.value;
@@ -73,23 +72,23 @@ function build() {
 async function choose(id, dir) {
   const mine = ++ask; pick.value = id; if (id === st.id) return; const img = new Image(); img.crossOrigin = 'anonymous'; img.src = plate(id);
   await Promise.race([img.decode().catch(() => { }), new Promise(r => setTimeout(r, 1500))]); if (mine !== ask) return;
-  const turning = W && F && seenIt && !document.hidden; if (turning) { draw(); page.keep(dir || Math.sign(IDS.indexOf(id) - IDS.indexOf(st.id)), calm); came = false; hold = 0 }
+  const turning = up && seenIt && !document.hidden; if (turning) { draw(); page.keep(dir || Math.sign(IDS.indexOf(id) - IDS.indexOf(st.id)), calm); came = false; hold = 0 }
   set(id); for (const e of root.querySelectorAll('#head p,.now,.marks')) e.animate({ opacity: [0, 1] }, { duration: 500, delay: turning && !calm ? 420 : 0, fill: 'backwards' });
 }
 const plate = id => `3d/cut/${id === 'lichen' ? 'parmotrema' : id}.webp`;
 function set(id, first) {
   const s = SUBJECTS[id]; if (st.play) playing(false); call.pause(); callOff(); st.id = id; pick.value = id; pick.classList.toggle('long', s.name.length > 14); if (alone) document.title = `${s.name}: rising and falling`;
   $('#key').textContent = s.key; $('#way').textContent = s.up ? 'rising' : 'falling'; $('#way').className = s.up ? 'up' : 'down'; $('#call').hidden = !s.call; if (s.call) call.src = `audio/${id}.mp3`;
-  $('#miss').textContent = s.up ? 'mark the new' : 'show the lost'; st.show = st.showTo = 0; $('#miss').setAttribute('aria-pressed', false); $('#flat').src = plate(id);
+  $('#miss').textContent = s.up ? 'mark the new' : 'show the lost'; st.show = st.showTo = 0; $('#miss').setAttribute('aria-pressed', false); if (box.classList.contains('no3d')) $('#flat').src = plate(id);
   Object.assign(yr, { min: s.from, max: s.to, step: 'any' }); const marks = s.bird ? s.years.map(y => [y, y]) : s.steps.map((q, i) => [i, q[0]]), at = p => (p - s.from) / (s.to - s.from) * 100;
   $('#marks').innerHTML = marks.map(([p, l]) => `<i style="--p:${at(p)}"></i>` + (l === 2019 ? '' : `<b style="--p:${at(p)}">${l}</b>`)).join(''); $('#marks').classList.toggle('few', !s.bird);
   st.pos = st.shown = s.from; yr.value = s.from; label(); if (!first && alone) { try { history.replaceState(null, '', '#' + id) } catch (e) { } }
-  if (W && F) { frame(); build(); draw(); wake() }
+  if (up) { frame(); build(); draw(); wake() } else poster()
 }
 // Resizing wipes the canvas, so every resize is followed at once by a new drawing. Without that the screen flashes blank.
 let ratio = Math.min(devicePixelRatio || 1, 2), was = '', shape = '';
 function resize() {
-  if (!W || !canvas.clientWidth) return; const k = [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join(); if (k === was) return wake(); was = k; page.end();
+  if (!up || !canvas.clientWidth) return; const k = [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join(); if (k === was) return wake(); was = k; page.end();
   W.resize(canvas.clientWidth, canvas.clientHeight, ratio); frame(); build(); draw(); wake();
 }
 // drag to look around the edges of the paper
@@ -104,12 +103,12 @@ function draw() {
   const s = S(), start = s.up ? s.live(s.from) : null; now.mover.step(st.t, s.live(st.shown), st.show, start, s.live2?.(st.shown));
   const look = st.yaw.toFixed(4) + st.pitch.toFixed(4); if (look !== looked) { looked = look; W.touch() }
   if (pal) { const d = pal.userData; pal.position.x = d.x + d.side * Math.max(0, d.side * st.yaw) * 22 }      // the branch always reaches in from the edge
-  const c = Math.cos(st.pitch); W.cam.position.set(aim.x + Math.sin(st.yaw) * c * dist, aim.y + Math.sin(st.pitch) * dist, Math.cos(st.yaw) * c * dist); W.cam.lookAt(aim); W.draw();
+  const c = Math.cos(st.pitch); W.cam.position.set(Math.sin(st.yaw) * c * dist, view.y + Math.sin(st.pitch) * dist, Math.cos(st.yaw) * c * dist); W.cam.lookAt(0, view.y, 0); W.draw();
 }
 function tick(time) {
   run = 0; const real = last ? time - last : 16, dt = Math.min(real, 60) / 1000, s = S(); last = time;
   if (st.play && !calm) { st.play.at ??= time; const p = st.play.from + (time - st.play.at) / 1000 * (s.to - s.from) / (s.bird ? 14 : s.to * 2.2); setPos(p); if (p >= s.to) playing(false) }
-  if (!W) { if (st.play && !calm) wake(); return }
+  if (!up) { if (st.play && !calm) wake(); return }
   if (!calm) st.t += dt; const ease = calm ? 1 : 1 - Math.exp(-dt * 7), near = (a, b, e) => Math.abs(b - a) < 3e-4 ? b : a + (b - a) * e;
   st.yaw = near(st.yaw, st.yawTo, ease); st.pitch = near(st.pitch, st.pitchTo, ease); st.show = near(st.show, st.showTo, calm ? 1 : 1 - Math.exp(-dt * 3)); st.shown = near(st.shown, st.pos, s.bird || calm ? 1 : 1 - Math.exp(-dt * 3));
   // If most of the last 90 frames were slower than 25 a second, use a softer picture, twice at most. 30 a second is normal in low power mode and is left alone.
@@ -122,11 +121,24 @@ function wake() { if (!run && seenIt) run = requestAnimationFrame(tick) }     //
 new IntersectionObserver(e => { seenIt = e[0].isIntersecting; last = 0; if (!seenIt) { if (st.play) playing(false); call.pause(); callOff() } wake() }).observe(canvas);
 document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) { call.pause(); callOff() } });
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { build(); wake() });
-still(calm); const asked = alone && location.hash.slice(1); set(SUBJECTS[asked] ? asked : 'red-kite', true); resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
+
+// ---------- first the finished picture, then the living one ----------
+// The tall picture was made 390 wide with its panel 174 high. The ground lies a fixed distance above the panel, so it is hung from there.
+function poster() { const p = $('#poster'), tall = canvas.clientWidth / canvas.clientHeight < .9; p.hidden = st.id !== 'red-kite'; if (p.hidden || p.src) return; p.classList.toggle('tall', tall); if (tall) p.style.bottom = $('#panel').offsetHeight - PANEL * canvas.clientWidth / 390 + 'px'; if (made === '') box.style.setProperty('--deep', '#22382d'); p.src = `3d/poster/kite-${tall ? 'tall' : 'wide'}.webp` }
+still(calm); const asked = alone && location.hash.slice(1); set(SUBJECTS[asked] ? asked : 'red-kite', true);
+(async () => {
+  await Promise.race([$('#poster').hidden ? 0 : $('#poster').decode().catch(() => { }), new Promise(f => setTimeout(f, 4000))]); box.classList.add('shown');
+  try { await heavy(); await rest(); W = P.world(canvas); page = pageTurn(W) } catch (e) { console.warn(e); W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id); return }
+  await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { frame(); build(); await rest(); await W.compile() }
+  up = true; resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); box.classList.add('ready');
+  if (new URLSearchParams(location.search).has('test')) Object.assign(self, { flocks: { draw, st, root, W, panel: $('#panel').offsetHeight, stop() { seenIt = false; cancelAnimationFrame(run); run = 1 } } });
+})();
 }
+const PANEL = 174;
 const CSS = `:host{display:block;color-scheme:light;color:var(--ink);font:18px/1.4 'EB Garamond',Georgia,serif;text-align:left;--paper:#f6eedc;--ink:#2a2119;--deep:#211a1e;--sun:#f0a56c;--hand:'Caveat','Segoe Print','Bradley Hand',cursive;--disp:'IM Fell English',Georgia,serif}
 *{box-sizing:border-box}
 #stage{transition:--deep .9s;background:#f3cdb6;position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .3s}#poster.tall{height:auto;top:auto;box-shadow:0 50px #2c4b3a}.shown>#poster{opacity:1}.ready>#poster{visibility:hidden;transition:visibility 0s 1s}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .9s}
 #scene:active{cursor:grabbing}.ready>#scene{opacity:1}
 #head{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px 0 max(28px,env(safe-area-inset-left,0px));pointer-events:none;color:var(--ink)}
@@ -171,7 +183,7 @@ dialog{border:0;padding:26px 26px 22px;max-width:min(540px,calc(100vw - 28px));m
 dialog::backdrop{background:#211a1e99}
 dialog h2{outline:0;font:400 28px/1.05 var(--disp);margin:0 0 10px}dialog p{margin:0 0 10px}
 dialog button{color:var(--ink);border-color:var(--ink);background:none}dialog button:focus-visible{outline-color:var(--ink)}
-.none{display:none}#flat{display:none}#stage.no3d #flat{display:block;position:absolute;left:50%;top:20%;transform:translateX(-50%);max-height:34%;max-width:70%}#stage.no3d #pause{display:none}#stage.no3d .none{display:block;position:absolute;inset:57% 28px auto;font:500 24px/1.2 var(--hand)}#stage.no3d #panel{background:var(--deep);padding-top:12px}
+.none{display:none}#flat{display:none}#stage.no3d #flat{display:block;position:absolute;left:50%;top:20%;transform:translateX(-50%);max-height:34%;max-width:70%}#stage.no3d #poster{display:none}#stage.no3d:has(#maps:not([hidden])) #flat{top:28%;max-height:27%}#stage.no3d #pause{display:none}#stage.no3d .none{display:block;position:absolute;inset:57% 28px auto;font:500 24px/1.2 var(--hand)}#stage.no3d #panel{background:var(--deep);padding-top:12px}
 #panel::before{content:'';position:absolute;inset:-26px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--deep) 72%,transparent) 60%)}
 @media (max-width:1080px){.marks.few{font-size:15.5px}#panel{grid-template-columns:auto minmax(0,1fr)}.btns{grid-column:1/3;justify-self:end}}
 @media (max-width:760px){
@@ -183,8 +195,9 @@ dialog button{color:var(--ink);border-color:var(--ink);background:none}dialog bu
 }
 @media (max-width:480px){.btns button span{display:none}#play{min-width:3.6em}}
 @media (max-width:350px){#yy{font-size:42px}#yy.long{font-size:28px}.marks.few{font-size:15px}#pick{font-size:29px;padding-right:32px}#pick.long{font-size:19px}#nn{font-size:16px}#gone{font-size:19px}.now{gap:0 10px}.btns{gap:5px}.btns button{font-size:18px;padding:0 4px}.btns em{display:none}#call{min-width:36px}}
-@media (prefers-reduced-motion:reduce){#scene{transition:none}}`;
+@media (prefers-reduced-motion:reduce){#scene,#poster{transition:none}.ready>#poster{transition:none}}`;
 const HTML = `<div id="stage">
+  <img id="poster" alt="" fetchpriority="high">
   <canvas id="scene" role="img" aria-label="A scene cut from paper. The animals in it grow or shrink in number as the years go by."></canvas>
   <img id="flat" alt="">
   <div id="head"><h2 class="name">UK wildlife that is rising and falling</h2>

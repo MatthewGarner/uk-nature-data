@@ -554,9 +554,9 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
 **Seven screens (whole-site preview, December 2026).** No figure was recalculated.
-- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
+- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box. A place given in the wood is used by every map, and is shown there too.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. The River Tay beavers have no card, so that button opens the general list.
-- The wood loads first (about 0.9 MB with fonts). The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
+- A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
 
 ## CP. Copy and labels (v19)
 
@@ -679,7 +679,7 @@ The third screen of the main site, also a page of its own. Eleven subjects are c
 
 ## WD. A paper wood through the year (`site/wood.html`)
 
-The opening of the main site, also a page of its own. Scrolling walks down a path from January to December. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
+The opening of the main site, also a page of its own. Scrolling walks down a path for a year, starting on today's date. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
 
 **Weekly curves** (`scripts/wood_season.py`, written to `site/3d/wood.json`). Each subject has a level from 0 to 1 for each week. Every card has a fixed rank and stands while its rank is below the level, so more of them stand nearer the best weeks. Levels are scaled to each subject's own best week and can't be compared between subjects.
 - **Flowers (6):** the petals of section F, kept only inside the flowering months of the Plant Atlas, easing in and out over two weeks. Without that step early leaves would count as flowers (Bluebell leaves are recorded from February).
@@ -690,11 +690,26 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 
 *Caveats.* All curves pool the whole UK and many years. The leaf notes are few (about 100 a week) and nearly half are Hazel. They say how many trees had *any* green leaves, so the paper wood fills out sooner in April than a real canopy does. In mid-winter Hazel is noted for its catkins, which favours "no leaves". Lichens on the trunks don't change with the season; "found more often than in the 1970s and 80s" is *Parmotrema perlatum*, +47% (sections NG and MU).
 
-**Pictures** (`scripts/cut_wood.py`): cut from the plates in `site/ill/_sources.json` and packed on one sheet (`site/3d/cut/wood.webp`). The Bluebell's faded bells are recoloured towards blue. All leaves are one drawn oak leaf, tinted.
+**Today and the hour.** The walk starts in the middle of the current week (UK date), and the sun's height is worked out for that moment from the date, the time and the place (declination and equation of time; within about half a degree) for 52.5° N, 1.5° W, or for the chosen square. Below 4° it says dawn or dusk, below -6° it says after dark. The colours of dusk and night are painted, not measured, the moon does not follow its real phase, and the hour fades to plain daylight over the first week and a bit of walking. `?now=2026-05-01T05:30Z` shows another moment.
 
-**Movement.** With reduced motion on, or the pause button pressed, the walk becomes 24 still pictures that melt into each other, and nothing else moves. Nothing is drawn while the page is hidden. Standing still, it draws 30 pictures a second at most; slow devices get a softer picture. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
+**A place, if someone gives one** (`scripts/wood_near.py`, written to `site/3d/near.json`, fetched 23 December 2026). A postcode or town becomes a 10 km square with the lookup of "Your square". It is kept only in the browser, under the same name as there. Steps:
+1. Count GBIF records from 2010 to 2026 per 10 km square, from density map tiles as in section K1, for 21 subjects and their four groups: all plants, all birds, all butterflies (six families), all fungi. Scarlet Elfcup is the whole genus *Sarcoscypha*.
+2. Add up the square and its eight neighbours, so about 15 km each way.
+3. Expected E = the group's records there x the subject's share of its group in Britain. Dividing by the group stops busy recording places from winning.
+4. E under 5: too few records to say. The subject stands as for the whole UK, and the page says so. (A square on Lewis or Shetland has this for several fungi.)
+5. No record at all: left out. Otherwise r = (records + 5) / (E + 5): under a third, a quarter as many are planted; under two thirds, half as many; else the usual number. Being commoner than usual adds nothing.
 
-**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut/wood.webp atlas.json`, `wood_season.py raw.json atlas.json site`.
+*Checks.* Around Ashford everything is planted, three subjects at half. Around Aviemore the Brimstone and Silver-washed Fritillary are missing and the Bluebell is at a quarter. *Caveats.* A share of records is not a count of plants or birds: it also follows what local recorders like to write down, and garden Snowdrops count. "No records" is not proof of absence. Dates are not made local: spring still comes as in the UK as a whole. The Robin, lichens, trees and leaves are the same everywhere. Northern Ireland is not on the squares used.
+
+**Standing still.** After three seconds a bird lands, then a plant or mushroom comes up beside the path, then a butterfly comes over. Each is drawn by chance from the subjects whose level is above 0.35 at that date and place (a Robin six times in ten or more). They leave when the walk goes on. With reduced motion they fade in as a new still picture after 3.5 and 7.5 seconds.
+
+**Pictures** (`scripts/cut_wood.py`): cut from the plates in `site/ill/_sources.json` into six files by season (`site/3d/cut/wood-*.webp`), each fetched about five weeks of walking before it is needed. The Bluebell's faded bells are recoloured towards blue. All leaves are one drawn oak leaf, tinted.
+
+**Speed.** A finished picture of the current week (`site/3d/poster/`, made by `scripts/wood_posters.js` from the wood itself, in daylight, for the whole UK) is shown first, and the 3D fades in over the same view. The wood is made in stretches of 20 units just ahead of the walker and thrown away behind. When you stand still the wood is drawn once and then only the birds, butterflies and falling leaves are drawn over it, 30 times a second at most. Nothing is drawn off screen or while the page is hidden, and slow devices get a softer picture. Measured on 23 December 2026 in a headless browser (390 x 664, 1.6 Mbps, 150 ms, processor slowed four times), before and after: something to look at 6.6 s and 1.6 to 1.8 s; the living wood 6.6 s and 4.1 to 4.4 s; longest freeze 2.3 s and 0.5 s; first download 742 and 502 kB. Drawing without a graphics chip at twice the pixels, middle of four dates: about 400 and 250 ms a picture while walking, 400 and 28 ms while standing still. Risers and fallers, the same way: first picture 2.3 s and 1.4 s, living scene 2.3 s and 3.4 s, longest freeze 1.0 s and 0.4 s, download 483 and 458 kB. No real phone has been measured.
+
+**Movement.** With reduced motion on, or the pause button pressed, the walk becomes 25 still pictures that melt into each other, and nothing else moves. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
+
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut atlas.json`, `wood_season.py raw.json atlas.json site`, `wood_near.py site/grid.json cache.json site/3d/near.json`, then `wood_posters.js` (see its first lines) after any change to how the wood looks.
 
 ## How to rerun everything
 

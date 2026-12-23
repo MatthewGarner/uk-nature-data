@@ -21,5 +21,5 @@ for k, n in BU.items():
 t = np.array([[sum(v[str(k)].get(str(w), 0) for v in raw['leaf'].values()) for w in range(1, 53)] for k in (37, 38, 39, 40)], float); s = smooth(smooth(t)); bud, green, gold, bare = s / s.sum(0)
 leaf = green + gold + .35 * bud; leaf = np.clip((leaf - .1) / (leaf.max() - .1), 0, 1); turn = gold / (green + gold + 1e-9); turn[(np.arange(52) < 30)] = 0; turn = np.clip((turn - .13) / .75, 0, 1); turn = np.where(np.arange(52) >= 30, np.maximum.accumulate(turn), 0)
 print('leaf notes', int(t.sum())); print('leaf', leaf.round(2).tolist()); print('turn', turn.round(2).tolist())
-json.dump({'on': {k: v.round(3).tolist() for k, v in out.items()}, 'leaf': leaf.round(3).tolist(), 'turn': turn.round(3).tolist(), 'at': atlas}, open(site + '/3d/wood.json', 'w'), separators=(',', ':'))
+json.dump({'on': {k: v.round(3).tolist() for k, v in out.items()}, 'leaf': leaf.round(3).tolist(), 'turn': turn.round(3).tolist(), **atlas}, open(site + '/3d/wood.json', 'w'), separators=(',', ':'))
 for k, v in out.items(): print(f'{k:15s}', ''.join(' .:-=+*#%@'[int(x * 9.99)] for x in v))

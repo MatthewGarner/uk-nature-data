@@ -100,6 +100,7 @@ export function world(canvas, sky = '#f8e3b4') {
     ren, scene, cam, sun, hemi, stage,
     sky(c) { skyc.set(c); stale = true }, touch(shadows) { stale = true; if (shadows) shade = true },
     resize(w, h, ratio) { ren.setPixelRatio(ratio); ren.setSize(w, h, false); ren.getDrawingBufferSize(size); back.setSize(size.x, size.y); front.setSize(size.x, size.y); stale = true },
+    async compile() { cam.layers.enableAll(); ren.setRenderTarget(back); const a = ren.compileAsync(scene, cam); ren.setRenderTarget(null); const b = ren.compileAsync(stage, cam); cam.layers.set(0); await a; await b },      // get the shaders ready without holding up the page
     draw() {
       if (stale) {
         const put = (t, layer, c, a) => { ren.setRenderTarget(t); ren.setClearColor(c, a); ren.clear(); layer < 0 ? cam.layers.enableAll() : cam.layers.set(layer); ren.render(scene, cam) };
