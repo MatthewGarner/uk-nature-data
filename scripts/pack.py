@@ -3,10 +3,12 @@
 birds.json -> birds.min.json: each species' list of [square, atlas bits] pairs becomes one string with a
 base-32 character per 10 km square ('0' = not recorded). dens.json -> dens.min.json: the per-square
 densities become one integer column per species (value x 10; the source is already rounded to 0.1).
+dens.first.json is the same table cut down to the birds the opening map offers (FSP in index.html), and
+grid.min.json is grid.json without the climate columns, so the first map is not waiting for data it does not draw.
 The page decodes both back into exactly the original structures. Run after export.py / make_v4.py:
     python3 scripts/pack.py
 """
-import json, os
+import json, os, re
 S = os.path.join(os.path.dirname(__file__), '..', 'site')
 A = '0123456789abcdefghijklmnopqrstuv'
 N = len(json.load(open(f'{S}/grid.json'))['rows'])
@@ -29,5 +31,13 @@ for col in v:
     assert all(isinstance(x, int) for x in col)
 out = {k: x for k, x in d.items() if k != 'cells'} | {'ids': ids, 'v': v}
 json.dump(out, open(f'{S}/dens.min.json', 'w'), separators=(',', ':'))
+fsp = re.search(r"const FSP=\[(.*?)\];", open(f'{S}/index.html').read(), re.S).group(1)
+names = re.findall(r"\['([^']+)',", fsp)
+ks = [d['spp'].index(n) for n in names]
+assert len(ks) > 1
+first = {'spp': names, 'ctry': d['ctry'], 'ids': ids, 'v': [v[k] for k in ks]}
+json.dump(first, open(f'{S}/dens.first.json', 'w'), separators=(',', ':'))
+rows = json.load(open(f'{S}/grid.json'))['rows']
+json.dump({'rows': [r[:3] for r in rows]}, open(f'{S}/grid.min.json', 'w'), separators=(',', ':'))
 for f in ('birds', 'dens'):
     print(f, os.path.getsize(f'{S}/{f}.json') // 1024, '->', os.path.getsize(f'{S}/{f}.min.json') // 1024, 'KB')
