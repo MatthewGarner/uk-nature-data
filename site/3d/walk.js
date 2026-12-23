@@ -1,6 +1,7 @@
 // The walk through the wood: scrolling, the calendar slider, names on the things you pass, sound if asked for.
-// mountWood(host) puts it in a shadow root on host, anywhere on a page. The page can fill three slots: "title" (top left, gone once the walk
-// begins), "skip" (first of the buttons) and "after" (at the end of the year). host gets a "wood-ready" event once there is something to see;
+// mountWood(host) puts it in a shadow root on host, anywhere on a page. The page can fill four slots: "title" (top left, gone once the walk
+// begins), "more" (under "scroll to walk"),
+// "skip" (first of the buttons) and "after" (boards on the signpost at the end of the year). host gets a "wood-ready" event once there is something to see;
 // its detail.ok is false where 3D can't be drawn and the calendar is shown instead. No parent of host may clip or scroll its content.
 //
 // This file is only the page parts, so it is small and quick. A finished picture of the wood in the right week (poster/) is shown first; the 3D
@@ -44,7 +45,7 @@ const landed = () => { st.leap = false; old.style.transition = 'opacity .45s'; o
 const toY = y => scrollTo({ top: scrollY - gone() + y, behavior: 'instant' }), goTo = w => toY(w / LAST * room());   // y: how far into the walk, wherever the wood sits on the page
 function tell() {
   const w = st.to, [a, b] = w < .4 || w > LAST - .1 ? [w < .4 ? dusk : 'a year on', `${D0} ${M[M0 - 1]}`] : when(st.o + w), s = a + b; if (root.activeElement !== yr || !st.drag) yr.value = w; yr.style.setProperty('--f', w / LAST);
-  if (s !== shown) { shown = s; $('#a').textContent = a; $('#m').textContent = b; const out = data ? Object.keys(TELL).filter(k => data.on[k] && on(k, st.o + w) > .45).map(k => TELL[k][0]) : []; yr.setAttribute('aria-valuetext', `${a} ${b}. Out now: ${out.join(', ') || 'little'}`) } box.classList.toggle('begun', w > .6); $('#again').hidden = w < LAST - .6;
+  if (s !== shown) { shown = s; $('#a').textContent = a; $('#m').textContent = b; const out = data ? Object.keys(TELL).filter(k => data.on[k] && on(k, st.o + w) > .45).map(k => TELL[k][0]) : []; yr.setAttribute('aria-valuetext', `${a} ${b}. Out now: ${out.join(', ') || 'little'}`) } box.classList.toggle('begun', w > .6); if (!wood) sign();
 }
 addEventListener('scroll', scrolled, { passive: true }); yr.max = LAST; const first = (W0 / WEEKS) * 365;
 $('#ms').innerHTML = M.map((m, i) => [turn(ENDS[i] + 15 - first, 365) / 3.65, m]).filter(([p]) => p > 1 && p < 99).map(([p, m]) => `<b style="--p:${p}">${m.slice(0, 1)}<span>${m.slice(1, 3)}</span></b>`).join('');
@@ -81,14 +82,23 @@ function visitStill() { hushed(); if (!calm || st.walk) return; wood.leave(); co
 const melt = f => { draw(); copy(); f(); old.style.transition = 'opacity 1.1s'; old.style.opacity = 0 };
 function draw() {
   const [w, z] = where(); wood.u.uT.value = st.t; wood.u.uS.value = st.sway; wood.set(z, w, st.hour && { high: st.hour.high, k: Math.max(0, 1 - st.w / 1.3) }); W.aim(z, st.look, calm ? 0 : Math.sin(z * .9) * .025);
-  if (Math.abs(st.shadeAt - z) > 1.4 || wood.fresh) { st.shadeAt = z; wood.fresh = false; wood.light(z); W.ren.shadowMap.needsUpdate = true } W.full(); tags(z, w);
+  if (Math.abs(st.shadeAt - z) > 1.4 || wood.fresh) { st.shadeAt = z; wood.fresh = false; wood.light(z); W.ren.shadowMap.needsUpdate = true } W.full(); sign(z); tags(z, w);
+}
+// where the year ends a signpost stands on the path. It comes into sight some weeks before, small and far off, and is full size when you reach it. z: where you stand; without the 3D it is simply there at the end
+const post = $('#again');
+function sign(z) {
+  if (box.classList.contains('no3d')) { post.hidden = false; post.inert = false; return }
+  const far = W && wood ? wide() ? 6.4 : 5.2 : 1, end = -(st.o + LAST) * STEP - far, d = W && wood ? z - end : 1, to = d - far; st.sign = to < 1.6 * STEP; post.hidden = W && wood ? to > 7 * STEP : st.to < LAST - .6; post.inert = to > .8 * STEP; if (post.hidden) return;
+  const w = stage.clientWidth, h = stage.clientHeight, low = h - $('#panel').offsetHeight + 14, top = $('#date').offsetHeight + $('#date').offsetTop + 6, foot = p => Math.min(low, p[1]), [x, y] = W && wood ? W.at({ x: wood.path(end), y: .1, z: end }) : [w / 2, low], tall = post.offsetHeight, broad = post.offsetWidth;
+  const s = far / d * Math.min(1, (foot([0, y]) - (broad > w * .4 || w < 500 ? top : 12)) / tall || 1); post.style.transform = `translate(${x.toFixed(1)}px,${foot([0, y]).toFixed(1)}px) scale(${s.toFixed(4)}) translate(-50%,-100%)`; post.style.opacity = Math.max(0, Math.min(1, (7 * STEP - to) / 8));
 }
 // names float beside what you are about to pass: two at most, new ones first
 const tagBox = $('#tags'), live = new Map(), met = new Map(); let order = 0;
 function tags(z, W1) {
   const put = (n, say) => { met.set(n.k, ++order); const el = document.createElement('div'), t = TELL[n.k]; el.className = 'tag'; el.innerHTML = `<b>${t[0]}</b><span>${say || (t[4] && turn(W1, WEEKS) > 26 ? t[4] : t[1])}</span>`; tagBox.append(el); live.set(n, el); el.wide = el.offsetWidth; el.tall = el.offsetHeight; requestAnimationFrame(() => el.classList.add('on')) };
   const w = canvas.clientWidth, h = canvas.clientHeight, top = $('#head').offsetHeight + 8, low = h - (innerHeight < h ? h - innerHeight : 0) - $('#panel').offsetHeight - 46, at = W.at;
-  for (const [n, el] of live) { const d = z - n.z; if (d < 2.6 || d > 17 || !wood.up(n, W1)) { live.delete(n); el.classList.add('off'); setTimeout(() => el.remove(), 400) } }
+  for (const [n, el] of live) { const d = z - n.z; if (d < 2.6 || d > 17 || st.sign || !wood.up(n, W1)) { live.delete(n); el.classList.add('off'); setTimeout(() => el.remove(), 400) } }
+  if (st.sign) return;      // nothing in front of the signpost
   for (const n of wood.guests) if (!live.has(n) && wood.up(n, W1) && !n.told) { n.told = true; const [x, y] = at(n); for (const [o, el] of live) { const [X, Y] = at(o); if (o.k !== n.k && !o.slot && (Math.abs(Y - y) > 74 || Math.abs(X - x) > 230)) continue; live.delete(o); el.classList.add('off'); setTimeout(() => el.remove(), 400) } if (live.size < 2) put(n, n.slot === wood.guests[0].slot && !st.met ? (st.met = true, 'comes closer when you stand still') : null) }
   if (live.size < 2) { let best = null, score = 1e9; for (const n of wood.notes) { const d = z - n.z; if (d < 5.5 || d > 14 || !wood.up(n, W1)) continue; let twin = false; for (const o of live.keys()) if (o.k === n.k) twin = true; if (twin) continue; const [x, y] = at(n); if (x < w * .08 || x > w * .92 || y < top || y > low) continue; let hit = false; for (const o of live.keys()) { const [X, Y] = at(o); if (Math.abs(Y - y) < 74 && Math.abs(X - x) < 230) hit = true } if (hit) continue; const s = (met.get(n.k) ?? -99) + 99 + Math.abs(d - 9) * .2 + Math.abs(x / w - .5) * 2; if (s < score) { score = s; best = n } }
     if (best && score < 60 + (order - (met.get(best.k) ?? -99) > 4 ? 1e4 : 0)) put(best) }
@@ -135,7 +145,7 @@ try {
   const [A, B] = await Promise.all([import('./stage.js'), import('./wood.js'), import('./three.min.js'), import('./paper.js')]); const w3 = A.makeStage(canvas); await rest(); const wd = B.makeWood(w3, data); await rest();
   for (let done = false; !done;) { done = wd.grow(-(st.o + st.w) * STEP, 12); await rest() }
   W = w3; wood = wd; seen = false; await pictures(true); wood.set(...where().reverse()); await W.compile(); seen = true;
-} catch (e) { console.warn(e); W = wood = null; life?.(true); box.classList.add('no3d'); $('#again').hidden = false; ready(false) }
+} catch (e) { console.warn(e); W = wood = null; life?.(true); box.classList.add('no3d'); sign(); ready(false) }
 if (W) {
   st.w = st.to; shown = ''; tell(); fit(); box.classList.add('ready'); life?.(); ready(true); wake(); if (calm) visitStill();
   new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
