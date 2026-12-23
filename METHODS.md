@@ -672,6 +672,25 @@ A separate page, not linked from the main site yet. Eleven subjects are chosen f
 
 ---
 
+## WD. A paper wood through the year (`site/wood.html`)
+
+A separate page, not linked from the main site yet. Scrolling walks down a path from January to December. **When things are out comes from records. The wood, the sizes, the movement and what grows beside what are invented**, and the "i" note says so. Everything in sight shares one date, the date where the walker stands: one week is 5 units of path.
+
+**Weekly curves** (`scripts/wood_season.py`, written to `site/3d/wood.json`). Each subject has a level from 0 to 1 for each week. Every card has a fixed rank and stands while its rank is below the level, so more of them stand nearer the best weeks. Levels are scaled to each subject's own best week and can't be compared between subjects.
+- **Flowers (6):** the petals of section F, kept only inside the flowering months of the Plant Atlas, easing in and out over two weeks. Without that step early leaves would count as flowers (Bluebell leaves are recorded from February).
+- **Fungi (7):** the curves of section FU, drawn as petals in the same way.
+- **Birds (6):** the typical year of section Y, less its lowest value and the lowest 15%. Label dates are the median national arrival dates in section E (Chiffchaff, Willow Warbler, Cuckoo); Willow Warbler departure and the winter visitors are from section Y. "Over three times as many as in 1995" for the Chiffchaff is the BBS change of +227%, 1995 to 2024 (section MU). The Robin is shown all year with no curve.
+- **Butterflies (3), new:** iNaturalist records per day of the year in the UK, 2000-26, from GBIF, divided by iNaturalist records of all wildlife, by the steps of section FU. Second check: all GBIF records of the species divided by all butterfly records. Peak weeks, first and second: Brimstone 14 and 15, Speckled Wood 35 and 36, Silver-washed Fritillary 29 and 29. Purple Emperor (270 records) was left out as too few.
+- **Leaves, new:** 5,131 "Leaves" notes on UK iNaturalist observations of eight woodland trees (two oaks, Beech, two birches, Hazel, Field Maple, Hornbeam), all years, fetched 23 December 2026. Share of notes each week that say breaking buds, green, coloured or none, smoothed twice over 3 weeks. Leaves on = green + coloured + 0.35 x buds, less a tenth for noise. Leaves turned = coloured / (green + coloured) from late July, never falling back.
+
+*Caveats.* All curves pool the whole UK and many years. The leaf notes are few (about 100 a week) and nearly half are Hazel. They say how many trees had *any* green leaves, so the paper wood fills out sooner in April than a real canopy does. In mid-winter Hazel is noted for its catkins, which favours "no leaves". Lichens on the trunks don't change with the season; "found more often than in the 1970s and 80s" is *Parmotrema perlatum*, +47% (sections NG and MU).
+
+**Pictures** (`scripts/cut_wood.py`): cut from the plates in `site/ill/_sources.json` and packed on one sheet (`site/3d/cut/wood.webp`). The Bluebell's faded bells are recoloured towards blue. All leaves are one drawn oak leaf, tinted.
+
+**Movement.** With reduced motion on, or the pause button pressed, the walk becomes 24 still pictures that melt into each other, and nothing else moves. Nothing is drawn while the page is hidden. Standing still, it draws 30 pictures a second at most; slow devices get a softer picture. Without 3D the page shows the calendar as a chart, which is also in the "i" note.
+
+**Rerun:** `wood_fetch.py raw.json`, `cut_wood.py PLATES site site/3d/cut/wood.webp atlas.json`, `wood_season.py raw.json atlas.json site`.
+
 ## How to rerun everything
 
 ```
