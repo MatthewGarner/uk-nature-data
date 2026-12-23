@@ -183,7 +183,7 @@ export function makeWood(W, data) {
   const A = new T.Color, B = new T.Color, C = new T.Color, mixTo = (to, a, b, f) => to.copy(A.set(a)).lerp(B.set(b), f), sun = W.sun, up = new T.Vector3, side = new T.Vector3, dir = new T.Vector3, tint = (c, hex, f) => { if (f > 0) c.multiply(C.set('#fff').lerp(B.set(hex), f)) };
   const greens = [[10, '#aab45a'], [16, '#93ac52'], [22, '#6d9047'], [32, '#5b7d40'], [40, '#74863a'], [52, '#8c8440']];
   const wood = {
-    u, on, scene, sheet, names, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
+    u, on, path, scene, sheet, names, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
     up(n, w) { if (n.slot) return u.uOn.value[n.slot] > .13; return on(n.k, w) > n.rank * .86 + .1 },
     // ---- visitors. Stand still and a bird lands close by, something pushes up beside the path, a butterfly comes over: only things that are out now
     guests: [], comes: null,
