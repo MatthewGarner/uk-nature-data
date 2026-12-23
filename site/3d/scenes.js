@@ -100,7 +100,7 @@ export const SCENES = {
     const place = (n, seed, size, gap, taken = []) => { const r = P.dice(seed), o = [], vis = v.w / 2 * .96; let g = gap; for (let tries = 0; o.length < n && tries < 90000; tries++) { if (tries % 6000 === 5999) g *= .88; const x = (r() * 2 - 1) * vis, f = r() * 1.5 - .75, y = mid(x) + f * th, d = size * (.65 + r() * .7); if (o.every(p => Math.hypot(p[0] - x, p[1] - y) > (p[4] + d) * .5 * g) && taken.every(p => Math.hypot(p[0] - x, p[1] - y) > (p[4] + d) * .4 * g)) o.push([x, y, .15 + o.length * .0025 + (size > 1.6 ? .3 : 0), (r() - .5) * 2.4, d]) } return o };
     const S = F.tall ? 1.45 : 1.8, leafy = place(s.n, 201, S, .78), crust = place(s.n2, 202, S * .72, .8, leafy);
     const A = cards(F.W, { n: leafy.length, img: '3d/cut/parmotrema.webp', ratio: 307 / 420, kind: 'still', wake: F.wake, homes: (r, i) => leafy[i] }), B = cards(F.W, { n: crust.length, img: crustPicture(), ratio: .8, kind: 'still', wake: F.wake, homes: (r, i) => crust[i], seed: 8 }), mesh = new T.Group(); mesh.add(B.mesh, A.mesh);
-    return { ...k, light: ['#fff8ea', '#c6cdbf'], dark: '#263a34', mover: { mesh, step(t, l, g, st, l2) { A.step(t, l, g, g ? st : null); B.step(t, l2, g, null) }, free() { A.free(); B.free() } } };
+    return { ...k, light: ['#fff8ea', '#c6cdbf'], dark: '#263a34', mover: { mesh, step(t, l, g, st, l2) { A.step(t, l, g, g ? st : null); B.step(t, l2, 0, null) }, free() { A.free(); B.free() } } };
   },
   swift(F, s) {
     const k = kit(F), t = paper(); k.sky(['#fde9c4', '#fbd9b4', '#f5c4ae', '#dcb3ba', '#b0a7c6', '#8398c4', '#5f80b4'], [7, 3.5], '#f4a366', 3.8); k.clouds('#f7dccb', F.tall ? [[-6, 17, 5], [7, 21, 4, -9]] : [[-18, 12, 6], [18, 14, 5, -9]]);
