@@ -3,6 +3,7 @@ import * as T from './three.min.js';
 import * as P from './paper.js';
 import { SUBJECTS, figures, howTo } from './subjects.js';
 import { SCENES, drawing } from './scenes.js';
+import { pageTurn } from './turn.js';
 
 const $ = q => document.querySelector(q), less = matchMedia('(prefers-reduced-motion: reduce)'), IDS = Object.keys(SUBJECTS);
 const st = { id: null, pos: 0, shown: 0, show: 0, showTo: 0, t: 40, yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, play: null };
@@ -36,11 +37,12 @@ const callOff = () => { $('#call').setAttribute('aria-pressed', false); $('#call
 $('#call').onclick = () => { if (call.paused) { call.currentTime = 0; call.play().then(() => { $('#call').setAttribute('aria-pressed', true); $('#call').innerHTML = '♪<em>&nbsp;stop</em>' }).catch(callOff) } else { call.pause(); callOff() } }; call.onended = callOff;
 const dlg = $('#how'); $('#info').onclick = () => { $('#howto').innerHTML = howTo(S()); dlg.showModal(); dlg.scrollTop = 0 }; dlg.onclick = e => { if (e.target === dlg || e.target.closest('.x')) dlg.close() };
 pick.innerHTML = [['Rising', 1], ['Falling', 0]].map(([g, u]) => `<optgroup label="${g}">${IDS.filter(i => !!SUBJECTS[i].up === !!u).map(i => `<option value="${i}">${SUBJECTS[i].name}</option>`).join('')}</optgroup>`).join('');
-pick.onchange = () => choose(pick.value); const turn = d => choose(IDS[(IDS.indexOf(st.id) + d + IDS.length) % IDS.length]); $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
+pick.onchange = () => choose(pick.value); const turn = d => choose(IDS[(IDS.indexOf(pick.value) + d + IDS.length) % IDS.length], d); $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SUBJECTS[h] && h !== st.id) choose(h) });
 
 // ---------- the world ----------
 const canvas = $('#scene'); let W = null, now = null, pal = null; try { W = P.world(canvas) } catch (e) { document.body.classList.add('no3d', 'ready') }
+const page = W && pageTurn(W); let ask = 0, came = false, hold = 0;
 const FOV = 30, tan = Math.tan(FOV / 2 * Math.PI / 180), aim = new T.Vector3(); let dist = 45, F = null;
 // A phone sees a tall slice of the world, a wide screen a broad one. Settings are built to fit, so every bird that is counted can be seen.
 function frame() {
@@ -48,7 +50,7 @@ function frame() {
   dist = H / 2 / tan; aim.set(0, cy, 0); Object.assign(W.cam, { fov: FOV, aspect: A, far: dist + 60, near: 4 }); W.cam.updateProjectionMatrix();
   const see = z => { const hh = (dist - z) * tan; return { l: -hh * A, r: hh * A, b: cy - hh, t: cy + hh, h: hh * 2, w: hh * 2 * A } };
   const base = (z, i) => { const s = see(z), q = tall ? [.075, .035, -.005] : [.04, -.03, -.095], a = Math.floor(i), b = Math.min(2, a + 1); return s.b + s.h * ((tall ? panel : Math.max(panel, .13)) + q[a] + (q[b] - q[a]) * (i - a)) };
-  F = { W, tall, see, base, panel, head, wake: sh => { W.touch(!!sh); wake() } };
+  F = { W, tall, see, base, panel, head, wake: sh => { came = true; W.touch(!!sh); wake() } };
 }
 function build() {
   if (now) { P.clear(now.back); P.clear(now.front); now.mover.mesh.removeFromParent(); now.mover.free(); if (pal) { pal.userData.free(); P.clear(pal) } }
@@ -61,10 +63,18 @@ function build() {
   }
   W.touch(true);
 }
-function choose(id, first) {
+// The old scene goes on until the next old drawing has arrived (1.5 seconds at most). A quicker second choice replaces the first.
+async function choose(id, dir) {
+  const mine = ++ask; pick.value = id; if (id === st.id) return; const img = new Image(); img.crossOrigin = 'anonymous'; img.src = plate(id);
+  await Promise.race([img.decode().catch(() => { }), new Promise(r => setTimeout(r, 1500))]); if (mine !== ask) return;
+  const turning = W && F && seenIt && !document.hidden; if (turning) { draw(); page.keep(dir || Math.sign(IDS.indexOf(id) - IDS.indexOf(st.id)), calm); came = false; hold = 0 }
+  set(id); for (const e of document.querySelectorAll('#head p,.now,.marks')) e.animate({ opacity: [0, 1] }, { duration: 500, delay: turning && !calm ? 420 : 0, fill: 'backwards' });
+}
+const plate = id => `3d/cut/${id === 'lichen' ? 'parmotrema' : id}.webp`;
+function set(id, first) {
   const s = SUBJECTS[id]; if (st.play) playing(false); call.pause(); callOff(); st.id = id; pick.value = id; pick.classList.toggle('long', s.name.length > 14); document.title = `${s.name}: rising and falling`;
   $('#key').textContent = s.key; $('#way').textContent = s.up ? 'rising' : 'falling'; $('#way').className = s.up ? 'up' : 'down'; $('#call').hidden = !s.call; if (s.call) call.src = `audio/${id}.mp3`;
-  $('#miss').textContent = s.up ? 'mark the new' : 'show the lost'; st.show = st.showTo = 0; $('#miss').setAttribute('aria-pressed', false); $('#flat').src = `3d/cut/${id === 'lichen' ? 'parmotrema' : id}.webp`;
+  $('#miss').textContent = s.up ? 'mark the new' : 'show the lost'; st.show = st.showTo = 0; $('#miss').setAttribute('aria-pressed', false); $('#flat').src = plate(id);
   Object.assign(yr, { min: s.from, max: s.to, step: 'any' }); const marks = s.bird ? s.years.map(y => [y, y]) : s.steps.map((q, i) => [i, q[0]]), at = p => (p - s.from) / (s.to - s.from) * 100;
   $('#marks').innerHTML = marks.map(([p, l]) => `<i style="--p:${at(p)}"></i>` + (l === 2019 ? '' : `<b style="--p:${at(p)}">${l}</b>`)).join(''); $('#marks').classList.toggle('few', !s.bird);
   st.pos = st.shown = s.from; yr.value = s.from; label(); if (!first) { try { history.replaceState(null, '', '#' + id) } catch (e) { } }
@@ -73,7 +83,7 @@ function choose(id, first) {
 // Resizing wipes the canvas, so every resize is followed at once by a new drawing. Without that the screen flashes blank.
 let ratio = Math.min(devicePixelRatio || 1, 2), was = '', shape = '';
 function resize() {
-  if (!W || !canvas.clientWidth) return; const k = [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join(); if (k === was) return wake(); was = k;
+  if (!W || !canvas.clientWidth) return; const k = [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join(); if (k === was) return wake(); was = k; page.end();
   W.resize(canvas.clientWidth, canvas.clientHeight, ratio); frame(); build(); draw(); wake();
 }
 // drag to look around the edges of the paper
@@ -97,11 +107,13 @@ function tick(time) {
   if (!calm) st.t += dt; const ease = calm ? 1 : 1 - Math.exp(-dt * 7), near = (a, b, e) => Math.abs(b - a) < 3e-4 ? b : a + (b - a) * e;
   st.yaw = near(st.yaw, st.yawTo, ease); st.pitch = near(st.pitch, st.pitchTo, ease); st.show = near(st.show, st.showTo, calm ? 1 : 1 - Math.exp(-dt * 3)); st.shown = near(st.shown, st.pos, s.bird || calm ? 1 : 1 - Math.exp(-dt * 3));
   // If most of the last 90 frames were slower than 25 a second, use a softer picture, twice at most. 30 a second is normal in low power mode and is left alone.
-  if (drops < 2 && ratio > 1 && real < 400) { times.push(real); if (times.length === 90) { const mid = times.sort((a, b) => a - b)[45]; times = []; if (mid > 40) { drops++; ratio = Math.max(1, ratio * .75); W.resize(canvas.clientWidth, canvas.clientHeight, ratio) } } }
-  draw(); if (seenIt && !calm) wake();
+  if (drops < 2 && ratio > 1 && real < 400 && !page.on) { times.push(real); if (times.length === 90) { const mid = times.sort((a, b) => a - b)[45]; times = []; if (mid > 40) { drops++; ratio = Math.max(1, ratio * .75); W.resize(canvas.clientWidth, canvas.clientHeight, ratio) } } }
+  // the page waits until the scene under it is complete, then turns
+  if (page.on) { hold += dt; if (hold > .7 || came && hold > .06) page.step(Math.min(dt, .05)) }
+  draw(); if (seenIt && (!calm || page.on)) wake();
 }
 function wake() { if (!run && seenIt) run = requestAnimationFrame(tick) }     // nothing is drawn while the scene is off screen or the tab is hidden
 new IntersectionObserver(e => { seenIt = e[0].isIntersecting; last = 0; wake() }).observe(canvas);
 document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) { call.pause(); callOff() } });
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { build(); wake() });
-still(calm); choose(SUBJECTS[location.hash.slice(1)] ? location.hash.slice(1) : 'red-kite', true); resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); document.body.classList.add('ready');
+still(calm); set(SUBJECTS[location.hash.slice(1)] ? location.hash.slice(1) : 'red-kite', true); resize(); new ResizeObserver(resize).observe(canvas); document.fonts?.ready.then(resize); document.body.classList.add('ready');
