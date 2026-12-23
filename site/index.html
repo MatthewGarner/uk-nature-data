@@ -3,9 +3,18 @@
 <title>The Shifting Field</title>
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap">
+<!-- the first map needs these five files; asking for them here saves waiting for the script -->
+<link rel="preload" as="fetch" crossorigin href="grid.min.json"><link rel="preload" as="fetch" crossorigin href="dens.first.json"><link rel="preload" as="fetch" crossorigin href="arrive.json"><link rel="preload" as="fetch" crossorigin href="birdyear.json"><link rel="preload" as="fetch" crossorigin href="traits.json">
 <style>
+/* Fonts are kept on this site (Latin letters only, SIL Open Font Licence, see fonts/) */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/eb-garamond.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IM Fell English'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IM Fell English SC'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/im-fell-english-sc.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Layout: a field naturalist's notebook. One large inked map with drawn arrows, then a plate of small maps, then a map that redraws itself period by period. Deliberately one paper theme. */
 :root{
   color-scheme:light;
@@ -597,7 +606,8 @@ function inkPlay(cv){const ops=cv._ops;cv._ops=null;if(!ops||!ops.length){cv._in
     for(;i<target;i++){const o=ops[i];if(o[0]==='=')x[o[1]]=o[2];else x[o[0]](...o[1])}
     if(i<ops.length)requestAnimationFrame(step);else cv._ink='done'};requestAnimationFrame(step)}
 function inkFlush(){document.querySelectorAll('section.inked canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
-function setup(cv,w,h){const d=devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+/* Drawings stop at 2x: 3x phones would more than double the memory for pencil lines that look the same */
+function setup(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
   if(!INK_ON||cv._noink||cv.closest('.fhero')){cv._ink='done';return x}
   if(cv._ink==='play')cv._ink='done';
   if(cv._ink==='done'&&cv.isConnected&&cv.closest('section.inked'))return x;
@@ -1264,15 +1274,15 @@ function unpackDens(d){const cs={};d.ids.forEach((id,j)=>{cs[id]=d.v.map(col=>co
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function boot(){
   const opt=f=>J(f).catch(()=>({}));
-  // the first screen's own files go first, so they are not sharing a slow connection with the rest
-  const first=Promise.all([J('grid.json'),J('dens.min.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
-  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
+  // the first screen's own files go first, so they are not sharing a slow connection with the rest; dens.first.json holds only the flock's birds
+  const first=Promise.all([J('grid.min.json'),J('dens.first.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
+  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
     ...['names','credits','bbsnow','plantnow','recent','comebacks'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
   buildFlock();performance.mark('sf-first');await nextFrame();
-  const [b,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd]=await after;
-  PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
+  const [b,dAll,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,kd]=await after;
+  DN=dAll;PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;KD=kd;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
   for(const f of [buildChanges,buildPlants,buildSprings,buildDens,buildWinter,buildClock,drawStripes,drawYear,drawWax,buildChorus,buildFind,buildCards,buildKb]){f();await nextFrame()}
   buildPhone();buildSound();buildRobin();buildMe();buildSpecies();$('#pcBtn').onclick=postcard;performance.mark('sf-built');
