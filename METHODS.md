@@ -145,7 +145,7 @@ it "where the birds now are, by country trend".
 Taken as published by the Plant Atlas (effort-corrected relative frequency, GAM-smoothed). We
 take the first and last year of each series and their 5–95% limits. No further modelling.
 
-**Shown as (from v7).** Two 10 × 10 dot grids per plant: filled dots = the first- and last-year relative frequency × 100, rounded. Frescalo's frequency is the estimated chance of the plant being recorded in a hectad, at a standard recording effort, given how common it is among hectads with similar neighbouring flora, so the grid reads "of every 100 squares with surroundings that suit it". The second grid is green or red only when the change is more than 3 dots. The 5–95% limits are not drawn. Map squares "recorded in 1930–69, not found since" (M4) are drawn faint because square-level losses are not robust.
+**Shown as (from v7).** Two 10 × 10 dot grids per plant: filled dots = the first- and last-year relative frequency × 100, rounded. Frescalo's frequency is the estimated chance of the plant being recorded in a hectad, at a standard recording effort, given how common it is among hectads with similar neighbouring flora, so the grid reads "of every 100 squares with surroundings that suit it". The second grid is green or red only when the change is more than 3 dots. The 5–95% limits are not drawn. The published relative frequency can go slightly above 1 for very common plants (Heather in 1949: 1.07); the grid shows those as 100 (from v17). Map squares "recorded in 1930–69, not found since" (M4) are drawn faint because square-level losses are not robust.
 
 ---
 
@@ -476,13 +476,13 @@ Every number on the page was traced to its data file and to the section above th
 | Birds per square | "949 birds per km²", tally strokes | modelled **density** summed over the 49 modelled species, not a count | 2007–09 or about 2024 | D, M8 |
 | Birds per square | "×2.2" | this square ÷ the average square **in the same view** | same | D |
 | Birds per square | "Blue Tit in England: −8% since 2007–09" | country scaling factor as a % | 2007–09 → 2024 | M8 |
-| Dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
-| Winter birds | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
-| Wild plants | dot grids "6 → 42" | Frescalo **relative frequency** × 100 ("of 100 squares that suit it"), effort-corrected | 1949 → 2019 | M7 |
-| Wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
-| Bird year rings | ring thickness | share of eBird records, scaled to the bird's own busiest week (compares weeks, not species) | typical year 2014–25 | Y |
-| Waxwing winters | "×8" | winter reporting rate ÷ median winter (a ratio of shares of records, not a count of birds) | Nov–Mar, 2013/14–2024/25 | Y |
-| Flower clock / early and late springs | petals; "6 d" | effort-corrected share of plant records; days from each plant's own median, median of 14 plants | 2000–19; 2015–26 | F, F2 |
+| Your square, dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
+| Gains and losses, birds now wintering | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
+| Gains and losses, wild plants | dot grids "6 → 42" | Frescalo **relative frequency** × 100 ("of 100 squares that suit it"), effort-corrected | 1949 → 2019 | M7 |
+| Gains and losses, wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
+| Bird page, "When it is here" | thickness of each week's mark | share of eBird records, scaled to the bird's own busiest week (compares weeks, not species) | typical year 2014–25 | Y |
+| Waxwing's page | "×8" | winter reporting rate ÷ median winter (a ratio of shares of records, not a count of birds) | Nov–Mar, 2013/14–2024/25 | Y |
+| Flower wheel / early and late springs | petals; "6 d" | effort-corrected share of plant records; days from each plant's own median, median of 14 plants | 2000–19; 2015–26 | F, F2 |
 | Spring arrivals | dots, "4.7 days earlier for each °C" | day the reporting rate reaches half its settled level (main arrival, not first bird); Theil–Sen slope with 95% interval, "no clear link" otherwise | 2014–25 (+2026 Birda) | E, A3 |
 | Temperature stripes | colours | March–April CET, standard deviations from the 1659–1900 mean | 1659–2025 | T |
 | Comebacks | "268 → 2,081" and bars | 10 km squares with ≥ 1 GBIF record in the decade (the last "decade" is 2020–26, seven years) | 1990s → 2020–26 | K1 |
@@ -502,6 +502,24 @@ Every number on the page was traced to its data file and to the section above th
 10. *Header* now says 1968 to 2026; the postcard's address is the live domain.
 
 No figure was found to be computed wrongly against its data apart from (1); the other changes are labelling.
+
+## ST. Six screens (v17)
+
+The site went from ten visualisations to six. No figure was recalculated; they were moved.
+
+| Screen | Holds | Methods |
+|---|---|---|
+| A year of one bird | unchanged | FL |
+| Species that gained and lost ground | birds, wild plants, introduced birds, summer birds now wintering, chosen from one list | G, M2, M7, WI, R1 |
+| Comebacks | unchanged; opens on the Beaver | K1 |
+| When wild flowers are out | flower wheel | F |
+| How early each spring came | migrant arrivals, or flower timing | E, A3, T, F2 |
+| How many birds live in each square | bird numbers, with the dawn chorus as a button | D, M8, C |
+
+- **The opening mix is not one ranking.** "Birds and plants" alternates the five birds at the top of the G ranking with five chosen plants. Birds are measured by breeding squares (1968–72 to 2008–11), plants by Frescalo frequency (1949 to 2019), so a bird's change must not be compared with a plant's. Each card names its own measure.
+- **Plants are chosen, not ranked.** Eleven plants from the earlier twelve, ordered by hand and sorted into gained or lost by the sign of their M7 trend. Corncockle was left out because its trend is flat (19 to 20 of 100 squares), so it belongs in neither list.
+- **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
+- **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
 ## How to rerun everything
 
