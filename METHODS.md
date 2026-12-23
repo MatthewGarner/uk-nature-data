@@ -489,6 +489,7 @@ Every number on the page was traced to its data file and to the section above th
 | Your square, dawn chorus | "36 of our 59 recorded birds bred here" | number of **species** (with a recording) that bred in the square | 1968–72 or 2008–11 | C |
 | Gains and losses, birds now wintering | "857 → 1,351 winter squares"; "● N with winter sightings" | number of 10 km squares (atlas survey); squares with ≥ 2 casual records | 1981–84 → 2007–11; Dec–Feb 2020/21–2025/26 | WI, R1 |
 | Gains and losses, wild plants | "×13", "−97%" | ratio of Frescalo **relative frequency**, effort-corrected | 1949 → 2019 | M7 |
+| Gains and losses, lichens, dragonflies, butterflies, moths | "×5.1", "−67%", "new", "no clear change" | ratio of our own Frescalo **relative frequency**, effort-corrected (how often found, not how many) | 1970–89 → 2010–19 (butterflies, moths) or 2020–26 (dragonflies, lichens) | NG |
 | Gains and losses, well-known birds | "−85% in number" | change in the UK breeding **population index** | start year shown → 2024 | SP |
 | Gains and losses, wild plants | "● seen in 9 squares 2020–26" | squares with ≥ 1 casual record | 2020–26 | R1 |
 | Bird page, "When it is here" | thickness of each week's mark | share of eBird records, scaled to the bird's own busiest week (compares weeks, not species) | typical year 2014–25 | Y |
@@ -521,7 +522,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 | Screen | Holds | Methods |
 |---|---|---|
 | A year of one bird | unchanged | FL |
-| Species that gained and lost ground | birds, wild plants, introduced birds, summer birds now wintering, chosen from one list | G, M2, M7, WI, R1 |
+| Species that gained and lost ground | birds, wild plants, introduced birds, summer birds now wintering, chosen from one list; from v18 also lichens, dragonflies, butterflies and moths | G, M2, M7, WI, R1, NG |
 | Comebacks | unchanged; opens on the Beaver | K1 |
 | When wild flowers are out | flower wheel | F |
 | How early each spring came | migrant arrivals, or flower timing | E, A3, T, F2 |
@@ -533,6 +534,36 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Find one** lists every bird that bred in at least 10 squares in either atlas and every plant with a trend, including those without a picture.
 - **Bird year rings were removed.** Each of the 13 birds keeps its own week-by-week strip on its page (Y). Waxwing winters moved to the Waxwing's page. Every bird page now has a list of the other birds, so no page depended on the rings to be reached.
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
+
+## NG. Butterflies, moths, dragonflies and lichens: change in 10 km squares
+
+**Question.** Allowing for how much people were recording, is each species found more or less widely than it was?
+
+**Input.** GBIF occurrence density map tiles, country=GB, zoom 6, fetched 23 Dec 2026. All GBIF datasets are pooled (Butterfly Conservation, British Dragonfly Society, British Lichen Society, iRecord, iNaturalist and others); some sources are CC-BY-NC, which suits a free site, and each needs crediting. Pixels (about 0.4 km) are placed on the site's OS squares, Great Britain only.
+Species taken: the commonest in each group on GBIF: butterflies up to 80 (1,000+ records), dragonflies up to 70 (300+), lichens 350, larger moths 400. Scarcer moths and lichens are therefore missing.
+Very common species' tiles have no per-year counts, so they are refetched one period at a time (refill.py). GBIF's old names Eurodryas aurinia and Straminella conizaeoides are merged into the current species.
+
+**Periods.** 1970-89, 1990-99, 2000-09, 2010-19, plus 2020-26 for dragonflies and lichens. Butterflies and moths stop at 2019 because Butterfly Conservation's GBIF datasets do.
+
+**Correction (frescalo.py).** Frescalo (Hill 2012), written here from the published description, not run in the original program. It judges how well each square was searched in each period by how many of the species expected there were found, using the 100 most similar of its 200 nearest squares, then works out how often each species would be found at full effort. The figure is the chance of finding the species in a square whose surroundings suit it. It is NOT a population count, and not a share of all squares. 95% limits: resampling 100 km blocks, 200 times (moths 100).
+
+**A change is "clear" only if** the 95% interval excludes no change; it is at least 0.05; two other benchmark settings (.20, .35) agree; and a direct count, using only squares searched about equally well in the first and last period, agrees with an interval that also excludes zero.
+Extra rules: butterflies must match the direction of the published distribution trend (State of the UK's Butterflies 2022, finer scale). Seven failed and are marked not clear, with the reason in "why" (Ringlet, Marbled White, Dark Green Fritillary, Brimstone, Adonis Blue, White-letter Hairstreak, Swallowtail). Lichens: only leafy and shrubby species that amateurs can name, plus Lecanora conizaeoides and Map Lichen, and the change must already show by 2010-19. This leaves out most crusty lichens, where species splits, renaming and fewer specialist recorders create false changes. Moths: hard-to-separate species pairs are left out by hand.
+
+**Checks.** Dragonflies: nine species the British Dragonfly Society names as increasing, colonising or declining all come out in the same direction. Moths: Grey Chi and Autumn Green Carpet (down) and Black Arches (up) match published trends; other named moths were not among the 400. Packed square counts match the source for every species.
+
+**Limits.** Lists of species chosen for the lichen and moth rules are a judgement. Very common species sit near 1 at the start and can hardly rise. Percent and times changes are of the corrected frequency; from a near-zero start show "new", not a multiple. Lichen recording is thinner after 2020.
+
+**File format.** periods; rec (squares with at least a quarter of expected benchmark species found, bitmask, bit 0 = first period, base-32, grid.json order); ranked_from; gained, lost (clear changes, biggest first, by log((last+.05)/(first+.05)), regular migrants and vagrants left out); known (suggested familiar species); sp: la Latin name, m squares recorded (same packing), n squares per period, f/lo/hi corrected frequency and limits per period, pt [first, last, last low, last high, first mid-year, last mid-year], dci limits of the change, clear, visitor, why.
+Run order (all in `scripts/new_groups/`): fetch_groups.py, refill.py, merge_syn.py, frescalo.py, export_groups.py, then `scripts/pack_new_groups.py` for the site files.
+
+**On the site (v18).** Four more subjects on the gains and losses screen. Each group is one file in `site/ng/`, fetched only when chosen; `names.json` lists every species for "find one".
+- *Figure.* Last ÷ first corrected frequency, as × (when at least doubled) or a percentage. Not clear: "no clear change", with no figure. First frequency under 0.05: "new" if it was recorded in 3 or fewer squares in 1970–89, otherwise "was rare" (Norfolk Hawker, a long-standing resident of the Broads).
+- *Lists.* Gained and lost take the first 10 of the export's ranking, or all of them if fewer are clear, then order them by the figure shown. "Well known" is a hand-made list.
+- *Map.* Brown: recorded in both the first and last period. Green: last only, where the square was searched in the first. Red: first only, where it was searched in the last. Pale brown: recorded, but the square was not searched well enough in the other period, or the record is from a period in between. "Searched" is the `rec` mask above. The colours are raw records, so the figure is the better guide.
+- *Pictures* (`scripts/ill_new_groups.py`; plate and page in `site/ill/_sources.json`). Butterflies and moths: South (1906–08). Dragonflies: Lucas (1900) and Charpentier (1840). Lichens: Smith and Sowerby, English Botany, 1st edition (1794–1808). One figure was cut from each plate, matched by the printed caption; where the old name differs it is kept as `printed_as`. Paper colours were evened out. Old lichen and dragonfly names were matched to today's from general knowledge of the synonyms, not from a checked synonym list. English Botany's Lichen jubatus covered several species now split, Bryoria fuscescens among them. Species with no plate show initials; they stay in the rankings, because leaving out the largest changes would misreport them.
+
+---
 
 ## How to rerun everything
 
