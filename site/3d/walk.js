@@ -7,7 +7,7 @@
 // This file is only the page parts, so it is small and quick. A finished picture of the wood in the right week (poster/) is shown first; the 3D
 // (stage.js, wood.js, three.min.js) is fetched behind it and fades in over the same view. The walk starts on today's date and lasts a year.
 import { CSS, HTML } from './walk-ui.js';
-import { rest, slowly } from '../slowly.js';
+import { pace, rest, slowly, unpacks } from '../slowly.js';
 import { WOOD, strokes } from './strokes.js';
 import { drew, spare } from './spare.js';
 import { alive } from './alive.js';
@@ -67,7 +67,7 @@ call.onended = () => { $('#say').textContent = ''; wait = setTimeout(next, 2200)
 document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) { hush(); walking(false) } else wake() });
 
 // ---- the picture
-let ratio = Math.min(devicePixelRatio || 1, 2), size = '', times = [], drops = 0, beat = 0;
+const speed = pace(Math.min(devicePixelRatio || 1, 2)); let ratio = speed.full, size = '', beat = 0;
 function fit() {      // resizing wipes the canvas, so it is always followed at once by a new drawing
   if (!W || !canvas.clientWidth) return; const w = canvas.clientWidth, h = canvas.clientHeight, k = [w, h, ratio].join(); if (k === size) return; size = k; W.size(w, h, ratio); draw();
 }
@@ -84,7 +84,8 @@ function visitStill() { hushed(); if (!calm || st.walk) return; wood.leave(); co
 const melt = f => { draw(); copy(); f(); old.style.transition = 'opacity 1.1s'; old.style.opacity = 0 };
 function draw() {
   const [w, z] = where(); wood.u.uT.value = st.t; wood.u.uS.value = st.sway; wood.set(z, w, st.hour && { high: st.hour.high, k: Math.max(0, 1 - st.w / 1.3) }); W.aim(z, st.look, calm ? 0 : Math.sin(z * .9) * .025);
-  if (Math.abs(st.shadeAt - z) > 1.4 || wood.fresh) { st.shadeAt = z; wood.fresh = false; wood.light(z); W.ren.shadowMap.needsUpdate = true } W.full(); sign(z); tags(z, w);
+  // the shadows reach well past what you see, so they need not follow every step. They are made a part at a time, unless you have got far ahead of them
+  const off = Math.abs(st.shadeAt - z), D = W.ren.shadowMap, now = off > 9 && off < 1e8 || wood.near || calm; if (now ? off > 0 || wood.near : off > (W.ren.fades ? 2.5 : 1.4) && !D.busy) { st.shadeAt = z; wood.near = false; wood.light(z, now); D.gently = !now; D.needsUpdate = true } wood.fresh = false; W.full(); sign(z); tags(z, w);
 }
 // where the year ends a signpost stands on the path. It comes into sight some weeks before, small and far off, and is full size when you reach it. z: where you stand; without the 3D it is simply there at the end
 const post = $('#again');
@@ -110,15 +111,16 @@ function tags(z, W1) {
 }
 function tick(time) {
   run = 0; if (!W) return; const real = last ? time - last : 16, dt = Math.min(real, 60) / 1000, moving = st.walk || Math.abs(st.to - st.w) > .002 || Math.abs(st.lookTo - st.look) > .002;
-  if (!moving && !calm && !st.leap && last && real < 30) return wake();      // standing still, 30 pictures a second are plenty
+  if (!moving && !calm && !st.leap && last && real < (speed.quick ? 15 : 30)) return wake();      // standing still, 60 pictures a second are plenty, or 30 where the walk itself is slower
   last = time; if (st.walk && !calm && Math.abs(gone() - st.y) > 60) walking(false);     // something else moved the page, such as a link
   if (st.walk && !calm) { st.y += dt * room() / 95; toY(st.y); if (st.y >= room()) walking(false) }
   const e = calm ? 1 : 1 - Math.exp(-dt * 7); st.w += (st.to - st.w) * e; if (Math.abs(st.to - st.w) < .001) st.w = st.to; st.look += (st.lookTo - st.look) * e; if (!calm) st.t += dt; if (moving && !calm) st.sway += dt;
   const all = wood.grow(where()[1], st.leap ? 30 : 4); pictures();
   if (!calm && !st.leap) visit(dt, moving);
   if (st.leap) { if (all) { draw(); landed(); if (calm) { visitStill(); return } } return wake() }
-  if (moving && drops < 3 && ratio > 1 && real < 400) { times.push(real); if (times.length === 60) { const mid = times.sort((a, b) => a - b)[30]; times = []; if (mid > 40) { drops++; ratio = Math.max(1, ratio * .78); fit(); if (seen) wake(); return } } }
-  if (moving || calm || wood.fresh || st.redo) { st.redo = false; draw() } else { wood.u.uT.value = st.t; W.idle(); if (++beat % 10 === 0) { const [w, z] = where(); tags(z, w) } }
+  // a slow device walks with fewer points, and gets them all back when you stop, because a wood that stands still is only drawn once
+  if (moving && real > 0) speed.note(real); const points = moving || (st.rest || 0) < .5 && ratio === speed.ratio ? speed.ratio : speed.full; if (points !== ratio && !calm) { ratio = points; fit(); if (seen) wake(); return }
+  if (moving || calm || wood.fresh || st.redo || W.ren.shadowMap.busy) { st.redo = false; draw() } else { wood.u.uT.value = st.t; W.idle(); if (++beat % 10 === 0) { const [w, z] = where(); tags(z, w) } }
   if (seen && (!calm || !all)) wake();
 }
 function wake() { if (!run && seen && W && !document.hidden) run = requestAnimationFrame(tick) }
@@ -128,7 +130,7 @@ let hold = null; canvas.onpointerdown = e => { hold = { x: e.clientX, a: st.look
 // ---- the drawings come in six files; each is fetched shortly before it is needed
 const got = new Map(); let look = 0, early = new Map();
 const files = (w, ahead) => Object.entries(data.files).filter(([n, f]) => n === 'always' || f.has.some(k => [-1, 0, 1, 2, 3, 4, 5].some(j => j <= ahead && level(k, w + j) > .06))).map(q => q[0]), fetchOne = name => { const i = new Image(); i.src = here(`./cut/wood-${name}.webp`); return i };
-const picture = name => { if (!got.has(name)) { const i = early.get(name) || fetchOne(name); early.delete(name); got.set(name, i.decode().then(() => { wood.put(name, i); st.redo = true; W.stale(); wake(); return i }).catch(() => { setTimeout(() => got.delete(name), 5000) })) } return got.get(name) };
+const picture = name => { if (!got.has(name)) { const i = early.get(name) || fetchOne(name); early.delete(name); got.set(name, i.decode().then(async () => { const flat = W && await unpacks() ? await fetch(i.src).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none' })).catch(() => null) : null; if (!wood) return; wood.put(name, i, flat); flat?.close(); st.redo = true; W.stale(); wake(); return i }).catch(() => { setTimeout(() => got.delete(name), 5000) })) } return got.get(name) };
 function pictures(now) { const w = Math.round(where()[0]); if (now) return Promise.all(files(w, 0).map(picture)); if (w !== look) { look = w; files(w, 5).forEach(picture) } }
 
 // ---- first the finished picture, then the living one
@@ -146,6 +148,8 @@ if (!calm && st.to < .3 && !document.hidden) life = alive(stage, poster, $('#tag
 
 // the papers are drawn while the 3D is on its way
 const papers = (async () => { const t = {}; for (const k in WOOD) { t[k] = document.createElement('canvas'); await slowly(strokes(t[k], WOOD[k])) } return t })();
+// and again finer, once the wood is up, so that nobody waits for them
+const finer = async () => { await new Promise(f => setTimeout(f, ask.has('test') ? 0 : 1500)); for (const k in WOOD) { const c = document.createElement('canvas'); if (!await slowly(strokes(c, { ...WOOD[k], sharp: WOOD[k].close }), () => wood, 4)) return; await new Promise(requestAnimationFrame); if (!wood) return; wood.paper(k, c); st.redo = true; W.stale(); wake() } };
 const no3d = () => { W = wood = null; life?.(true); box.classList.remove('ready'); box.classList.add('no3d'); sign(); ready(false) };
 let came = false;
 try {
@@ -156,7 +160,7 @@ try {
   st.w = st.to; shown = ''; tell(); fit(); st.redo = false; seen = true; if (size) drew(W.ren).then(ok => { if (!ok) { console.warn('nothing drawn'); if (!spare(null, true)) no3d() } });
 } catch (e) { console.warn(e); if (!(came || e instanceof SyntaxError) || !spare(e, true)) no3d(); else W = null }
 if (W) {
-  box.classList.add('ready'); life?.(); ready(true); requestAnimationFrame(wake); if (calm) visitStill();
+  box.classList.add('ready'); life?.(); ready(true); requestAnimationFrame(wake); st.fine = finer(); if (calm) visitStill();
   new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); box.classList.remove('ready') }); canvas.addEventListener('webglcontextrestored', () => { box.classList.add('ready'); got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
   if (ask.has('test')) Object.assign(self, { root, wood, W, st, draw, level, where, pictures, stop() { seen = false; cancelAnimationFrame(run); run = 1 } });
 }

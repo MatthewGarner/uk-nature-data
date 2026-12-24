@@ -76,7 +76,7 @@ export function world(canvas, sky = '#f8e3b4') {
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 5, 400), stage = new T.Scene();
   const hemi = new T.HemisphereLight('#ffdfe0', '#e0a3a8', 2.15), sun = new T.DirectionalLight('#fff3d2', 1.6);
   sun.position.set(-26, 46, 60); sun.target.position.set(0, 8, -8); sun.castShadow = true; hemi.layers.enableAll(); sun.layers.enableAll();
-  const s = sun.shadow; s.mapSize.set(2048, 2048); Object.assign(s.camera, { left: -58, right: 58, top: 42, bottom: -34, near: 5, far: 180 }); s.radius = 5; s.bias = -.0008; s.normalBias = .02;
+  const s = sun.shadow; s.mapSize.set(1280, 1280); s.broad = true; Object.assign(s.camera, { left: -58, right: 58, top: 42, bottom: -34, near: 5, far: 180 }); s.radius = 5; s.bias = -.0008; s.normalBias = .02;
   scene.add(hemi, sun, sun.target);
   const target = () => { const t = new T.WebGLRenderTarget(4, 4, { samples: 4, colorSpace: T.SRGBColorSpace, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); return t }, back = target(), front = target();
   const quad = (t, order, clear) => {
