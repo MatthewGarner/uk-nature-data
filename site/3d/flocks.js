@@ -2,7 +2,7 @@
 // This file is only the page parts and the figures, so it is small and quick. The first subject's scene is shown as a finished picture
 // (poster/kite-*.webp) while the 3D is fetched and made behind it, a piece at a time.
 import { SUBJECTS, figures, howTo } from './subjects.js';
-import { rest } from '../slowly.js';
+import { pace, rest } from '../slowly.js';
 import { drew, spare } from './spare.js';
 let T, P, SCENES, drawing, makePaper, pageTurn; const heavy = async () => { [T, P, { SCENES, drawing, makePaper }, { pageTurn }] = await Promise.all([import('./three.min.js'), import('./paper.js'), import('./scenes.js'), import('./turn.js'), import('./movers.js')]) };
 
@@ -87,11 +87,11 @@ function set(id, first) {
   if (up) { frame(); build(); draw(); wake() } else poster()
 }
 // Resizing wipes the canvas, so every resize is followed at once by a new drawing. Without that the screen flashes blank.
-let ratio = Math.min(devicePixelRatio || 1, 2), was = '', shape = '';
+const speed = pace(Math.min(devicePixelRatio || 1, 2)); let was = '', shape = '';
 const shapeNow = () => [canvas.clientWidth, canvas.clientHeight, $('#panel').offsetHeight].join();
 function resize() {
   if (!up || !canvas.clientWidth) return; const k = shapeNow(); if (k === was) return wake(); was = k; page.end();
-  W.resize(canvas.clientWidth, canvas.clientHeight, ratio); frame(); build(); draw(); wake();
+  W.resize(canvas.clientWidth, canvas.clientHeight, speed.ratio); frame(); build(); draw(); wake();
 }
 // drag to look around the edges of the paper
 let drag = null;
@@ -100,7 +100,7 @@ canvas.onpointermove = e => { if (!drag) return; const lim = (v, m) => m * Math.
 canvas.onpointerup = canvas.onpointercancel = () => { drag = null };
 
 // ---------- the clock ----------
-let run = 0, last = 0, seenIt = true, times = [], drops = 0, looked = '';
+let run = 0, last = 0, seenIt = true, looked = '';
 function draw() {
   const s = S(), start = s.up ? s.live(s.from) : null; now.mover.step(st.t, s.live(st.shown), st.show, start, s.live2?.(st.shown));
   const look = st.yaw.toFixed(4) + st.pitch.toFixed(4); if (look !== looked) { looked = look; W.touch() }
@@ -113,8 +113,8 @@ function tick(time) {
   if (!up) { if (st.play && !calm) wake(); return }
   if (!calm) st.t += dt; const ease = calm ? 1 : 1 - Math.exp(-dt * 7), near = (a, b, e) => Math.abs(b - a) < 3e-4 ? b : a + (b - a) * e;
   st.yaw = near(st.yaw, st.yawTo, ease); st.pitch = near(st.pitch, st.pitchTo, ease); st.show = near(st.show, st.showTo, calm ? 1 : 1 - Math.exp(-dt * 3)); st.shown = near(st.shown, st.pos, s.bird || calm ? 1 : 1 - Math.exp(-dt * 3));
-  // If most of the last 90 frames were slower than 25 a second, use a softer picture, twice at most. 30 a second is normal in low power mode and is left alone.
-  if (drops < 2 && ratio > 1 && real < 400 && !page.on) { times.push(real); if (times.length === 90) { const mid = times.sort((a, b) => a - b)[45]; times = []; if (mid > 40) { drops++; ratio = Math.max(1, ratio * .75); W.resize(canvas.clientWidth, canvas.clientHeight, ratio) } } }
+  // on a slow device, fewer points
+  if (!page.on && speed.note(real)) W.resize(canvas.clientWidth, canvas.clientHeight, speed.ratio);
   // the page waits until the scene under it is complete, then turns
   if (page.on) { hold += dt; if (hold > .7 || came && hold > .06) page.step(Math.min(dt, .05)) }
   draw(); if (seenIt && (!calm || page.on)) wake();
@@ -133,7 +133,7 @@ still(calm); const asked = alone && location.hash.slice(1); set(SUBJECTS[asked] 
   const no3d = () => { up = false; W = null; box.classList.add('no3d', 'ready'); $('#flat').src = plate(st.id) }; let came = false;
   try {
     await heavy(); came = true; await makePaper(); await rest(); W = P.world(canvas); page = pageTurn(W);
-    await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, ratio); while (made !== st.id) { was = shapeNow(); frame(); build(); await rest(); await W.compile() }
+    await rest(); W.resize(canvas.clientWidth, canvas.clientHeight, speed.ratio); while (made !== st.id) { was = shapeNow(); frame(); build(); await rest(); await W.compile() }
     await rest(); up = true; if (was === shapeNow()) draw(); resize();
     if (canvas.clientWidth) { draw(); drew(W.ren).then(ok => { if (!ok) { console.warn('nothing drawn'); spare(); no3d() } }) }
   } catch (e) { console.warn(e); if (came || e instanceof SyntaxError) spare(e); no3d(); return }      // the picture now, and three.js from the next visit: opening the page again here would lose your place

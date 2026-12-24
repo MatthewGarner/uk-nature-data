@@ -27,3 +27,21 @@ The two wood rows were timed on the site as of PR 23 (first picture in the page,
 **What it would mean to keep.** About 200 dense lines that are ours to mend. It knows only what the scenes use today: one sun, one sky light, flat matt paper, linear fog, our own shaders. New kinds of light or model would need adding, or three.js back. It leaves out three.js's workarounds for particular phones, and skipping of things out of view.
 
 **Middle way.** three.js with the unused parts cut out at build time: 116 kB, so little gained.
+
+## Smoothness and sharpness (24 December 2026)
+
+What was found on the live site, and what was changed. No real phone was measured: the timings come from Chromium with a software graphics chip.
+
+- **Jagged leaves, flowers and birds.** Cut-outs were either there or not at each point. They now use the four samples per point that were already being drawn (`alphaToCoverage`), in the wood and on the lichens, beavers and butterflies.
+- **Speckled shadows.** Five taps turned at random per point became four placed and weighed taps (nine for the risers and fallers, drawn once), so edges are smooth. Shadows thin out at the rim of the shadow picture instead of ending in a line.
+- **Twitching shadows.** The sun crept along at every step (1.4 units), moving every shadow at once. It now keeps its place until it is about 3.6 degrees out, then the old shadows melt into the new over 0.9 s. The shadow picture is made over three drawings, half as often, and is smaller (1280 instead of 1536 points on phones).
+- **A change of brightness when you stopped walking.** The still picture mixed the haze differently and was 2.9 levels in 255 lighter. Now 0.01.
+- **Freezes in mid-walk.** Unpacking a file of drawings held the page up for 40 to 60 ms each (processor slowed 4 times); now 3 to 14 ms, unpacked away from the page (`unpacks` in `site/slowly.js` first checks that the browser does it properly). New stretches of wood go to the graphics chip a piece at a time. Freezes over 50 ms in a 20 s fast walk, two runs: 785 and 966 ms in total before, 138 and 149 ms after.
+- **Soft paper close up.** The same strokes are drawn again 2 to 3 times finer, after the wood is up, so nobody waits for them.
+- **Slow devices** (`pace` in `site/slowly.js`). Below about 48 pictures a second (it was 25) the drawing size drops a step at a time to 1. If that does not help, as in low power mode, it goes back to full. The wood is always at full size when you stand still. Standing still now runs at 60 a second, or 30 where the walk was slower than 48.
+
+Cost: a whole walk took 128 ms a picture in software against 140 before (two runs of each). Start on a simulated slow phone, middle of 8: 3.4 s before and after. Engine 11.3 to about 12.2 kB as sent.
+
+With three.js as the spare (`ren.fades` is not there) the old edges, haze and shadow steps are kept.
+
+Tried and dropped: a second, finer grain laid over the paper in the shader. It cost about a quarter more per picture for little to see.

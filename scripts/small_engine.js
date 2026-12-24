@@ -89,20 +89,28 @@ layout(location=0) out highp vec4 outColor;
 `], GIVEN = 'uniform mat4 modelMatrix,modelViewMatrix,projectionMatrix,viewMatrix; in vec3 position,normal; in vec2 uv;\n';
 // the marks in < > are where the wood's cut-outs put their own lines in, by the names three.js uses for those places
 const ENC = 'uniform float encode; vec3 enc(vec3 k){ return encode>0.?mix(k*12.92,1.055*pow(k,vec3(.41666))-.055,step(.0031308,k)):k; }', FILL = { common: '', uv_vertex: '', begin_vertex: 'vec3 transformed=position;', map_fragment: 'diffuseColor*=texture(map,vMapUv);' };
-const PAPER = [`uniform mat4 lamp; uniform vec2 uvScale; uniform float lift; varying vec2 vMapUv; varying vec3 vN,vS; varying float vFog;
+const PAPER = [`uniform mat4 lamp,lampWas; uniform vec2 uvScale; uniform float lift; varying vec2 vMapUv; varying vec3 vN,vS,vSWas; varying float vFog;
 #include <common>
 void main(){ vMapUv=uv*uvScale;
 #include <uv_vertex>
 #include <begin_vertex>
-vec4 w=modelMatrix*vec4(transformed,1.); vN=normalize(mat3(modelMatrix)*normal); vS=(lamp*vec4(w.xyz+vN*lift,1.)).xyz; w=viewMatrix*w; vFog=-w.z; gl_Position=projectionMatrix*w; }`,
-`uniform sampler2D map; uniform sampler2DShadow shade; uniform vec3 diffuse,skyUp,skyDown,sun,sunDir,fogColor; uniform vec2 fogAt; uniform float cut,melt,soft,takes; varying vec2 vMapUv; varying vec3 vN,vS; varying float vFog; ${ENC}
+vec4 w=modelMatrix*vec4(transformed,1.); vN=normalize(mat3(modelMatrix)*normal); vec4 q=vec4(w.xyz+vN*lift,1.); vS=(lamp*q).xyz; vSWas=(lampWas*q).xyz; w=viewMatrix*w; vFog=-w.z; gl_Position=projectionMatrix*w; }`,
+`uniform sampler2D map; uniform sampler2DShadow shade,shadeWas; uniform vec3 diffuse,skyUp,skyDown,sun,sunDir,fogColor; uniform vec2 fogAt; uniform float cut,melt,dots,broad,fade,takes; varying vec2 vMapUv; varying vec3 vN,vS,vSWas; varying float vFog; ${ENC}
+// how much of the sun gets here. Four soft taps (nine where the shadow should be broad), placed and weighed so that the edge is smooth without any speckle; after I. Castano, "Shadow mapping summary". It thins out towards the rim of the shadow picture
+float sunlit(sampler2DShadow m,vec3 p){
+  vec2 e=abs(p.xy-.5); float rim=smoothstep(.5,.44,max(e.x,e.y)); if(rim<=0.||p.z>1.)return 1.;
+  vec2 q=p.xy*dots,b=floor(q+.5),f=q+.5-b; b-=.5; float s=0.;
+  if(broad>0.){ vec2 w[3],o[3]; w[0]=4.-3.*f; w[1]=vec2(7.); w[2]=1.+3.*f; o[0]=(3.-2.*f)/w[0]-2.; o[1]=(3.+f)/7.; o[2]=f/w[2]+2.;
+    for(int i=0;i<3;i++)for(int j=0;j<3;j++)s+=w[i].x*w[j].y*texture(m,vec3((b+vec2(o[i].x,o[j].y))/dots,p.z)); s/=144.; }
+  else{ vec2 w0=3.-2.*f,w1=1.+2.*f,o0=(b+(2.-f)/w0-1.)/dots,o1=(b+f/w1+1.)/dots;
+    s=(w0.x*w0.y*texture(m,vec3(o0,p.z))+w1.x*w0.y*texture(m,vec3(o1.x,o0.y,p.z))+w0.x*w1.y*texture(m,vec3(o0.x,o1.y,p.z))+w1.x*w1.y*texture(m,vec3(o1,p.z)))/16.; }
+  return mix(1.,s,rim); }
 #include <common>
 void main(){ vec4 diffuseColor=vec4(diffuse,1.);
 #include <map_fragment>
-  if(melt>0.){ float a=diffuseColor.a; a=smoothstep(cut,cut+fwidth(a),a); if(a==0.)discard; diffuseColor.a=a; }else{ if(cut>0.&&diffuseColor.a<cut)discard; diffuseColor.a=1.; }
+  if(melt>0.){ float a=diffuseColor.a; a=clamp((a-cut)/max(fwidth(a),1e-4)+.5,0.,1.); if(a==0.)discard; diffuseColor.a=a; }else{ if(cut>0.&&diffuseColor.a<cut)discard; diffuseColor.a=1.; }
   vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.); float s=1.;
-  if(takes>0.&&vS.z<=1.&&all(equal(clamp(vS.xy,0.,1.),vS.xy))){ float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.283185307; s=0.;      // five soft taps, turned by a different amount for each pixel
-    for(int i=0;i<5;i++){ float t=float(i)*2.399963229728653+a; s+=texture(shade,vec3(vS.xy+vec2(cos(t),sin(t))*sqrt((float(i)+.5)/5.)*soft,vS.z)); } s*=.2; }
+  if(takes>0.){ s=sunlit(shade,vS); if(fade<1.)s=mix(sunlit(shadeWas,vSWas),s,fade); }
   vec3 l=mix(skyDown,skyUp,.5*n.y+.5)+max(dot(n,sunDir),0.)*s*sun, k=enc(diffuseColor.rgb*l*.3183098861837907); if(fogAt.y>0.)k=mix(k,fogColor,smoothstep(fogAt.x,fogAt.y,vFog)); gl_FragColor=vec4(k,diffuseColor.a); }`];
 const SHADE = [`uniform mat4 lens; varying vec2 vMapUv;
 #include <common>
@@ -113,7 +121,7 @@ gl_Position=lens*modelMatrix*vec4(transformed,1.); }`, 'uniform sampler2D map; u
 const FLAT = ['void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', `uniform vec3 diffuse; uniform float opacity; ${ENC} void main(){ gl_FragColor=vec4(enc(diffuse),opacity); }`];
 
 export class WebGLRenderer {
-  shadowMap = {}; autoClear = true; capabilities = {}; extensions = { get: n => this.gl.getExtension(n) };
+  shadowMap = { gently: false, busy: false }; fades = true; autoClear = true; capabilities = {}; extensions = { get: n => this.gl.getExtension(n) };
   constructor({ canvas, antialias, powerPreference }) {
     const gl = this.gl = canvas.getContext('webgl2', { alpha: true, antialias, powerPreference, stencil: false }); if (!gl) throw Error('no WebGL 2');
     this.domElement = canvas; this.ratio = 1; this.target = null; this.clearTo = [0, 0, 0, 0]; const begin = () => { this.made = new WeakMap; this.programs = new Map; this.waits = gl.getExtension('KHR_parallel_shader_compile'); this.far = gl.getExtension('EXT_texture_filter_anisotropic'); gl.getExtension('EXT_color_buffer_float'); this.capabilities.maxVertexTextures = gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS); this.most = this.far ? gl.getParameter(this.far.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 1; gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL) };
@@ -157,8 +165,14 @@ export class WebGLRenderer {
     });
   }
   aim() { const gl = this.gl, T = this.target; gl.bindFramebuffer(gl.FRAMEBUFFER, T ? this.buffer(T).f : null); T ? gl.viewport(0, 0, T.width, T.height) : gl.viewport(0, 0, this.w, this.h) }
+  // are colours stored as the screen wants them? Yes on the canvas, and in a picture marked asSeen, which then looks exactly like the canvas
+  get asSeen() { return !this.target || !!this.target.asSeen }
   setRenderTarget(T) { if (T) this.buffer(T); this.target = T; this.aim() }
-  clear() { const gl = this.gl, c = this.back, a = this.backA, f = this.target ? v => v : srgb; gl.depthMask(true); gl.clearColor(f(c.r) * a, f(c.g) * a, f(c.b) * a, a); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT) }
+  clear() { const gl = this.gl, c = this.back, a = this.backA, f = this.asSeen ? srgb : v => v; gl.depthMask(true); gl.clearColor(f(c.r) * a, f(c.g) * a, f(c.b) * a, a); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT) }
+  shape(g) { const gl = this.gl; return this.keep(g, () => { const b = new Map, v = new Map; return { b, v, free: () => { b.forEach(x => gl.deleteBuffer(x)); v.forEach(x => gl.deleteVertexArray(x)) } } }) }
+  sent(G, a, kind) { const gl = this.gl; let b = G.b.get(a); if (b) return gl.bindBuffer(kind, b); G.b.set(a, b = gl.createBuffer()); gl.bindBuffer(kind, b); gl.bufferData(kind, a, gl.STATIC_DRAW) }
+  // send a shape to the graphics chip before it is first drawn, so that the picture it appears in is not held up
+  warm(o) { const gl = this.gl, g = o.geometry, G = this.shape(g); gl.bindVertexArray(null); for (const k in g.attributes) this.sent(G, g.attributes[k].array, gl.ARRAY_BUFFER); if (g.index) this.sent(G, g.index.array, gl.ELEMENT_ARRAY_BUFFER) }
   // ---- drawing
   put(o, mat, given) {
     const gl = this.gl, P = this.program(mat), g = o.geometry, own = mat.uniforms || mat.wired.uniforms; gl.useProgram(P.p);
@@ -166,29 +180,37 @@ export class WebGLRenderer {
       let v = given[u.name]; if (v === undefined) v = own?.[u.name]?.value; if (u.unit !== undefined) { const t = v instanceof WebGLTexture ? v : this.texture(v); gl.activeTexture(gl.TEXTURE0 + u.unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u.at, u.unit); continue }
       if (v === undefined) continue; if (u.set === 'uniformMatrix4fv') gl.uniformMatrix4fv(u.at, false, v); else { if (Array.isArray(v) && typeof v[0] === 'object') v = v.flatMap(c => [c.r, c.g, c.b]); else if (v.r !== undefined) v = [v.r, v.g, v.b]; else if (v.x !== undefined) v = v.z === undefined ? [v.x, v.y] : [v.x, v.y, v.z]; gl[u.set](u.at, v) }
     }
-    const G = this.keep(g, () => { const b = new Map, v = new Map; return { b, v, free: () => { b.forEach(x => gl.deleteBuffer(x)); v.forEach(x => gl.deleteVertexArray(x)) } } }), buf = (a, kind) => { let b = G.b.get(a); if (!b) { G.b.set(a, b = gl.createBuffer()); gl.bindBuffer(kind, b); gl.bufferData(kind, a, gl.STATIC_DRAW) } else gl.bindBuffer(kind, b) };
+    const G = this.shape(g), buf = (a, kind) => this.sent(G, a, kind);
     let V = G.v.get(P); if (!V) { G.v.set(P, V = gl.createVertexArray()); gl.bindVertexArray(V); for (const [k, at] of P.a) { const a = g.attributes[k]; if (!a) continue; buf(a.array, gl.ARRAY_BUFFER); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, a.itemSize, gl.FLOAT, false, 0, 0); if (a.each) gl.vertexAttribDivisor(at, 1) } if (g.index) buf(g.index.array, gl.ELEMENT_ARRAY_BUFFER) } else gl.bindVertexArray(V);
     const m = o.world, mirrored = m[0] * (m[5] * m[10] - m[6] * m[9]) - m[4] * (m[1] * m[10] - m[2] * m[9]) + m[8] * (m[1] * m[6] - m[2] * m[5]) < 0; gl.frontFace(mirrored ? gl.CW : gl.CCW); const n = g.index?.array.length ?? g.attributes.position.array.length / 3, many = g.instanceCount, kind = g.index?.array instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
     if (g.index) many === undefined ? gl.drawElements(gl.TRIANGLES, n, kind, 0) : gl.drawElementsInstanced(gl.TRIANGLES, n, kind, 0, many); else many === undefined ? gl.drawArrays(gl.TRIANGLES, 0, n) : gl.drawArraysInstanced(gl.TRIANGLES, 0, n, many); gl.bindVertexArray(null);
   }
-  dark(s) { const gl = this.gl, w = s.mapSize.x, h = s.mapSize.y; return this.keep(s, () => { const g = gl.createTexture(), f = gl.createFramebuffer(), par = (k, v) => gl.texParameteri(gl.TEXTURE_2D, k, v); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, g); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, w, h); par(gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); par(gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); par(gl.TEXTURE_MIN_FILTER, gl.LINEAR); par(gl.TEXTURE_MAG_FILTER, gl.LINEAR); par(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); par(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, g, 0); gl.drawBuffers([gl.NONE]); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); this.aim(); return { g, f } }) }     // the shadow picture, empty until the lamp has been round
-  shades(sun, list) {
-    const gl = this.gl, s = sun.shadow, { left: l, right: r, top: t, bottom: b, near: n, far: f } = s.camera, w = s.mapSize.x, h = s.mapSize.y; sun.lens = times(new Float32Array([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]), looking(xyz(sun.position), xyz(sun.target.position)));
-    sun.lamp = times(new Float32Array([.5, 0, 0, 0, 0, .5, 0, 0, 0, 0, .5, 0, .5, .5, .5 + s.bias, 1]), sun.lens);
-    const M = this.dark(s);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, M.f); gl.viewport(0, 0, w, h); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthFunc(gl.LEQUAL); gl.clear(gl.DEPTH_BUFFER_BIT);
-    const plain = this.plain ||= new MeshDepthMaterial({}); for (const o of list) if (o.castShadow) { const m = o.customDepthMaterial || plain; this.put(o, m, { lens: sun.lens, modelMatrix: o.world, map: m.map, cut: m.alphaTest }) } this.aim();
+  // a shadow picture, empty until the lamp has been round. There are two, so that a new one can be made while the last is still in use
+  dark(s, k) { const gl = this.gl, w = s.mapSize.x, h = s.mapSize.y; s.two ||= [{}, {}]; return this.keep(s.two[k], () => { const g = gl.createTexture(), f = gl.createFramebuffer(), par = (k, v) => gl.texParameteri(gl.TEXTURE_2D, k, v); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, g); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, w, h); par(gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); par(gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); par(gl.TEXTURE_MIN_FILTER, gl.LINEAR); par(gl.TEXTURE_MAG_FILTER, gl.LINEAR); par(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); par(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, g, 0); gl.drawBuffers([gl.NONE]); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); this.aim(); return { g, f } }) }
+  // where the lamp is now, and what throws a shadow
+  lampAt(sun, list) {
+    const s = sun.shadow, { left: l, right: r, top: t, bottom: b, near: n, far: f } = s.camera, lens = times(new Float32Array([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]), looking(xyz(sun.position), xyz(sun.target.position)));
+    return { s, lens, lamp: times(new Float32Array([.5, 0, 0, 0, 0, .5, 0, 0, 0, 0, .5, 0, .5, .5, .5 + s.bias, 1]), lens), dir: unit(xyz(sun.position).map((p, i) => p - xyz(sun.target.position)[i])), k: s.now ? 1 - s.now.k : 0, list: list.filter(o => o.castShadow), i: 0 };
+  }
+  // draw this many things into the new shadow picture; once all are in, it takes over from the last
+  shades(job, many) {
+    const gl = this.gl, { s, lens, list } = job, M = this.dark(s, job.k);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, M.f); gl.viewport(0, 0, s.mapSize.x, s.mapSize.y); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthFunc(gl.LEQUAL); if (!job.i) gl.clear(gl.DEPTH_BUFFER_BIT);
+    const plain = this.plain ||= new MeshDepthMaterial({}); for (; many-- > 0 && job.i < list.length; job.i++) { const o = list[job.i], m = o.customDepthMaterial || plain; if (o.parent) this.put(o, m, { lens, modelMatrix: o.world, map: m.map, cut: m.alphaTest }) } this.aim();
+    if (job.i < list.length) return; this.job = null; s.was = s.now; s.now = job; s.from = job.slowly && s.was && dot(s.was.dir, job.dir) < .999999 ? performance.now() : 0;      // melt from one to the other only if the sun has moved
   }
   render(scene, cam) {
     const gl = this.gl, solid = [], glass = []; let sun, hemi; scene.place();
     (function walk(o) { if (!o.visible) return; if (o instanceof DirectionalLight) sun = o; else if (o instanceof HemisphereLight) hemi = o; else if (o.material && o.layers.mask & cam.layers.mask) (o.material.transparent ? glass : solid).push(o); o.children.forEach(walk) })(scene);
-    if (sun && this.shadowMap.needsUpdate) { this.shades(sun, solid); this.shadowMap.needsUpdate = false }
+    // gently: the new shadow picture is made over three drawings, and melts into place if the sun has moved. Otherwise it is there at once
+    const D = this.shadowMap, S = sun?.shadow; if (sun && D.needsUpdate) { D.needsUpdate = false; this.job = this.lampAt(sun, solid); this.job.slowly = D.gently && S.now } if (this.job?.s === S && S) this.shades(this.job, this.job.slowly ? Math.ceil(this.job.list.length / 3) : 1 / 0);
+    let fade = 1; if (S?.from) { const t = Math.min(1, (performance.now() - S.from) / 900); fade = t * t * (3 - 2 * t); if (t === 1) S.from = 0 } if (S) D.busy = !!this.job || !!S.from;
     const v = cam.view, deep = o => v[2] * o.world[12] + v[6] * o.world[13] + v[10] * o.world[14]; for (const [l, s] of [[solid, -1], [glass, 1]]) l.sort((a, b) => a.renderOrder - b.renderOrder || s * (deep(a) - deep(b)));
-    const light = {}, F = scene.fog; if (sun) { const c = (c, k) => [c.r * k, c.g * k, c.b * k], S = sun.shadow; Object.assign(light, { skyUp: c(hemi.color, hemi.intensity), skyDown: c(hemi.groundColor, hemi.intensity), sun: c(sun.color, sun.intensity), sunDir: unit(xyz(sun.position).map((p, i) => p - xyz(sun.target.position)[i])), shade: this.dark(S).g, lamp: sun.lamp, soft: S.radius / S.mapSize.x, lift: S.normalBias }) }
+    const light = {}, F = scene.fog; if (sun) { const c = (c, k) => [c.r * k, c.g * k, c.b * k], N = S.now || this.lampAt(sun, []), O = fade < 1 ? S.was : N; Object.assign(light, { skyUp: c(hemi.color, hemi.intensity), skyDown: c(hemi.groundColor, hemi.intensity), sun: c(sun.color, sun.intensity), sunDir: unit(N.dir.map((v, i) => O.dir[i] + (v - O.dir[i]) * fade)), shade: this.dark(S, N.k).g, shadeWas: this.dark(S, O.k).g, lamp: N.lamp, lampWas: O.lamp, fade, dots: S.mapSize.x, broad: S.broad ? 1 : 0, lift: S.normalBias }) }
     const flag = (k, on) => on ? gl.enable(k) : gl.disable(k); for (const o of [...solid, ...glass]) {
-      const m = o.material, blend = m.blending === CustomBlending || m.blending === NormalBlending && m.transparent; flag(gl.DEPTH_TEST, m.depthTest); gl.depthFunc(m.depthFunc === 1 ? gl.ALWAYS : gl.LEQUAL); gl.depthMask(m.depthWrite); flag(gl.CULL_FACE, m.side !== DoubleSide); flag(gl.BLEND, blend); if (blend) m.blending === CustomBlending ? gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA) : gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); flag(gl.SAMPLE_ALPHA_TO_COVERAGE, m.alphaToCoverage);
-      this.put(o, m, { modelMatrix: o.world, viewMatrix: v, projectionMatrix: cam.lens, modelViewMatrix: times(v, o.world), ...(m.color && { ...light, diffuse: m.color, opacity: m.transparent ? m.opacity : 1, map: m.map, uvScale: m.map?.repeat, cut: m.alphaTest, melt: m.alphaToCoverage ? 1 : 0, fogColor: F && (this.target ? F.color : ['r', 'g', 'b'].map(k => srgb(F.color[k]))), fogAt: F && m.fog !== false ? [F.near, F.far] : [0, 0], takes: o.receiveShadow ? 1 : 0, encode: this.target ? 0 : 1 }) });
+      const m = o.material, blend = m.blending === CustomBlending || m.blending === NormalBlending && m.transparent; flag(gl.DEPTH_TEST, m.depthTest); gl.depthFunc(m.depthFunc === 1 ? gl.ALWAYS : gl.LEQUAL); gl.depthMask(m.depthWrite); flag(gl.CULL_FACE, m.side !== DoubleSide); flag(gl.BLEND, blend); if (blend) m.blending === CustomBlending ? gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA) : gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); flag(gl.SAMPLE_ALPHA_TO_COVERAGE, m.alphaToCoverage); gl.colorMask(true, true, true, !!this.target || !m.alphaToCoverage);      // a softened edge must not let the page show through the canvas
+      this.put(o, m, { modelMatrix: o.world, viewMatrix: v, projectionMatrix: cam.lens, modelViewMatrix: times(v, o.world), ...(m.color && { ...light, diffuse: m.color, opacity: m.transparent ? m.opacity : 1, map: m.map, uvScale: m.map?.repeat, cut: m.alphaTest, melt: m.alphaToCoverage ? 1 : 0, fogColor: F && (this.asSeen ? ['r', 'g', 'b'].map(k => srgb(F.color[k])) : F.color), fogAt: F && m.fog !== false ? [F.near, F.far] : [0, 0], takes: o.receiveShadow ? 1 : 0, encode: this.asSeen ? 1 : 0 }) });
     }
-    const T = this.target; if (T?.samples) { const B = this.buffer(T); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, B.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, B.f2); gl.blitFramebuffer(0, 0, T.width, T.height, 0, 0, T.width, T.height, gl.COLOR_BUFFER_BIT | (T.depthTexture ? gl.DEPTH_BUFFER_BIT : 0), gl.NEAREST); this.aim() }
+    gl.colorMask(true, true, true, true); const T = this.target; if (T?.samples) { const B = this.buffer(T); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, B.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, B.f2); gl.blitFramebuffer(0, 0, T.width, T.height, 0, 0, T.width, T.height, gl.COLOR_BUFFER_BIT | (T.depthTexture ? gl.DEPTH_BUFFER_BIT : 0), gl.NEAREST); this.aim() }
   }
 }

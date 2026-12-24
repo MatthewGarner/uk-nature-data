@@ -43,8 +43,9 @@ class Heap {
     });
   }
   quads(key, z, rows, normal) { const s = this.at(key), b = s.p.length / 3, n = rows[0].length; rows.forEach(r => r.forEach(p => { s.p.push(...p); s.n.push(...normal); s.uv.push(p[0], -p[2]) })); for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < n - 1; i++) { const o = b + j * n + i; s.i.push(o, o + 1, o + n, o + 1, o + n + 1, o + n) } }
-  meshes(mats, to, order) {
-    for (const s of this.m.values()) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(s.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(s.n), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(s.uv), 2)); g.setIndex(s.i); const m = new T.Mesh(g, mats[s.key]); m.castShadow = !/^(a|b|path|grass)$/.test(s.key); m.receiveShadow = true; m.renderOrder = order; m.matrixAutoUpdate = false; to.add(m) }
+  // one small job for each
+  meshes(mats, order, take) {
+    return [...this.m.values()].map(s => () => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(s.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(s.n), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(s.uv), 2)); g.setIndex(s.i); const m = new T.Mesh(g, mats[s.key]); m.castShadow = !/^(a|b|path|grass)$/.test(s.key); m.receiveShadow = true; m.renderOrder = order; m.matrixAutoUpdate = false; take(m) })
   }
 }
 
@@ -66,10 +67,10 @@ const PATH0 = 'float path0(float z){ return 2.3*sin(z*.043)+1.1*sin(z*.101+1.); 
 const CARD = (() => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-.5, 0, 0, 0, 0, 0, 0, 1, 0, -.5, 1, 0, .5, 0, 0, .5, 1, 0]), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(Array(6).fill([0, .25, .97]).flat()), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, .5, 0, .5, 1, 0, 1, 1, 0, 1, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3, 1, 4, 5, 1, 5, 2]); return g })();
 // a spray of leaves is round, so its card has its corners cut off: fewer empty pixels to look through
 const ROUND = (() => { const g = new T.BufferGeometry(), q = [[.3, 0], [.7, 0], [1, .3], [1, .7], [.7, 1], [.3, 1], [0, .7], [0, .3]]; g.setAttribute('position', new T.BufferAttribute(new Float32Array(q.flatMap(([x, y]) => [x - .5, y, 0])), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(q.flatMap(() => [0, .25, .97])), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(q.flat()), 2)); g.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7]); return g })();
-function cardMats(u, N, map, side) {
+function cardMats(u, N, map, side, soft) {     // soft: smooth edges, which only our own engine can draw without letting the page show through
   const hook = (m, colour) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PATH0 + GL(N)).replace('#include <uv_vertex>', '#include <uv_vertex>\n vMapUv=iUV.xy+uv*iUV.zw;').replace('#include <begin_vertex>', 'vec3 transformed=place();'); if (colour) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uTurn; uniform vec3 uGreen; varying float vTurn,vRnd;').replace('#include <map_fragment>', `#include <map_fragment>
         { float lum=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 gold=vRnd<.4?vec3(.86,.52,.13):vRnd<.75?vec3(.72,.31,.09):vec3(.55,.27,.12); ${side === 'spray' ? 'float g=smoothstep(vRnd*.85,vRnd*.85+.12,uTurn*1.02-.03); vec3 k=mix(uGreen*(.85+.4*fract(vRnd*7.3)),gold,g); diffuseColor.rgb=mix(k*lum*3.,vec3(.97,.95,.84)*lum*1.15,smoothstep(.5,.72,lum));' : 'if(vTurn>.5)diffuseColor.rgb=mix(gold*lum*3.4,vec3(1.,.95,.84)*lum*1.15,smoothstep(.62,.8,lum));'} }`) }; m.customProgramCacheKey = () => side + colour; return m };
-  return [hook(new T.MeshLambertMaterial({ map, alphaTest: .45, side: T.DoubleSide }), true), hook(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map, alphaTest: .45, side: T.DoubleSide }), false)];
+  return [hook(new T.MeshLambertMaterial({ map, alphaTest: .45, alphaToCoverage: soft, side: T.DoubleSide }), true), hook(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map, alphaTest: .45, side: T.DoubleSide }), false)];
 }
 class Cards {
   constructor() { this.a = [] }
@@ -100,12 +101,12 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
   const on = (k, w) => (data.on[k] ? curve(data.on[k], w) : 1);
 
   // ---- paper: colours are shared, so the whole wood changes with the season
-  const [plain, rough, bark] = ['plain', 'rough', 'bark'].map(k => drawn ? P.asTexture(drawn[k], WOOD[k]) : P.paperTexture(WOOD[k]));
+  const papers = ['plain', 'rough', 'bark'].map(k => drawn ? P.asTexture(drawn[k], WOOD[k]) : P.paperTexture(WOOD[k])), [plain, rough, bark] = papers;
   const mats = { a: P.paperMat('#999', rough), b: P.paperMat('#999', rough), path: P.paperMat('#ccc', plain), grass: P.paperMat('#8a8', plain), grass2: P.paperMat('#797', plain), bark: P.paperMat('#887', bark), bark2: P.paperMat('#776', bark), birch: P.paperMat('#e9e2d2', bark), cream: P.paperMat(P.CREAM, plain) };
   // one picture sheet on the device; the drawings arrive in parts, those for this time of year first
   const [SW, SH] = data.size, sheet = new T.DataTexture(null, SW, SH, T.RGBAFormat); Object.assign(sheet, { colorSpace: T.SRGBColorSpace, anisotropy: 4, generateMipmaps: true, minFilter: 1008, magFilter: 1006, flipY: true }); sheet.source.dataReady = false; sheet.needsUpdate = true;
   const lc = document.createElement('canvas'); lc.width = lc.height = 512; const leafMap = new T.CanvasTexture(lc); leafMap.colorSpace = T.SRGBColorSpace; leafMap.anisotropy = 4;
-  const u = { uT: { value: 0 }, uS: { value: 0 }, uOn: { value: new Float32Array(N) }, uLeaf: { value: 0 }, uTurn: { value: 0 }, uFall: { value: 0 }, uZ: { value: 0 }, uGreen: { value: new T.Color('#6f9440') } }, cardMat = cardMats(u, N, sheet, 'cards'), sprayMat = cardMats(u, N, leafMap, 'spray');
+  const u = { uT: { value: 0 }, uS: { value: 0 }, uOn: { value: new Float32Array(N) }, uLeaf: { value: 0 }, uTurn: { value: 0 }, uFall: { value: 0 }, uZ: { value: 0 }, uGreen: { value: new T.Color('#6f9440') } }, cardMat = cardMats(u, N, sheet, 'cards', !!W.ren.fades), sprayMat = cardMats(u, N, leafMap, 'spray', !!W.ren.fades);
   const uvOf = k => data.at[k], wide = (k, h) => h * uvOf(k)[2] * SW / (uvOf(k)[3] * SH), who = k => names.indexOf(k), FULL = [0, 0, 1, 1], frac = x => x - Math.floor(x);
   const xs = []; for (let x = -30; x <= 30; x += Math.abs(x) < 6 ? .3 : .9) xs.push(x);
 
@@ -166,7 +167,8 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
       const flip = r() < .75 ? -s * c.face : s * c.face, rank = low ? 0 : .1 + r() * .35; moving.add(who(k), 'perch', x, y + .03, z + .06, wide(k, c.h) * flip, c.h, uvOf(k), rank, r(), 0, c.foot); note(k, x, y + c.h * (1 - c.foot), z, rank, c.h);
     });
     const S = { c, g: new T.Group(), list, jobs, done: false }; S.g.visible = false; scene.add(S.g);
-    jobs.push(() => { const g = S.g; H.meshes(mats, g, c * 3); for (const [q, m, o, shape] of [[sprays, sprayMat, 1, ROUND], [still, cardMat, 1, CARD], [moving, cardMat, 2, CARD]]) { const e = q.mesh(m, shape, c * 3 + o); if (e) { if (q === moving) e.layers.set(WALK); g.add(e) } } S.done = true });
+    const take = m => { S.g.add(m); W.ren.warm?.(m) };      // sent to the graphics chip here, piece by piece, not all at once when the stretch comes into sight
+    jobs.push(() => jobs.push(...H.meshes(mats, c * 3, take), ...[[sprays, sprayMat, 1, ROUND], [still, cardMat, 1, CARD], [moving, cardMat, 2, CARD]].map(([q, m, o, shape]) => () => { const e = q.mesh(m, shape, c * 3 + o); if (e) { if (q === moving) e.layers.set(WALK); take(e) } }), () => { S.done = true }));
     return S;
   }
   const level = (k, w) => data.on[k] ? curve(data.on[k], w) : 1;                        
@@ -184,10 +186,10 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
   scene.fog = new T.Fog('#fff', 9, 58);
 
   // ---- set the date, and the hour if it matters (hour: how high the sun is now in degrees, and how far that still counts, 1 to 0)
-  const A = new T.Color, B = new T.Color, C = new T.Color, mixTo = (to, a, b, f) => to.copy(A.set(a)).lerp(B.set(b), f), sun = W.sun, up = new T.Vector3, side = new T.Vector3, dir = new T.Vector3, tint = (c, hex, f) => { if (f > 0) c.multiply(C.set('#fff').lerp(B.set(hex), f)) };
+  const A = new T.Color, B = new T.Color, C = new T.Color, mixTo = (to, a, b, f) => to.copy(A.set(a)).lerp(B.set(b), f), sun = W.sun, up = new T.Vector3, side = new T.Vector3, dir = new T.Vector3, held = new T.Vector3, tint = (c, hex, f) => { if (f > 0) c.multiply(C.set('#fff').lerp(B.set(hex), f)) };
   const greens = [[10, '#aab45a'], [16, '#93ac52'], [22, '#6d9047'], [32, '#5b7d40'], [40, '#74863a'], [52, '#8c8440']];
   const wood = {
-    u, on, path, scene, sheet, names, notes: [], fresh: false,      // fresh: something new has come into sight since you last looked
+    u, on, path, scene, sheet, names, notes: [], fresh: false, near: false,      // fresh: something new has come into sight since you last looked; near: so near that its shadow is missed
     up(n, w) { if (n.slot) return u.uOn.value[n.slot] > .13; return on(n.k, w) > n.rank * .86 + .1 },
     // ---- visitors. Stand still and a bird lands close by, something pushes up beside the path, a butterfly comes over: only things that are out now
     guests: [], comes: null,
@@ -200,9 +202,11 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
     },
     arrive(bird, plant, fly) { const e = x => Math.max(0, Math.min(1, x)); u.uOn.value[BIRD] = e(bird) * .14; u.uOn.value[PLANT] = e(plant) * .62; u.uOn.value[FLY] = e(fly) * .14 },
     leave() { if (wood.comes) { scene.remove(wood.comes); wood.comes.geometry.dispose(); wood.comes = null } wood.guests = []; wood.arrive(0, 0, 0) },
-    // put one of the picture files in its place on the sheet
-    put(name, img) {
-      const f = data.files[name], t = new T.CanvasTexture(img); t.colorSpace = T.SRGBColorSpace; t.flipY = true; W.ren.copyTextureToTexture(t, sheet, null, new T.Vector2(f.x, f.y)); t.dispose();
+    // a finer drawing of one of the papers
+    paper(k, c) { const t = papers[['plain', 'rough', 'bark'].indexOf(k)]; t.dispose(); t.image = c; t.needsUpdate = true },
+    // put one of the picture files in its place on the sheet. unpacked: the same picture already turned into points, upside down as the sheet wants it
+    put(name, img, unpacked) {
+      const f = data.files[name], t = new T.CanvasTexture(unpacked || img); t.colorSpace = T.SRGBColorSpace; t.flipY = !unpacked; W.ren.copyTextureToTexture(t, sheet, null, new T.Vector2(f.x, f.y)); t.dispose();
       if (name === 'always') {     // a spray of oak leaves, made from the one drawn leaf
         const g = lc.getContext('2d'), [u0, v0, uw, vh] = uvOf('oak'), sx = u0 * SW - f.x, sh = vh * SH, sy = (1 - v0) * SH - sh - (SH - f.y - img.height), q = P.dice(88), leaves = []; for (let i = 0; i < 30; i++) { const a = i * 2.4, d = 172 * Math.sqrt((i + .3) / 30); leaves.push([256 + Math.cos(a) * d, 256 + Math.sin(a) * d, a + Math.PI / 2 + (q() - .5) * .9, .8 + q() * .4]) }
         leaves.reverse().forEach(([x, y, a, s]) => { g.save(); g.translate(x, y); g.rotate(a); g.shadowColor = 'rgba(30,30,10,.55)'; g.shadowBlur = 7; g.shadowOffsetY = 4; const h = 122 * s, w = h * uw * SW / sh; g.drawImage(img, sx, sy, uw * SW, sh, -w / 2, -h * .62, w, h); g.restore() });
@@ -213,7 +217,7 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
     grow(z, ms) {
       const [a, b] = need(z), t = performance.now(), more = c => { let s = have.get(c); if (!s) have.set(c, s = stretch(c)); while (!s.done) { if (performance.now() - t >= ms) return false; s.jobs.shift()() } return true };
       let all = true; for (let c = a; c <= b && all; c++) all = more(c); if (all) more(b + 1) && more(a - 1);
-      let k = ''; for (const [c, s] of have) { if (c < a - 2 || c > b + 2) { free(s); have.delete(c) } else if (s.g.visible = s.done && c >= a && c <= b) k += c + ' ' } if (k !== seen) { seen = k; wood.fresh = true; wood.notes = [...have.values()].filter(s => s.g.visible).flatMap(s => s.list) } return all;
+      let k = ''; for (const [c, s] of have) { if (s.done && !s.g.visible && c >= a && c <= b && CHUNK * c + z < 42) wood.near = true;  if (c < a - 2 || c > b + 2) { free(s); have.delete(c) } else if (s.g.visible = s.done && c >= a && c <= b) k += c + ' ' } if (k !== seen) { seen = k; wood.fresh = true; wood.notes = [...have.values()].filter(s => s.g.visible).flatMap(s => s.list) } return all;
     },
     set(z, week, hour) {
       const L = ((week % 52) + 52) % 52, w = L; let i = LOOK.findIndex(q => q[0] > L) - 1; if (i < 0) i = LOOK.length - 1; const a = LOOK[i], b = LOOK[i + 1] || LOOK[0], f = (L - a[0]) / ((b[0] || 52) - a[0]);
@@ -225,8 +229,11 @@ export function makeWood(W, data, drawn) {      // drawn: the papers, if they ha
       names.forEach((k, j) => u.uOn.value[j] = on(k, w)); const lf = curve(data.leaf, w), tn = curve(data.turn, w); u.uLeaf.value = lf; u.uTurn.value = tn; u.uFall.value = w > 38 ? Math.min(1, Math.max(0, tn - .08) * 1.5) * smooth(52, 50, w) : 0; W.air.visible = u.uFall.value > .002; u.uOn.value[LIT] = w > 38 ? smooth(40, 48, w) * (1 - .2 * smooth(48, 52, w)) : .8 * (1 - smooth(4, 15, w));
       let j = greens.findIndex(q => q[0] > w); if (j < 1) j = w < 10 ? 1 : greens.length - 1; mixTo(u.uGreen.value, greens[j - 1][1], greens[j][1], Math.max(0, Math.min(1, (w - greens[j - 1][0]) / (greens[j][0] - greens[j - 1][0])))); u.uZ.value = z; sky.position.set(path(z - 30) * .6, 0, z);
     },
-    light(z) {     // move the lamp along, in whole steps of the shadow picture so that shadows don't shimmer
-      const s = sun.shadow.camera, px = (s.right - s.left) / sun.shadow.mapSize.x, x = path(z - 14), y = 2; up.set(0, 1, 0); side.crossVectors(up, dir).normalize(); const v = new T.Vector3().crossVectors(dir, side), t = new T.Vector3(x, y, z - 15); const a = t.dot(side), b = t.dot(v); t.addScaledVector(side, Math.round(a / px) * px - a).addScaledVector(v, Math.round(b / px) * px - b); sun.target.position.copy(t); sun.position.copy(t).addScaledVector(dir, 40); sun.target.updateMatrixWorld();
+    // move the lamp along, in whole steps of the shadow picture so that shadows don't shimmer. The sun itself keeps its place until it is a few degrees out, and then
+    // the old shadows melt into the new ones; if it crept along at every step, all the shadows would keep twitching. sharp: move it now, however little
+    light(z, sharp) {
+      if (sharp || !W.ren.fades || held.dot(dir) < .998) held.copy(dir);
+      const s = sun.shadow.camera, px = (s.right - s.left) / sun.shadow.mapSize.x, x = path(z - 14), y = 2; up.set(0, 1, 0); side.crossVectors(up, held).normalize(); const v = new T.Vector3().crossVectors(held, side), t = new T.Vector3(x, y, z - 15); const a = t.dot(side), b = t.dot(v); t.addScaledVector(side, Math.round(a / px) * px - a).addScaledVector(v, Math.round(b / px) * px - b); sun.target.position.copy(t); sun.position.copy(t).addScaledVector(held, 40); sun.target.updateMatrixWorld();
     }
   };
   return wood;

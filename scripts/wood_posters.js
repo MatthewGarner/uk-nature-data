@@ -9,7 +9,7 @@ const { chromium } = require('playwright'), fs = require('fs'), [, , shape, a = 
     const [url, panel] = await q.evaluate(() => { flocks.stop(); flocks.st.t = 40; flocks.draw(); return [flocks.root.querySelector('#scene').toDataURL('image/webp', .5), flocks.panel] }), f = Buffer.from(url.split(',')[1], 'base64'); fs.writeFileSync(`site/3d/poster/kite-${name}.webp`, f); console.log(name, f.length, 'panel', panel, '(PANEL in flocks.js for the tall one)');
   }
   if (shape === 'kite') return br.close();
-  await p.goto('http://localhost:8123/wood.html?test'); await p.waitForFunction('self.wood', null, { timeout: 60000 });
+  await p.goto('http://localhost:8123/wood.html?test'); await p.waitForFunction('self.wood', null, { timeout: 60000 }); await p.evaluate(() => st.fine);
   for (let w = +a; w <= +b; w++) {
     const url = await p.evaluate(async w => { stop(); st.hour = null; st.o = w + .5; st.w = st.to = 0; while (!wood.grow(where()[1], 1e4)); await pictures(true); draw(); return document.querySelector('#host').shadowRoot.querySelector('#scene').toDataURL('image/webp', .45) }, w), f = Buffer.from(url.split(',')[1], 'base64');
     fs.writeFileSync(`site/3d/poster/${shape}-${String(w).padStart(2, '0')}.webp`, f); sum += f.length;

@@ -6,14 +6,15 @@ import { path, WALK } from './wood.js';
 export function makeStage(canvas) {
   const ren = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap; ren.shadowMap.autoUpdate = false; ren.autoClear = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(45, 1, .25, 95), hemi = new T.HemisphereLight('#fff', '#aaa', 2), sun = new T.DirectionalLight('#fff', 2.1), s = sun.shadow; sun.castShadow = true;
-  const q = Math.min(innerWidth, innerHeight) < 600 ? 1536 : 2048; s.mapSize.set(q, q); Object.assign(s.camera, { left: -21, right: 21, top: 21, bottom: -21, near: 1, far: 85 }); s.radius = 3; s.bias = -.0006; s.normalBias = .03; hemi.layers.enableAll(); sun.layers.enableAll(); scene.add(hemi, sun, sun.target);
+  const q = Math.min(innerWidth, innerHeight) < 600 ? 1280 : 1792; s.mapSize.set(q, q); Object.assign(s.camera, { left: -21, right: 21, top: 21, bottom: -21, near: 1, far: 85 }); s.radius = 3; s.bias = -.0006; s.normalBias = .03; hemi.layers.enableAll(); sun.layers.enableAll(); scene.add(hemi, sun, sun.target);
   let held = null, quad = null, fresh = false, w = 0, h = 0; const v = new T.Vector3(), px = new T.Vector2();
   const hold = () => {
     if (held) return;
-    held = new T.WebGLRenderTarget(4, 4, { samples: 4, colorSpace: T.SRGBColorSpace, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthTexture: new T.DepthTexture(4, 4) });
+    const seen = !!ren.fades;      // our own engine can keep the picture just as the canvas shows it, so nothing changes in brightness when you stop
+    held = new T.WebGLRenderTarget(4, 4, { samples: 4, colorSpace: seen ? '' : T.SRGBColorSpace, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthTexture: new T.DepthTexture(4, 4) }); held.asSeen = seen;
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     quad = new T.Scene(); const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: { t: { value: held.texture }, d: { value: held.depthTexture } }, depthFunc: 1, blending: T.NoBlending, vertexShader: 'varying vec2 v; void main(){ v=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }',
-      fragmentShader: 'uniform sampler2D t; uniform highp sampler2D d; varying vec2 v; void main(){ vec3 k=texture2D(t,v).rgb; k=mix(k*12.92,1.055*pow(k,vec3(1./2.4))-.055,step(.0031308,k)); gl_FragColor=vec4(k,1.); gl_FragDepth=texture2D(d,v).r; }' })); m.frustumCulled = false; quad.add(m);
+      fragmentShader: `uniform sampler2D t; uniform highp sampler2D d; varying vec2 v; void main(){ vec3 k=texture2D(t,v).rgb; ${seen ? '' : `k=mix(k*12.92,1.055*pow(k,vec3(1./2.4))-.055,step(.0031308,k));`} gl_FragColor=vec4(k,1.); gl_FragDepth=texture2D(d,v).r; }` })); m.frustumCulled = false; quad.add(m);
   };
   const W = {
     ren, scene, cam, hemi, sun, back: new T.Color('#fff'),

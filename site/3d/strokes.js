@@ -2,9 +2,10 @@
 // repeatable chance, so the scene is the same on every visit
 export function dice(seed) { let s = seed >>> 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 
-export const WOOD = { plain: { units: 7, size: 256, seed: 3 }, rough: { units: 5, hatch: 1500, lean: 1.2, seed: 9 }, bark: { units: 3.2, hatch: 1500, lean: .35, seed: 5 } };
-export function* strokes(c, { size = 512, hatch = 0, lean = .5, seed = 1 }) {
-  c.width = c.height = size; const x = c.getContext('2d'), r = dice(seed);
+// close: how much finer the canvas is for the second set, the same strokes drawn again once the wood is up, for paper that is seen close to
+export const WOOD = { plain: { units: 7, size: 256, seed: 3, close: 3 }, rough: { units: 5, hatch: 1500, lean: 1.2, seed: 9, close: 2 }, bark: { units: 3.2, hatch: 1500, lean: .35, seed: 5, close: 2 } };
+export function* strokes(c, { size = 512, hatch = 0, lean = .5, seed = 1, sharp = 1 }) {
+  c.width = c.height = size * sharp; const x = c.getContext('2d'), r = dice(seed); x.scale(sharp, sharp);
   x.fillStyle = '#fff'; x.fillRect(0, 0, size, size);
   const wrap = (X, Y, L, f) => { for (const a of [0, size]) for (const b of [0, size]) if (X - a > -L && X - a < size + L && Y - b > -L && Y - b < size + L) { x.save(); x.translate(X - a, Y - b); f(); x.restore() } };
   for (let i = 0; i < size * 5; i++) {     // fibres
