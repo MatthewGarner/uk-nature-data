@@ -576,10 +576,12 @@ The eight screens run in one order: a year (the wood, the flowers, one bird), th
 | Springs | the same marks gather into one dot for each year | the arrival dates on the screen (E, A3). The bird chosen on the map is carried over if it is one of the eight migrants; otherwise the springs keep their own |
 | Trees after the ice | the temperature strip shrinks to the end of a longer line | 1659 to 2025 is 367 years, drawn as 367/11,700 of the line, so true to scale. The colours of the long line are a sketch until it settles as the real strip (IC) |
 | Rising and falling | the last sliver of that line grows to fill the page | 1970 to 2024 is drawn as 54/11,700, but never thinner than 3 points so that it can be seen. The steps of the strip under the wood are evenly spaced, not to scale, at its recent end. The birds that rise from it stand for no figure |
-| The birds around you | loose marks settle into the map | the map's own marks and colours (AR), thinned to about 1,100 |
+| The birds around you | loose marks settle into the map | the map's own marks and colours (AR), thinned to about 1,100 (750 on a phone) |
 | Want to help? | pale birds, about half of which regain their colour | a picture only. Neither the birds nor the share stands for a figure |
 
-"One lifetime" is 1970 to 2024. A few subjects start later (Red Kite in 1995). With reduced motion the finished drawing is shown still, then taken away. Going straight to a screen out of order skips its sheet. A tap or a key opens it.
+"Since 1970" is the longest run on the rising and falling screen. Some subjects start later (Red Kite in 1995). "Most are back here by the end of April" is the Swallow's usual dates (E): in every band of the country half of its summer level is reached before 1 May. With reduced motion the finished drawing is shown still, then taken away. Going straight to a screen out of order skips its sheet. A tap or a key opens it.
+
+To keep them smooth: only moving parts are drawn, over paper painted once; whatever lies under a sheet keeps still; the screen after next is not built while a sheet is moving; the drawing starts only after a few easy frames; and it goes by frames shown, so a hitch pauses it and never makes it jump. On a simulated phone (processor slowed 4 times, no graphics chip) the longest gap between frames went from 967 to about 80 thousandths of a second.
 
 ## CP. Copy and labels (v19)
 

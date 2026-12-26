@@ -480,7 +480,7 @@ all.sort((a,b)=>a[0]-b[0]);for(const[z,d]of all)if(z<z0-.6)d();
 /* dusk and dark, as walk.js lays them over the finished picture */
 if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76ad':'#f7c49c';x.fillRect(0,0,W,H)}}
 </script>
-  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. Walk through one year, then back to the ice, and home to the birds near you.</p></header>
+  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is changing. Take a walk through a year in the wood, then see what’s come back, what’s going, and which birds live near you.</p></header>
   <button slot="skip" class="on" type="button" data-next aria-label="Next scene: when wild flowers are out">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
   <span slot="more" class="more">the first of eight scenes</span>
   <!-- the signpost where the path ends: a board for each scene that follows. Keep it in step with the sections below -->
@@ -836,7 +836,7 @@ const SPP=[['chiffchaff','Chiffchaff'],['wheatear','Wheatear'],['sand_martin','S
 const YRS=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 const MON=['Jan','Feb','March','April','May','June'];const MD=[0,31,59,90,120,151,181];
 const fmt=d=>{d=Math.round(d);let m=0;while(m<6&&d>MD[m+1])m++;return `${d-MD[m]} ${['January','February','March','April','May','June'][m]}`};
-let SP={hi:'chiffchaff'};
+let SP={hi:'swallow'};      // the bird the map of one bird's year opens on
 function warm(t,lo,hi){const f=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=[143,163,168],b=[201,143,74];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`}
 function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const box=cv.parentElement;const W=box.clientWidth;const narrow=W<700;const top=MOB.matches?14:narrow?44:16;let row=narrow?(MOB.matches?Math.max(14,Math.min(24,(innerHeight-500)/YS.length)):30):36;if(!MOB.matches&&box.clientHeight)row=Math.max(17,Math.min(40,(box.clientHeight-top-40)/YS.length));const left=narrow?54:64,right=16;const H=top+row*YS.length+40;
   const x=setup(cv,W,H);const d0=58,d1=138;const X=d=>left+(d-d0)/(d1-d0)*(W-left-right);const Y=i=>top+row*i+row/2;
@@ -990,7 +990,7 @@ function seedFlock(){const [n,ak,sk]=FSP[FL.i];const D=flockData(),k=D.spp.index
 const dateOf=d=>new Date(2026,0,Math.round(d)).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=box.clientHeight||Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
   if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);drawLand(b,s,0,0,.42);FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
-function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*4;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
+function stepFlock(now){if($('#bird').dataset.sheet&&FL.p.length&&FL.ctx&&(FL.held=(FL.held||0)+1)>4){FL.last=0;FL.anim=requestAnimationFrame(stepFlock);return}const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*4;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
   const x=flockSize();const s=FL.s;const st=FL.st,d=FL.day;let here=0;
   x.globalCompositeOperation='destination-out';x.fillStyle=`rgba(0,0,0,${st.life==='Aerial'?MOB.matches?.16:.4:.35})`;x.fillRect(0,0,s*COLS,s*ROWS);x.globalCompositeOperation='source-over';
   x.fillStyle=C.ink;x.strokeStyle=C.ink;
@@ -1009,7 +1009,7 @@ function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
   buf(FSP[FL.i][2]).then(b=>{if(!b||!FL.soundOn)return;const a=actx();const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=0;src.connect(g);g.connect(a.destination);src.start();FL.snd={src,g}})}
-function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.away=0;FL.i=+v;flockPick();flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240){FL.day=121;FL.away=1}FL.run=false;$('#fplay').textContent='▶ play the year';
+function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.away=0;FL.i=+v;flockPick();flockSound();setTimeout(()=>(self.requestIdleCallback||setTimeout)(carryBird),400)});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240){FL.day=121;FL.away=1}FL.run=false;$('#fplay').textContent='▶ play the year';
   $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.away=0;FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play the year'};
   $('#fplay').onclick=()=>{FL.away=0;FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play the year'};
   $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';if(FL.soundOn)actx();flockSound()};
@@ -1304,25 +1304,28 @@ addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passiv
 function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoundingClientRect().top,h=innerHeight;if(touching||t<=2||t>=h-2)return;scrollBy({top:t<h*.6?t:t-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},260)}addEventListener('scroll',settle,{passive:true});
 let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(/^#(bird=|help)/.test(location.hash))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#flocks'),()=>import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)}))).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
 /* how trees came back after the ice */
 const iceHost=$('#ice .host'),aboutIce=()=>{const a=$('#about');a.innerHTML=`<div class="sh">How trees came back after the ice</div>${$('#iceNote').innerHTML}`;openSheet(a)};
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./afterice/afterice.js').then(m=>m.mountIce(iceHost,{info:aboutIce})).catch(()=>{iceHost.innerHTML='<p class="hand" style="padding:20vh 24px">The trees did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(iceHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#ice'),()=>import('./afterice/afterice.js').then(m=>m.mountIce(iceHost,{info:aboutIce}))).catch(()=>{iceHost.innerHTML='<p class="hand" style="padding:20vh 24px">The trees did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(iceHost);
 /* the birds around you */
 const aroundHost=$('#around .host');let AROUND=null;
 const aboutAround=()=>{const a=$('#about');a.innerHTML=`<div class="sh">The birds around you</div>${$('#aroundNote').innerHTML}`;openSheet(a)};
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./around/around.js').then(async m=>{AROUND=await m.mountAround(aroundHost,{info:aboutAround,onsing:()=>{if(SND.sec!==aroundHost.parentElement){sndStop();SND.sec=aroundHost.parentElement}},more:{has:n=>!!NM[slugOf(n)],open:n=>openSpecies(slugOf(n))}})}).catch(()=>{aroundHost.innerHTML='<p class="hand" style="padding:20vh 24px">The birds around you did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(aroundHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#around'),()=>import('./around/around.js').then(async m=>{AROUND=await m.mountAround(aroundHost,{info:aboutAround,onsing:()=>{if(SND.sec!==aroundHost.parentElement){sndStop();SND.sec=aroundHost.parentElement}},more:{has:n=>!!NM[slugOf(n)],open:n=>openSpecies(slugOf(n))}})})).catch(()=>{aroundHost.innerHTML='<p class="hand" style="padding:20vh 24px">The birds around you did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(aroundHost);
 /* the ending: made when it is near, or when something asks for it. #help opens on it, and #help=curlew on one creature. If it can't load, the two links in its place stay. */
 const helpHost=$('#help .host');let HELP;const getHelp=()=>HELP||(HELP=import('./help/help.js').then(m=>HELPUI=m.mountHelp(helpHost)).catch(e=>{HELP=null;throw e}));
 const openHelp=(way,id)=>getHelp().then(h=>h.open(way,id)).catch(()=>{if(!$('#maps').inert)$('#mapsX').click();helpHost.scrollIntoView()});
-new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();getHelp().catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();make($('#help'),getHelp).catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
 if(/^#help(=|$)/.test(location.hash)){const id=location.hash.slice(6);mayStart.then(()=>nextFrame()).then(()=>{document.documentElement.classList.remove('walking');helpHost.scrollIntoView({behavior:'instant'});if(id)openHelp('one',id)})}
 /* the handovers from each screen to the next. peek: what story.js may ask of the screens, so that its drawings start and land on the real ones */
 const SCREENS=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));let STORY=null;
 const goTo=s=>{const here=SCREENS.reduce((m,q)=>Math.abs(q.getBoundingClientRect().top)<Math.abs(m.getBoundingClientRect().top)?q:m),from=WOOD.getBoundingClientRect().bottom>innerHeight*.5?WOOD:here;if(STORY&&SCREENS.indexOf(s)!==SCREENS.indexOf(from)+1)STORY.drop(s);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-const peek={
-  ready:id=>({wheel:()=>!!WHEEL&&!!FC.sel,bird:()=>!!FL.ctx&&FL.p.length>0,early:()=>!!SP.at,ice:()=>!!iceHost.querySelector('.ai-time'),flocks:()=>!!flocksHost.shadowRoot,around:()=>!!AROUND,help:()=>!!HELPUI}[id]||(()=>true))(),
-  before:id=>{const k=id==='early'&&FSP[FL.i][1];if(k&&k!==SP.hi&&SPP.some(s=>s[0]===k)){SP.hi=k;const q=$('#apick select');q.value=k;q.dispatchEvent(new Event('change'))}},        // the bird followed over the map is the one followed through the springs
+/* the bird followed over the map is the one followed through the springs, if it is one of the eight that arrive */
+function carryBird(){const k=FSP[FL.i][1];if(k&&k!==SP.hi&&SPP.some(s=>s[0]===k)){SP.hi=k;const q=$('#apick select');q.value=k;q.dispatchEvent(new Event('change'))}}
+/* a screen is made when the reader is near, but not while a handover is moving; and a handover waits a little for one that is being made */
+let making=0;const make=(s,job)=>(STORY?STORY.quiet(s):Promise.resolve()).then(()=>{making++;return job().finally(()=>{making--})});
+const peek={busy:()=>making>0,
+  ready:id=>({wheel:()=>!!WHEEL&&!!FC.sel,bird:()=>!!FL.ctx&&FL.p.length>0,early:()=>!!SP.at,ice:()=>!!iceHost.querySelector('.ai-time'),flocks:()=>!!flocksHost.shadowRoot,around:()=>!!AROUND&&!!AROUND.map(),help:()=>!!HELPUI}[id]||(()=>true))(),
   flowers:()=>(FLW||[]).map(f=>[(f.pk-.5)/53,WHEEL?WHEEL.colour(f):'#c9b48a']),
   flock:()=>FL.ctx?FL.p.map(p=>[(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hx:p.x)*FL.s,(ROWS-(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hy:p.y))*FL.s,-p.a]):[],
   springs:()=>SP.at||[],stripes:()=>SP.hues||['#c98f4a'],around:()=>AROUND&&AROUND.map(),birds:()=>AROUND?AROUND.pairs():[]};
