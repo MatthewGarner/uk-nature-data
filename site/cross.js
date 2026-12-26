@@ -12,6 +12,7 @@ const SHAPE = {
 // who comes with the reader to each screen. beat: wingbeats a second; glide: share of the time with still wings; bound: rises while it beats and dips while it doesn't, as small birds do
 const WHO = [null,
   { shape: 'swallow', n: 6, size: 24, body: '#23315c', wing: '#33477c', time: 2100, beat: 6, glide: .45, spread: .34 },
+  { shape: 'small', n: 4, size: 22, body: '#4a5a78', wing: '#c98a5e', time: 2600, beat: 8, glide: .4, spread: .3, bound: 1 },
   { shape: 'kite', n: 1, size: 66, body: '#8a4426', wing: '#a9582f', time: 3000, beat: 1.6, glide: .7, spread: .1 },
   { shape: 'butterfly', n: 3, size: 24, body: '#6b6a3a', wing: '#e6e06a', time: 3400, beat: 5, glide: .1, spread: .3, flutter: 1 },
   { shape: 'small', n: 5, size: 17, body: '#7c7a4a', wing: '#99955c', time: 2500, beat: 11, glide: .4, spread: .4, bound: 1 },

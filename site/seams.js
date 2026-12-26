@@ -3,7 +3,7 @@
 import { fromLeft, light, sizeTo, sheet, hill } from './paper2d.js';
 const PAGE = '#f2ecdf';
 // for each screen: the strips from the back to the front. The front one is the colour the next screen starts with
-const STRIPS = [null, () => ['#33594a', '#9dbb95', PAGE], () => ['#6c5d4c', '#f3d09a', '#e9b294'], L => ['#33594a', L.sky[1], L.sky[0]], () => ['#e69b4e', '#84b2c8', PAGE], () => ['#84b2c8', '#d9bf8c', '#f0e8d9'], L => [L.sky[2], L.sky[1], L.sky[0]]];
+const STRIPS = [null, () => ['#33594a', '#9dbb95', PAGE], L => ['#587536', '#d09a35', L.ink === '#2a2119' ? '#e4e6dc' : L.sky[2]], () => ['#6c5d4c', '#f3d09a', '#e9b294'], L => ['#33594a', L.sky[1], L.sky[0]], () => ['#e69b4e', '#84b2c8', PAGE], () => ['#84b2c8', '#d9bf8c', '#f0e8d9'], L => [L.sky[2], L.sky[1], L.sky[0]]];
 export function seams(sections) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const all = sections.map((s, i) => { if (!STRIPS[i]) return null; const e = document.createElement('div'); e.className = 'seam'; e.setAttribute('aria-hidden', 'true'); s.prepend(e); return { s, e, i, at: '', strips: [0, 1, 2].map(() => e.appendChild(document.createElement('canvas'))) } }).filter(Boolean);

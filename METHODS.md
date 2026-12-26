@@ -561,7 +561,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. They sit under "any species". Comebacks (K1, K2) is no longer a screen of its own: it sits beside them under "six that came back", and the River Tay beavers' button opens there. That leaves six screens. Its file is fetched only when it is opened.
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
-- "Want to help?" (HE) is the last screen, which makes seven: the wood, a year of one bird, risers and fallers, wild flowers, how early spring came, the birds around you (AR, in place of birds in each square), and this one.
+- "Want to help?" (HE) is the last screen, which makes eight: the wood, a year of one bird, how trees came back after the ice (IC), risers and fallers, wild flowers, how early spring came, the birds around you (AR, in place of birds in each square), and this one.
 
 ## CP. Copy and labels (v19)
 
@@ -693,7 +693,7 @@ The opening of the main site, also a page of its own. Scrolling walks down a pat
 - **Butterflies (3), new:** iNaturalist records per day of the year in the UK, 2000-26, from GBIF, divided by iNaturalist records of all wildlife, by the steps of section FU. Second check: all GBIF records of the species divided by all butterfly records. Peak weeks, first and second: Brimstone 14 and 15, Speckled Wood 35 and 36, Silver-washed Fritillary 29 and 29. Purple Emperor (270 records) was left out as too few.
 - **Leaves, new:** 5,131 "Leaves" notes on UK iNaturalist observations of eight woodland trees (two oaks, Beech, two birches, Hazel, Field Maple, Hornbeam), all years, fetched 23 December 2026. Share of notes each week that say breaking buds, green, coloured or none, smoothed twice over 3 weeks. Leaves on = green + coloured + 0.35 x buds, less a tenth for noise. Leaves turned = coloured / (green + coloured) from late July, never falling back.
 
-**The signpost.** On the main site a signpost stands where the year ends, with a board for each scene that follows. It is part of the page and shows no data. If a scene is added, renamed or taken away, change the boards and the two counts ("six more", "first of seven") in `site/index.html`.
+**The signpost.** On the main site a signpost stands where the year ends, with a board for each scene that follows. It is part of the page and shows no data. If a scene is added, renamed or taken away, change the boards and the two counts ("seven more", "first of eight") in `site/index.html`.
 
 *Caveats.* All curves pool the whole UK and many years. The leaf notes are few (about 100 a week) and nearly half are Hazel. They say how many trees had *any* green leaves, so the paper wood fills out sooner in April than a real canopy does. In mid-winter Hazel is noted for its catkins, which favours "no leaves". Lichens on the trunks don't change with the season; "found more often than in the 1970s and 80s" is *Parmotrema perlatum*, +47% (sections NG and MU).
 
@@ -761,6 +761,32 @@ One walk varies a great deal from the next, so no method explains most of it. Th
 
 **Pictures.** `cut.py` cuts 23 birds from Lilford's plates; the rest are smaller copies of pictures already on the site. Sources are in `site/around/sources.json`. The Carrion Crow and Jackdaw had the brown taken out of the old ink, and the Crow's head is lifted by turning it 24 degrees. Coastline: Natural Earth 1:10m (public domain).
 
+## IC. How trees came back after the ice (`site/afterice/`)
+
+**What it shows.** The land as 100 patches. A paper tree is one patch under that kind of tree, a tuft is one patch of open ground. 25 steps from 11,700 years ago to now, for England and Wales or for Scotland.
+
+**Source.** Fyfe, Githumbi, Trondman, Mazier, Nielsen, Poska, Sugita, Woodbridge, LandClimII contributors and Gaillard (2022), PANGAEA, doi 10.1594/PANGAEA.937075, CC BY 4.0. Method paper: Githumbi and others (2022), Earth System Science Data 14, 1581. It gives the share of land under 31 plant types in cells of 1° by 1°, worked out from pollen in lakes and bogs with the REVEALS model.
+
+**Why not plain pollen counts.** A first sketch used shares of pollen. They mislead: alder, pine and birch shed a great deal and look far too common, while hazel looks scarce. REVEALS corrects for how much pollen each plant sheds, how fast it falls, and the size of the lake or bog.
+
+**Steps** (`scripts/afterice/make.py`)
+1. England and Wales: cells from 50 to 55° N, without Ireland. Scotland: cells from 55 to 59° N. Cells on the border are whole cells, so the line is rough.
+2. Keep only cells the authors grade as reliable (grade 1) in that step. With every cell in, two cells resting on a single bog each put 70 to 80% hazel in the oldest steps, which is probably a dating fault. From then on the two versions agree closely.
+3. Average the cells, each counting the same.
+4. Ten kinds are drawn by name. The other woody types become "other trees". Wooded is 100 less open ground (heather and heath, grasses, sedges, other herbs and cereals). Hazel and willow count as woodland, as they do in the source.
+5. Round to 100 whole patches, giving the spare ones to the largest remainders. A kind too rare to win a patch is not drawn. The strip under the wood and "its most" use the figures before rounding.
+
+**Invented.** Where each tree stands, its size and its shape. A tree keeps its place from step to step while the figures allow.
+
+**Limits**
+- The places behind each step change. England and Wales rest on 3 to 5 cells before 9,700 years ago, and on 5 in the last step. Only one of their cells has good data throughout. Small ups and downs mean nothing.
+- The source gives standard errors for each cell. They are not shown.
+- The model assumes a flat, even countryside, and its pollen yields come from today's plants.
+- The last step runs from 1850 to about the present, so it is not a count of today's woods. It gives 15% wooded for England and Wales and 11% for Scotland. The National Forest Inventory (2025) gives about 10% for England, 15% for Wales and 19% for Scotland. The gap in Scotland is mostly modern conifer planting.
+- Years are before 1950, as in the source. The five youngest steps are shown as calendar dates, rounded.
+
+**Words.** Each step has one line, checked against the figures above. Those about people and the sea (farmers, Stonehenge, Skara Brae, Romans, Domesday Book, the sea cutting Britain off, peat, felling of old pinewoods) are general history and not drawn from this data. The fall of elm is put down to disease and farming as suspects, because the cause is still argued over.
+
 ## WH. The flower wheel in cut paper (`site/wheel/`)
 The figures are those of F (plants) and FU (fungi). Only the drawing changed, with one addition:
 1. After the year-round minimum and the lowest 30% are dropped, only the **unbroken run of weeks round the plant's peak week** is drawn. A few plants had stray records months away from flowering (Annual Knawel and Meadow Saffron in late December), which drew thin petals in weeks when nothing is out. Those weeks are now left out of the petal, and nothing else uses the trimmed values.
@@ -813,6 +839,7 @@ python3 -I scripts/species_page.py RAW/gov/wild_birds_2025.json SITE   # long-ru
 python3 -I scripts/cut_returned.py             # the four extra pictures in the ending (HE)
 python3 -I scripts/around/prep.py RAW WORK       # Breeding Bird Survey counts, one per square, year and bird (AR)
 python3 -I scripts/around/fit.py WORK SITE       # birds met on a walk; add "test" for the check
+python3 scripts/afterice/make.py RAW/reveals site/afterice/ice.json   # trees after the ice (IC); its files are listed at the top
 python3 scripts/around/cut.py WORK               # birds from Lilford's plates; look before copying
 python3 -I scripts/around/pack.py WORK SITE
 node scripts/dated.js                          # dated lines that have run out, and facts due another look (HE)
