@@ -565,6 +565,22 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
 - "Want to help?" (HE) is the last screen, which makes eight: the wood, a year of one bird, how trees came back after the ice (IC), risers and fallers, wild flowers, how early spring came, the birds around you (AR, in place of birds in each square), and this one.
 
+## ST2. One story: the order of the screens and the drawings between them (`site/story.js`)
+
+The eight screens run in one order: a year (the wood, the flowers, one bird), the years differing (springs), the long view (trees after the ice), one lifetime (rising and falling), near you, and what you can do. No figure was recalculated. The first time a screen is reached it lies under a sheet of paper, on which the last picture turns into the new one.
+
+| Leads to | What is drawn | Where it comes from |
+|---|---|---|
+| Wild flowers | the line of a year closes into the wheel's ring; one bead for each plant | best week of each plant (F) |
+| One bird's year | marks leave April and May on the ring and settle over Britain | the screen's own 900 marks (FL). Their path is made up |
+| Springs | the same marks gather into one dot for each year | the arrival dates on the screen (E, A3). The bird chosen on the map is carried over if it is one of the eight migrants; otherwise the springs keep their own |
+| Trees after the ice | the temperature strip shrinks to the end of a longer line | 1659 to 2025 is 367 years, drawn as 367/11,700 of the line, so true to scale. The colours of the long line are a sketch until it settles as the real strip (IC) |
+| Rising and falling | the last sliver of that line grows to fill the page | 1970 to 2024 is drawn as 54/11,700, but never thinner than 3 points so that it can be seen. The steps of the strip under the wood are evenly spaced, not to scale, at its recent end. The birds that rise from it stand for no figure |
+| The birds around you | loose marks settle into the map | the map's own marks and colours (AR), thinned to about 1,100 |
+| Want to help? | pale birds, about half of which regain their colour | a picture only. Neither the birds nor the share stands for a figure |
+
+"One lifetime" is 1970 to 2024. A few subjects start later (Red Kite in 1995). With reduced motion the finished drawing is shown still, then taken away. Going straight to a screen out of order skips its sheet. A tap or a key opens it.
+
 ## CP. Copy and labels (v19)
 
 All the words on the page were rewritten in plainer language and every visual now carries its own labels. No figure was recalculated. Rules for new text:

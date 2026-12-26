@@ -75,9 +75,9 @@ export async function mountWheel(section, cv, choose) {
   }
   const again = () => last && draw(...last);
   // the first time it is seen, the year is dealt out from January round to December
-  new IntersectionObserver((e, o) => { if (!e.some(q => q.isIntersecting)) return; o.disconnect(); if (shown >= 1) return; const t0 = performance.now(), step = t => { const q = Math.min(1, (t - t0) / 1500); shown = q < 1 ? 1 - (1 - q) ** 2 : 1; again(); if (q < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) }, { threshold: .35 }).observe(cv);
+  new IntersectionObserver((e, o) => { if (!e.some(q => q.isIntersecting)) return; o.disconnect(); if (shown >= 1) return; Promise.resolve(section.turning).then(() => { const t0 = performance.now(), step = t => { const q = Math.min(1, (t - t0) / 1500); shown = q < 1 ? 1 - (1 - q) ** 2 : 1; again(); if (q < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) }) }, { threshold: .35 }).observe(cv);
   return {
-    draw, standing, again,
+    draw, standing, again, colour: f => COLOUR[f.v] || '#c9b48a',
     // the petal under a finger is the one on top there, and pressing again goes down to the ones it hides. Beside the petals, the nearest bead
     at(X, Y, again) { const x = base.getContext('2d'), k = ratio(), L = petals.slice().reverse().filter(p => x.isPointInPath(p.face, X * k, Y * k)).map(p => p.f), top = L.findIndex(f => f.t === last[1]); if (L.length) return again && top >= 0 ? L[(top + 1) % L.length] : L[0]; const d = Math.hypot(X - G.cx, Y - G.cy); return d < G.R0 || d > G.B + 24 ? null : nearest(X, Y) },
   };

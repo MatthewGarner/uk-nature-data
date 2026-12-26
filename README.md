@@ -18,6 +18,8 @@ The main page opens with a 3D paper wood to walk through for a year, starting to
 
 "The birds around you" (METHODS section AR) lives in `site/around/` and loads, about 0.7 MB, when a reader is about a screen away. `scripts/around/` makes its files.
 
+The screens are in story order, and `site/story.js` draws how each one turns into the next (METHODS section ST2). After moving, adding or removing a screen, update its list, the signpost in `index.html`, `seams.js` and `cross.js`.
+
 Fonts are served from `site/fonts/` rather than Google Fonts.
 
 `vercel.json` also sets the security headers. The content security policy allows only the site's own files, so a new outside image, script, font or data source has to be added there. A local preview does not apply these headers; check a Vercel preview.

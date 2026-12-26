@@ -480,36 +480,16 @@ all.sort((a,b)=>a[0]-b[0]);for(const[z,d]of all)if(z<z0-.6)d();
 /* dusk and dark, as walk.js lays them over the finished picture */
 if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76ad':'#f7c49c';x.fillRect(0,0,W,H)}}
 </script>
-  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
-  <button slot="skip" class="on" type="button" data-next aria-label="Next scene: one bird’s year in Britain">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
+  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. Walk through one year, then back to the ice, and home to the birds near you.</p></header>
+  <button slot="skip" class="on" type="button" data-next aria-label="Next scene: when wild flowers are out">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
   <span slot="more" class="more">the first of eight scenes</span>
   <!-- the signpost where the path ends: a board for each scene that follows. Keep it in step with the sections below -->
-  <nav slot="after" class="arms" aria-label="The other scenes"><p>seven more scenes this way ↓</p><button type="button" data-next>One bird’s year</button><button type="button" data-next="#ice">Trees after the ice</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#wheel">When flowers are out</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
+  <nav slot="after" class="arms" aria-label="The other scenes"><p>seven more scenes this way ↓</p><button type="button" data-next>When flowers are out</button><button type="button" data-next="#bird">One bird’s year</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#ice">Trees after the ice</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
 </div></section>
 
+<!-- The order tells one story: a year (the wood, the flowers, a bird), the years slipping (springs), the long view (trees after the ice), one lifetime (rising and falling), near you, and what you can do.
+     story.js draws how each picture turns into the next. Keep its list, the signpost above, seams.js and cross.js in step with this order -->
 <div class="wrap">
-<section aria-label="A year of birds over Britain" class="fhero">
-  <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
-    <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
-  <div class="fh-side">
-    <div class="plate-h"><h2>One bird's year in Britain</h2></div>
-    <div class="ctrl"><div class="pick" id="fpick" aria-label="Bird"></div><div class="periods"><button id="fplay">▶ play the year</button><button id="fsong" aria-pressed="false" aria-label="Birdsong">♪ off</button></div></div>
-    <input type="range" id="fday" min="1" max="365" step="1" aria-label="Day of the year">
-    <p class="hint" id="fmark"></p>
-    <div class="hand ab" id="fhow"></div>
-    <div class="hand fh-small">There are always 900 marks, whichever bird you choose. They are shared out so that the thickest patches are where the most of that bird bred in 2007–09. They show where it is common and where it is scarce, not how many there are.<br><br>Summer visitors arrive and leave on their usual dates, taken from birdwatchers’ eBird records for 2014–25. A faint dot marks where a bird will be when it is away.<br><br>The way the marks move is a sketch. It follows each bird’s real wing shape and habits, but these are not tracked birds.<br><br>Sources: BTO bird numbers model, eBird, and AVONET bird measurements. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FL).</div>
-  </div>
-  <div class="cue" aria-hidden="true"><span class="mo">swipe up</span><span class="dt">scroll</span><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 13c2-3 4-6 6-8 2 2 4 5 6 8M11 5c.3 4 .1 8-.2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-</section>
-
-
-</div>
-<section aria-label="How trees came back after the ice" class="full" id="ice"><div class="host"></div></section>
-<section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
-<div class="wrap">
-
-
-
 <section aria-label="Flowering year" id="wheel" class="lit">
   <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. Each is roughly the colour of its flower.<br><br>Some petals hide behind others. There is a bead round the edge for every plant, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
   <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. Each is roughly the colour of its fungus.<br><br>Some petals hide behind others. There is a bead round the edge for every fungus, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
@@ -521,6 +501,21 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p class="hint mo" id="fsel"></p>
   <p class="src">BSBI Plant Atlas, an average year in 2000–19</p>
   <p class="src fg" hidden>GBIF records, UK, 2000–26</p>
+</section>
+
+
+<section aria-label="A year of birds over Britain" id="bird" class="fhero">
+  <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
+    <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
+  <div class="fh-side">
+    <div class="plate-h"><h2>One bird's year in Britain</h2></div>
+    <div class="ctrl"><div class="pick" id="fpick" aria-label="Bird"></div><div class="periods"><button id="fplay">▶ play the year</button><button id="fsong" aria-pressed="false" aria-label="Birdsong">♪ off</button></div></div>
+    <input type="range" id="fday" min="1" max="365" step="1" aria-label="Day of the year">
+    <p class="hint" id="fmark"></p>
+    <div class="hand ab" id="fhow"></div>
+    <div class="hand fh-small">There are always 900 marks, whichever bird you choose. They are shared out so that the thickest patches are where the most of that bird bred in 2007–09. They show where it is common and where it is scarce, not how many there are.<br><br>Summer visitors arrive and leave on their usual dates, taken from birdwatchers’ eBird records for 2014–25. A faint dot marks where a bird will be when it is away.<br><br>The way the marks move is a sketch. It follows each bird’s real wing shape and habits, but these are not tracked birds.<br><br>Sources: BTO bird numbers model, eBird, and AVONET bird measurements. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FL).</div>
+  </div>
+  <div class="cue" aria-hidden="true"><span class="mo">swipe up</span><span class="dt">scroll</span><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 13c2-3 4-6 6-8 2 2 4 5 6 8M11 5c.3 4 .1 8-.2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
 </section>
 
 
@@ -536,6 +531,10 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p class="src" id="ssrc"></p>
 </section>
 
+</div>
+<section aria-label="How trees came back after the ice" class="full" id="ice"><div class="host"></div></section>
+<section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
+<div class="wrap">
 
 <section aria-label="The birds around you" class="full" id="around"><div class="host"></div>
   <div hidden id="iceNote"><span class="hand">The land is shown as 100 equal patches. Each paper tree is one patch covered by that kind of tree. Each tuft is one patch of open ground: grass, heath, bog or crops. Where the trees stand is made up, and they are not drawn to scale. How many there are is not.<br><br>Lakes and bogs keep the pollen that falls into them, one layer on top of another. Scientists count it to learn what grew nearby. Some trees shed far more pollen than others and some pollen flies further, so the counts have been corrected for both.<br><br>There are 25 steps in time, most of them 500 years long. Each is an average over the places with good records then: 78 lakes and bogs in all for England and Wales, and 52 for Scotland. Not all of them cover every step. The oldest steps for England and Wales rest on only three to five areas, so take those as a rough guide.<br><br>The last step runs from 1850 to about now, so it is not a count of today’s woods. Many of the conifers planted in the last hundred years, such as spruce, hardly show in it. Trees too rare to fill a patch are not drawn. “Other trees” are mostly juniper, spruce and fir.<br><br>Figures: Fyfe and others, 2022, <a href="https://doi.org/10.1594/PANGAEA.937075" target="_blank" rel="noopener">pollen-based land cover of Europe</a>, CC BY 4.0, averaged and rounded here. The notes on farmers, Romans and the sea are general history, not part of these figures.</span></div>
@@ -850,7 +849,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
     x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='top';x.fillText(l,X(d),top+row*YS.length+10)});
   const lab=[];
   SPP.forEach(([k,name],si)=>{const A=AR.arr[k].GB;const sel=SP.hi===k,dim=SP.hi&&!sel;const col=dim?'rgba(42,33,25,.22)':C.ink;
-    const pts=YS.map((y,i)=>A[y]?[X(A[y][0]),Y(i),A[y],y]:null).filter(Boolean);
+    const pts=YS.map((y,i)=>A[y]?[X(A[y][0]),Y(i),A[y],y]:null).filter(Boolean);if(sel)SP.at=pts.map(p=>[p[0],p[1],p[3]]);
     for(let i=1;i<pts.length;i++)wobLine(x,pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],si*13+i,sel?2.6:1.4,col);
     pts.forEach(p=>{if(sel){x.strokeStyle='rgba(42,33,25,.5)';x.lineWidth=1;x.beginPath();x.moveTo(X(p[2][1]),p[1]);x.lineTo(X(p[2][2]),p[1]);x.stroke()}blob(x,p[0],p[1],sel?4.4:3,si*7+p[1],dim?'rgba(42,33,25,.35)':C.ink,1);if(p[3]===2026){x.fillStyle=C.paper;x.beginPath();x.arc(p[0],p[1],sel?2.2:1.5,0,7);x.fill()}});
     lab.push({k,name,x:pts[0][0],sel,dim})});
@@ -933,7 +932,7 @@ function buildClock(){const cv=$('#clock'),sec=$('#wheel');$('#wtabs').querySele
 function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=MOB.matches?66:W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
   const base=ys.filter(y=>y<=1900).map(y=>CETL[y]);const mu=base.reduce((a,b)=>a+b,0)/base.length;const sd=Math.sqrt(base.reduce((a,b)=>a+(b-mu)**2,0)/base.length);const bw=(W-20)/ys.length;
   const col=t=>{const z=Math.max(-2.2,Math.min(2.2,(t-mu)/sd))/2.2;const c0=[233,225,207],cool=[110,145,158],hot=[176,72,44];const e=z<0?cool:hot,f=Math.abs(z);return `rgb(${c0.map((v,i)=>Math.round(v+(e[i]-v)*f)).join(',')})`};
-  ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
+  SP.hues=ys.map(y=>col(CETL[y]));ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
   x.font=`${W<700?15:18}px ${hand()}`;x.fillStyle=C.soft;x.textBaseline='top';[1700,1800,1900,2000].forEach(y=>{const i=ys.indexOf(y);x.textAlign='center';x.fillText(String(y),10+i*bw,H-40)});
   const i0=ys.indexOf(2014),i1=ys.indexOf(2025);x.strokeStyle=C.ink;x.lineWidth=1.4;x.beginPath();x.moveTo(10+i0*bw,H-46);x.lineTo(10+i0*bw,H-40);x.lineTo(10+(i1+1)*bw,H-40);x.lineTo(10+(i1+1)*bw,H-46);x.stroke();
   x.fillStyle=C.ink;x.textAlign='right';x.fillText('2014–25',10+(i1+1)*bw,H-22);
@@ -1120,10 +1119,10 @@ function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll
     b.onclick=()=>{const a=$('#about');a.innerHTML='';a.insertAdjacentHTML('beforeend',`<div class="sh">${head.querySelector('h2:not([hidden])').textContent}</div>`);bits.filter(n=>n.dataset.for?1:!n.hidden).filter(n=>!n.dataset.for||noteOn(sec,n.dataset.for)).forEach(n=>{const c=n.cloneNode(true);c.removeAttribute('id');c.classList.remove('ab');c.style.margin='0';a.appendChild(c)});openSheet(a)}});
   // chapter dots
   const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');import('./seams.js').then(m=>m.seams(secs));
-  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>goTo(s);nav.appendChild(b)});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));crossTo(i);nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));nav.classList.toggle('over-wood',e.target===WOOD);robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
-  const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
+  const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);Promise.resolve(e.target.turning).then(()=>e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)}))}}),{threshold:.2});
   document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
   addEventListener('resize',()=>robinTo([...nav.children].findIndex(b=>b.getAttribute('aria-current')==='true')));
   addEventListener('scroll',()=>document.documentElement.classList.toggle('moved',scrollY>40),{passive:true});
@@ -1179,8 +1178,8 @@ function robinIn(){const rb=$('#robin');if(rb.style.visibility!=='hidden')return
   for(let k=0;k<=N;k++){const u=k/N,x=far*(1-u),y=-Math.sin(Math.PI*u)*70-Math.abs(Math.sin(u*Math.PI*5))*16*(1-u)+innerHeight*.22*(1-u)*(1-u);K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(-10+22*u*Math.sin(u*Math.PI*5)).toFixed(1)}deg) scaleX(1)`,offset:u*.96})}
   K[N].transform='translate(0px,0px) rotate(0deg) scaleX(1)';K.push({transform:'translate(0px,0px) rotate(0deg) scaleX(-1)',offset:1});
   im.animate(K,{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)'}).onfinish=()=>{rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}}
-/* paper birds cross the page with the reader, once for each screen */
-let CROSS=null,WAS=0;function crossTo(i){const down=i>WAS,on=!document.documentElement.classList.contains('maps');if(i!==WAS&&on&&CROSS)CROSS(i,down);WAS=i;CROSS||import('./cross.js').then(m=>{CROSS=m.cross})}
+/* paper birds cross the page with the reader, once for each screen, unless the screen comes with a handover of its own (story.js) */
+let CROSS=null,WAS=0;function crossTo(i){const down=i>WAS,on=!document.documentElement.classList.contains('maps');if(i!==WAS&&on&&CROSS&&!(STORY&&STORY.covered(SCREENS[i])))CROSS(i,down);WAS=i;CROSS||import('./cross.js').then(m=>{CROSS=m.cross})}
 if(window.visualViewport){const v=visualViewport;let was=0;v.addEventListener('resize',()=>{const z=v.scale>1.02;document.documentElement.classList.toggle('zoomed',z);if(was&&!z&&scrollX)scrollTo(0,scrollY);was=z})}
 function robinTo(i){const d=$('#dots').children[i];if(!d)return;const r=d.getBoundingClientRect();const g=$('#guide');const y=r.top+r.height/2-30;
   if(g._y!==undefined&&Math.abs(g._y-y)>2){const rb=$('#robin');rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}g._y=y;g.style.transform=`translate(${MOB.matches?0:-14}px,${Math.round(y+(MOB.matches?3:0))}px)`}
@@ -1278,9 +1277,9 @@ async function boot(){
   const opt=f=>J(f).catch(()=>({}));
   // the first screen's own files go first, so they are not sharing a slow connection with the rest; dens.first.json holds only the bird the page opens on, and dens.flock.json the rest of its picker
   const first=Promise.all([J('grid.min.json'),J('dens.first.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
-  // the picker's other birds: asked for now, behind the map's own files, and finished before the big files start
+  // the picker's other birds: asked for now, behind the map's own files. The flowers come before the map, so nothing waits for these
   const flock=J('dens.flock.json',{priority:'low'}).then(d=>{if(!SPX){FD=unpackDens(d);flockArrived()}}).catch(()=>{});
-  const after=Promise.all([first.catch(()=>{}),flock]).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
+  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
     ...['names','credits','bbsnow','plantnow','recent','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
@@ -1293,8 +1292,8 @@ async function boot(){
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{showSpring();drawClock();drawStripes();drawKb();FL.s=0},150)});
 }
 /* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 8 seconds, or as soon as someone moves on. */
-const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
-document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>(b.dataset.next?$(b.dataset.next):nextUp).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('#wheel');
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>goTo(b.dataset.next?$(b.dataset.next):nextUp));
 /* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
 let upAt=0;const upTop=()=>upAt-scrollY,freely=()=>document.documentElement.classList.toggle('walking',upTop()>2),measure=()=>{upAt=nextUp.getBoundingClientRect().top+scrollY;freely()};new ResizeObserver(measure).observe(WOOD);addEventListener('scroll',freely,{passive:true});measure();
 /* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
@@ -1318,6 +1317,16 @@ const helpHost=$('#help .host');let HELP;const getHelp=()=>HELP||(HELP=import('.
 const openHelp=(way,id)=>getHelp().then(h=>h.open(way,id)).catch(()=>{if(!$('#maps').inert)$('#mapsX').click();helpHost.scrollIntoView()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();getHelp().catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
 if(/^#help(=|$)/.test(location.hash)){const id=location.hash.slice(6);mayStart.then(()=>nextFrame()).then(()=>{document.documentElement.classList.remove('walking');helpHost.scrollIntoView({behavior:'instant'});if(id)openHelp('one',id)})}
+/* the handovers from each screen to the next. peek: what story.js may ask of the screens, so that its drawings start and land on the real ones */
+const SCREENS=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));let STORY=null;
+const goTo=s=>{const here=SCREENS.reduce((m,q)=>Math.abs(q.getBoundingClientRect().top)<Math.abs(m.getBoundingClientRect().top)?q:m),from=WOOD.getBoundingClientRect().bottom>innerHeight*.5?WOOD:here;if(STORY&&SCREENS.indexOf(s)!==SCREENS.indexOf(from)+1)STORY.drop(s);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const peek={
+  ready:id=>({wheel:()=>!!WHEEL&&!!FC.sel,bird:()=>!!FL.ctx&&FL.p.length>0,early:()=>!!SP.at,ice:()=>!!iceHost.querySelector('.ai-time'),flocks:()=>!!flocksHost.shadowRoot,around:()=>!!AROUND,help:()=>!!HELPUI}[id]||(()=>true))(),
+  before:id=>{const k=id==='early'&&FSP[FL.i][1];if(k&&k!==SP.hi&&SPP.some(s=>s[0]===k)){SP.hi=k;const q=$('#apick select');q.value=k;q.dispatchEvent(new Event('change'))}},        // the bird followed over the map is the one followed through the springs
+  flowers:()=>(FLW||[]).map(f=>[(f.pk-.5)/53,WHEEL?WHEEL.colour(f):'#c9b48a']),
+  flock:()=>FL.ctx?FL.p.map(p=>[(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hx:p.x)*FL.s,(ROWS-(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hy:p.y))*FL.s,-p.a]):[],
+  springs:()=>SP.at||[],stripes:()=>SP.hues||['#c98f4a'],around:()=>AROUND&&AROUND.map(),birds:()=>AROUND?AROUND.pairs():[]};
+if(!/^#(bird=|help)/.test(location.hash))import('./story.js').then(m=>{STORY=m.story(SCREENS,peek)}).catch(()=>{});
 import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
 mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>
