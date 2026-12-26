@@ -161,7 +161,7 @@ try {
 } catch (e) { console.warn(e); if (!(came || e instanceof SyntaxError) || !spare(e, true)) no3d(); else W = null }
 if (W) {
   box.classList.add('ready'); life?.(); ready(true); requestAnimationFrame(wake); st.fine = finer(); if (calm) visitStill();
-  new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; last = 0; if (seen) wake(); else { hush(); walking(false) } }).observe(canvas); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); box.classList.remove('ready') }); canvas.addEventListener('webglcontextrestored', () => { box.classList.add('ready'); got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
+  new ResizeObserver(fit).observe(canvas); new IntersectionObserver(e => { seen = e[e.length - 1].intersectionRatio >= .01; last = 0; if (seen) wake(); else { hush(); walking(false) } }, { threshold: [0, .01] }).observe(canvas); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); box.classList.remove('ready') }); canvas.addEventListener('webglcontextrestored', () => { box.classList.add('ready'); got.clear(); look = -1; st.shadeAt = 1e9; W.stale(); wake() });
   if (ask.has('test')) Object.assign(self, { root, wood, W, st, draw, level, where, pictures, stop() { seen = false; cancelAnimationFrame(run); run = 1 } });
 }
 }

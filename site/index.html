@@ -133,19 +133,10 @@ header{grid-column:1/-1}
 .pill{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:20px;padding:3px 14px;border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;color:var(--ink);justify-self:start;white-space:nowrap}
 .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .pill:focus-visible,#robin:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
-/* your square */
-.me{display:grid;gap:4px;margin-top:6px;max-width:62ch}
-.me-why{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.15;color:var(--ink-soft)}
-.me-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:19px}
-.me-row input{font-family:var(--f-hand);font-size:20px;padding:2px 12px;border:1.5px solid var(--ink);border-radius:14px 18px 12px 20px / 18px 12px 20px 14px;background:transparent;color:var(--ink);width:15ch;min-height:36px;box-sizing:border-box}
-.me-row button{all:unset;cursor:pointer;border:1.5px solid var(--ink);border-radius:18px;padding:1px 12px;min-height:32px;display:inline-flex;align-items:center}
-.me-row .msg{color:var(--ink-soft)}
-.me-on{font-family:var(--f-hand);font-size:20px;color:var(--ink);margin-top:4px}.me-on b{font-family:var(--f-display);font-weight:400;font-size:21px;color:var(--loss)}
-.me-on button{all:unset;cursor:pointer;padding:0 8px;color:var(--ink-soft)}
 /* chapter sound */
 .snd{all:unset;cursor:pointer;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1.4px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;font-size:17px;color:var(--ink)}
 .plate-h .snd{margin-left:auto}.plate-h .snd+.info{margin-left:0}
-@media (min-width:761px){.plate-h .snd{margin-left:2px;align-self:center}.me-row input{width:22ch}}
+@media (min-width:761px){.plate-h .snd{margin-left:2px;align-self:center}}
 .snd[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .snd:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 /* chapter dots + robin guide */
@@ -190,8 +181,6 @@ header{grid-column:1/-1}
 
   /* opening screen */
   .fhero{display:flex;gap:8px;align-items:stretch}
-  .fhero header{order:0;gap:2px;margin:0}
-  .me-why{font-size:17px}.me{margin-top:4px}.me-row{font-size:18px}.me-row input{flex:1 1 10ch;width:auto}
   .fhero .sc{display:none}
   #robin img{width:25px}#robin{width:25px;padding:8px 0 8px 10px}#bubble{right:40px}
   .fh-side{display:contents}
@@ -242,14 +231,13 @@ header{grid-column:1/-1}
   .fhero .ctrl{flex-wrap:wrap}.fhero .ctrl .pick{flex:1 0 100%}.fhero .fh-map{min-height:180px}
   .gains .ctrl{flex-wrap:wrap}.gains .ctrl .pick{flex:1 0 100%}.gains.solo .ctrl{flex-wrap:nowrap}.gains.solo .ctrl .pick{flex:1 1 0}.gains .plate>.card{zoom:.95}#gdir{gap:5px}#gdir button,#gfind{font-size:18px;padding:4px 10px;min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center}#gfind{margin-left:auto}
   #ghint .mk{white-space:normal}#ghint .mk span{white-space:nowrap}.gains .vig{width:72px;height:72px}
-  
   section[aria-label="Early and late springs"] .ctrl{flex-wrap:wrap}section[aria-label="Early and late springs"] .ctrl .pick{flex:1 0 100%}
   section[aria-label="Flowering year"] .ringwrap{margin-block:auto}#fsel{text-align:center;font-size:20px}
   .gains .plate{margin-block:auto}
   @media (max-width:350px){.fhero .pk .vig{display:none}#fplay,#fsong{padding:4px 9px}}
   /* small phones */
   @media (max-height:640px),(max-width:350px){
-    .sc,header .hand,.cue{display:none!important}.me-why{font-size:15px}
+    .sc,header .hand,.cue{display:none!important}
     h1{font-size:34px}h2{font-size:22px}
     .hint{font-size:16px}
     section,footer{padding-top:calc(env(safe-area-inset-top,0px) + 10px);gap:8px}
@@ -326,15 +314,13 @@ footer details p{margin:8px 0 0}
   .fill>canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
   .periods button,.pick button{font-size:19px;padding:2px 12px}
   /* opening */
-  .fhero{display:grid!important;grid-template-columns:minmax(330px,420px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(32px,4vw,72px);row-gap:22px;height:100vh;height:100svh;align-items:start}
-  .fhero header{grid-column:1;grid-row:1;margin:0;gap:6px}
-  .fhero header .hand{font-size:21px}
+  .fhero{display:grid!important;grid-template-columns:minmax(330px,420px) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(32px,4vw,72px);row-gap:22px;height:100vh;height:100svh;align-items:start}
   h1{font-size:clamp(52px,5vw,72px)}
-  .fh-side{grid-column:1;grid-row:2;position:static;gap:14px}
-  .fh-map{grid-column:2;grid-row:1/5;align-self:stretch;position:relative;display:block;min-height:0;margin:0}
+  .fh-side{grid-column:1;grid-row:1;position:static;gap:14px}
+  .fh-map{grid-column:2;grid-row:1/4;align-self:stretch;position:relative;display:block;min-height:0;margin:0}
   .fh-map canvas{position:absolute;left:50%;top:0;transform:translateX(-50%)}
   .fh-date{left:0;top:6px}
-  .cue{grid-column:1;grid-row:4;align-self:end;display:flex;align-items:center;gap:6px;font-family:var(--f-hand);font-size:18px;color:var(--ink-soft);transition:opacity .4s}
+  .cue{grid-column:1;grid-row:3;align-self:end;display:flex;align-items:center;gap:6px;font-family:var(--f-hand);font-size:18px;color:var(--ink-soft);transition:opacity .4s}
   .cue svg{animation:nudge 2.4s ease-in-out infinite}
   html.moved .cue{opacity:0}
   #fplay{font-size:21px;padding:3px 16px}
@@ -402,8 +388,6 @@ footer details p{margin:8px 0 0}
 .sppage .song canvas{flex:0 0 auto}
 .sppage .song button{all:unset;cursor:pointer;flex:0 0 auto;font-family:var(--f-hand);font-size:21px;border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px / 14px 20px 12px 18px;padding:1px 12px}
 .sppage .song button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.sppage .me{grid-column:1/-1;font-family:var(--f-hand);font-size:19px;line-height:1.1;color:var(--ink)}
-.sppage .me b{font-weight:400;color:var(--loss)}
 .sppage .cr{grid-column:1/-1;font-size:13px;color:var(--ink-soft);font-style:italic}
 .sp-other{display:block;margin-top:4px;font-family:var(--f-hand);font-size:16px;color:var(--ink-soft);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:2px 0;max-width:150px;min-height:28px}
 .sp-other:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
@@ -420,7 +404,6 @@ footer details p{margin:8px 0 0}
   .sp-head .lat{font-size:14px}
   .sppage .pan>.k{font-size:15px}
   .sppage .pan>.t{font-size:12.5px}
-  .sppage .me{font-size:16.5px}
   .sppage .cr{font-size:11.5px}
   .spgo{font-size:17px;padding:3px 8px}
 }
@@ -497,41 +480,16 @@ all.sort((a,b)=>a[0]-b[0]);for(const[z,d]of all)if(z<z0-.6)d();
 /* dusk and dark, as walk.js lays them over the finished picture */
 if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76ad':'#f7c49c';x.fillRect(0,0,W,H)}}
 </script>
-  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
-  <button slot="skip" class="on" type="button" data-next aria-label="Next scene: one bird’s year in Britain">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
+  <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is changing. Take a walk through a year in the wood, then see what’s come back, what’s going, and which birds live near you.</p></header>
+  <button slot="skip" class="on" type="button" data-next aria-label="Next scene: when wild flowers are out">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
   <span slot="more" class="more">the first of eight scenes</span>
   <!-- the signpost where the path ends: a board for each scene that follows. Keep it in step with the sections below -->
-  <nav slot="after" class="arms" aria-label="The other scenes"><p>seven more scenes this way ↓</p><button type="button" data-next>One bird’s year</button><button type="button" data-next="#ice">Trees after the ice</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#wheel">When flowers are out</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
+  <nav slot="after" class="arms" aria-label="The other scenes"><p>seven more scenes this way ↓</p><button type="button" data-next>When flowers are out</button><button type="button" data-next="#bird">One bird’s year</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#ice">Trees after the ice</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
 </div></section>
 
+<!-- The order tells one story: a year (the wood, the flowers, a bird), the years slipping (springs), the long view (trees after the ice), one lifetime (rising and falling), near you, and what you can do.
+     story.js draws how each picture turns into the next. Keep its list, the signpost above, seams.js and cross.js in step with this order -->
 <div class="wrap">
-<section aria-label="A year of birds over Britain" class="fhero">
-<header>
-  <form class="me" id="meForm"><p class="me-why">Add your town, if you like, and the maps will ring it. It stays on this device.</p>
-    <span class="me-row"><input id="meIn" list="towns" placeholder="your town" autocomplete="off" aria-label="Your town"><button>go</button><span class="msg"></span></span></form>
-  <div class="me-on" id="meOn" hidden>Your square: <b id="meLab"></b> <button id="meClr" type="button" aria-label="Forget my square">✕</button></div>
-</header>
-  <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
-    <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
-  <div class="fh-side">
-    <div class="plate-h"><h2>One bird's year in Britain</h2></div>
-    <div class="ctrl"><div class="pick" id="fpick" aria-label="Bird"></div><div class="periods"><button id="fplay">▶ play the year</button><button id="fsong" aria-pressed="false" aria-label="Birdsong">♪ off</button></div></div>
-    <input type="range" id="fday" min="1" max="365" step="1" aria-label="Day of the year">
-    <p class="hint" id="fmark"></p>
-    <div class="hand ab" id="fhow"></div>
-    <div class="hand fh-small">There are always 900 marks, whichever bird you choose. They are shared out so that the thickest patches are where the most of that bird bred in 2007–09. They show where it is common and where it is scarce, not how many there are.<br><br>Summer visitors arrive and leave on their usual dates, taken from birdwatchers’ eBird records for 2014–25. A faint dot marks where a bird will be when it is away.<br><br>The way the marks move is a sketch. It follows each bird’s real wing shape and habits, but these are not tracked birds.<br><br>Sources: BTO bird numbers model, eBird, and AVONET bird measurements. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FL).</div>
-  </div>
-  <div class="cue" aria-hidden="true"><span class="mo">swipe up</span><span class="dt">scroll</span><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 13c2-3 4-6 6-8 2 2 4 5 6 8M11 5c.3 4 .1 8-.2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-</section>
-
-
-</div>
-<section aria-label="How trees came back after the ice" class="full" id="ice"><div class="host"></div></section>
-<section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
-<div class="wrap">
-
-
-
 <section aria-label="Flowering year" id="wheel" class="lit">
   <div class="plate-h"><h2>When wild flowers are out</h2><h2 class="fg" hidden>When fungi appear</h2><span class="hand">The ring is a year, with January at the top. Each petal is one plant. It reaches furthest from the middle in the weeks when that plant is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the plants are. Each is roughly the colour of its flower.<br><br>Some petals hide behind others. There is a bead round the edge for every plant, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Botanists are out more in summer than in winter, and the petals allow for that. They show an average year in 2000–19. The date for 2026 comes from iNaturalist and iRecord sightings.<br><br>Source: BSBI Plant Atlas. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (F).</span></div>
   <div class="cap" data-for="fungi">The ring is a year, with January at the top. Each petal is one fungus. It reaches furthest from the middle in the weeks when that fungus is most often found.<br><br>The petals are all drawn to the same length, so compare when they reach out, not how common the fungi are. Each is roughly the colour of its fungus.<br><br>Some petals hide behind others. There is a bead round the edge for every fungus, near its best week. Slide the big one round, use the arrows, or press a petal again to reach the one behind it.<br><br>Far more people look for fungi in October than in March. So each week counts what share of all the fungi found that week were this one. Lichens are left out. “Best months” are the weeks when that share is at least half its highest.<br><br>These 21 are well-known fungi whose season came out alike when we checked it a second way. This is not a guide to eating them. Some are deadly, and some have deadly doubles.<br><br>Sources: records shared on GBIF, 2000–26, most of them from the Fungus Conservation Trust, the Fungal Records Database of Britain and Ireland, and iNaturalist. Pictures from books of 1797 to 1894. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FU).</div>
@@ -543,6 +501,21 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p class="hint mo" id="fsel"></p>
   <p class="src">BSBI Plant Atlas, an average year in 2000–19</p>
   <p class="src fg" hidden>GBIF records, UK, 2000–26</p>
+</section>
+
+
+<section aria-label="A year of birds over Britain" id="bird" class="fhero">
+  <div class="fh-map"><canvas id="flockBase" aria-hidden="true"></canvas><canvas id="flock" aria-label="Map of Britain with moving marks for the chosen bird through the year"></canvas>
+    <div class="fh-date"><div class="big" id="fdate">–</div><div class="hand" id="fnote">&nbsp;</div></div></div>
+  <div class="fh-side">
+    <div class="plate-h"><h2>One bird's year in Britain</h2></div>
+    <div class="ctrl"><div class="pick" id="fpick" aria-label="Bird"></div><div class="periods"><button id="fplay">▶ play the year</button><button id="fsong" aria-pressed="false" aria-label="Birdsong">♪ off</button></div></div>
+    <input type="range" id="fday" min="1" max="365" step="1" aria-label="Day of the year">
+    <p class="hint" id="fmark"></p>
+    <div class="hand ab" id="fhow"></div>
+    <div class="hand fh-small">There are always 900 marks, whichever bird you choose. They are shared out so that the thickest patches are where the most of that bird bred in 2007–09. They show where it is common and where it is scarce, not how many there are.<br><br>Summer visitors arrive and leave on their usual dates, taken from birdwatchers’ eBird records for 2014–25. A faint dot marks where a bird will be when it is away.<br><br>The way the marks move is a sketch. It follows each bird’s real wing shape and habits, but these are not tracked birds.<br><br>Sources: BTO bird numbers model, eBird, and AVONET bird measurements. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (FL).</div>
+  </div>
+  <div class="cue" aria-hidden="true"><span class="mo">swipe up</span><span class="dt">scroll</span><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 13c2-3 4-6 6-8 2 2 4 5 6 8M11 5c.3 4 .1 8-.2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
 </section>
 
 
@@ -558,11 +531,14 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p class="src" id="ssrc"></p>
 </section>
 
+</div>
+<section aria-label="How trees came back after the ice" class="full" id="ice"><div class="host"></div></section>
+<section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
+<div class="wrap">
 
 <section aria-label="The birds around you" class="full" id="around"><div class="host"></div>
   <div hidden id="iceNote"><span class="hand">The land is shown as 100 equal patches. Each paper tree is one patch covered by that kind of tree. Each tuft is one patch of open ground: grass, heath, bog or crops. Where the trees stand is made up, and they are not drawn to scale. How many there are is not.<br><br>Lakes and bogs keep the pollen that falls into them, one layer on top of another. Scientists count it to learn what grew nearby. Some trees shed far more pollen than others and some pollen flies further, so the counts have been corrected for both.<br><br>There are 25 steps in time, most of them 500 years long. Each is an average over the places with good records then: 78 lakes and bogs in all for England and Wales, and 52 for Scotland. Not all of them cover every step. The oldest steps for England and Wales rest on only three to five areas, so take those as a rough guide.<br><br>The last step runs from 1850 to about now, so it is not a count of today’s woods. Many of the conifers planted in the last hundred years, such as spruce, hardly show in it. Trees too rare to fill a patch are not drawn. “Other trees” are mostly juniper, spruce and fir.<br><br>Figures: Fyfe and others, 2022, <a href="https://doi.org/10.1594/PANGAEA.937075" target="_blank" rel="noopener">pollen-based land cover of Europe</a>, CC BY 4.0, averaged and rounded here. The notes on farmers, Romans and the sea are general history, not part of these figures.</span></div>
   <div hidden id="aroundNote"><span class="hand">Each small bird is one you would expect to meet on a survey walk of about 2 km, early on a spring morning, somewhere near the ring. The pale shapes are birds that were met in 1994–98 and are missing now. “Now” is 2019–24.<br><br>On the map, each brush mark stands for about 18 birds met, painted in that bird’s colour. Where there are more birds, there is more paint. Tap a bird to see its own map. Pale paint shows where it has been lost.<br><br>Volunteers walk the same squares each year for the Breeding Bird Survey and count every bird they see or hear. Nobody walks every square, so the numbers for each place are worked out from the walks around it. They are least certain in the far north, where there are fewer walks.<br><br>These are 49 of our commonest breeding birds. Gulls, geese, pheasants and town pigeons are left out. Birds that are easy to see and hear are met more often than shy ones.<br><br>When you play the birds, those met most are loudest, and up to 12 sing at once.<br><br>Sources: BTO/JNCC/RSPB Breeding Bird Survey counts; BTO bird numbers model. Pictures: Lord Lilford’s <i>Coloured Figures of the Birds of the British Islands</i> and other old plates. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (AR).</span></div>
-  <datalist id="towns"></datalist>
 </section>
 
 </div>
@@ -611,7 +587,7 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
   <p>Rivers on the Tay map © OpenStreetMap contributors, under the Open Database Licence, through Overture Maps. The beaver signs come from three NatureScot surveys.</p></details>
   <details><summary>Data citations and licences</summary><p>Data: Gillings et al. (2019), BTO bird atlases 1968–2011, CC-BY-NC 4.0 · Stroh et al. (2023), BSBI Plant Atlas 2020 (incl. seasonal apparency), CC-BY 4.0 · Massimino, BTO (2023), modelled 1 km bird densities 2007–09, CC-BY-NC 4.0; BBS population trends 2025, OGL v3. Defra, Wild bird populations in the UK and England, 1970 to 2025 (RSPB, BTO, WWT, JNCC), OGL v3. The BTO/JNCC/RSPB Breeding Bird Survey is a partnership jointly funded by the BTO, RSPB and JNCC, with fieldwork conducted by volunteers · eBird Observation Dataset via GBIF, Cornell Lab of Ornithology, CC-BY 4.0 · Met Office Hadley Centre Central England Temperature, OGL v3. · GBIF.org occurrence maps for Great Britain, fetched 23 December 2026: butterflies, moths, dragonflies and lichens, pooled from many datasets including Butterfly Conservation, the British Dragonfly Society, the British Lichen Society, iRecord and iNaturalist, under CC0, CC-BY and CC-BY-NC licences · AVONET bird traits, Tobias et al. (2022), CC-BY 4.0 · bird recordings from iNaturalist observers under the licences listed below. Last updated December 2026.</p></details>
   <details><summary>Recording credits</summary><p id="credits" style="font-size:14px"></p></details>
-  <details id="visits"><summary>Privacy and visit counts</summary><p>I count visits to see which of my sites are useful. Vercel, which hosts this one, does the counting for me. Each count holds the page’s address, the site you came from, your country, region and city, and your type of device and browser. There are no cookies and no adverts, and Vercel stops telling repeat visits apart after 24 hours. <a href="https://vercel.com/docs/analytics/privacy-policy">Read how Vercel handles the counts</a>. I keep daily totals for longer, in a private file. They say nothing about any one person. Your town, if you add one, is never sent.</p>
+  <details id="visits"><summary>Privacy and visit counts</summary><p>I count visits to see which of my sites are useful. Vercel, which hosts this one, does the counting for me. Each count holds the page’s address, the site you came from, your country, region and city, and your type of device and browser. There are no cookies and no adverts, and Vercel stops telling repeat visits apart after 24 hours. <a href="https://vercel.com/docs/analytics/privacy-policy">Read how Vercel handles the counts</a>. I keep daily totals for longer, in a private file. They say nothing about any one person. If you type a town, it is never sent.</p>
   <p data-visits><span role="status">Visits are counted only when JavaScript is on.</span> <button type="button" hidden>Don’t count my visits</button></p></details>
   <nav class="sites" aria-label="Sites by Matthew Garner"><a href="https://www.matthewgarner.me/">Matthew Garner</a><a href="https://tools.matthewgarner.me/">Tools</a><a href="https://energy.matthewgarner.me/">Energy</a><a href="https://tools.matthewgarner.me/volvelle/">Volvelle</a><a href="./" aria-current="page">The Shifting Field</a></nav>
 </footer>
@@ -687,8 +663,7 @@ function drawKb(){const cv=$('#kmap');if(!KD||!MAPS||MV!=='kb')return;if(tayOn()
     if(s>=3.2){const t=`${lab} ${yr}`;const tw=x.measureText(t).width+6;let lx=px+r+4;if(lx+tw>W)lx=px-r-4-tw;let ly=py;
       for(let k=0;k<12&&used.some(u=>Math.abs(u[1]-ly)<fs*1.15&&lx<u[0]+u[2]&&u[0]<lx+tw);k++)ly+=(k%2?-1:1)*fs*1.2*(k+1);
       used.push([lx,ly,tw]);if(ly!==py){x.strokeStyle=C.loss;x.lineWidth=.8;x.beginPath();x.moveTo(px,py);x.lineTo(lx<px?lx+tw:lx,ly);x.stroke()}
-      x.fillStyle='rgba(242,236,223,.88)';x.fillRect(lx,ly-fs*.6,tw,fs*1.2);x.fillStyle=C.loss;x.textAlign='left';x.fillText(t,lx+3,ly)}}
-  meRing(x,s,0,0)}
+      x.fillStyle='rgba(242,236,223,.88)';x.fillRect(lx,ly-fs*.6,tw,fs*1.2);x.fillStyle=C.loss;x.textAlign='left';x.fillText(t,lx+3,ly)}}}
 function kSide(){const o=KD.sp[KB.sp];const box=$('#kside');const a=o.n[0],b=o.n[3];
   box.innerHTML='';box.appendChild(plateImg(KB.sp));
   box.insertAdjacentHTML('beforeend',`<h3>${KB.sp}</h3><div class="big">${a?a.toLocaleString():'none'} → ${b.toLocaleString()} <small>squares where it was recorded, 1990s → 2020–26</small></div>`);
@@ -728,11 +703,7 @@ async function showKb(){if(!KD){const n=$('#kside');n.innerHTML='<p class="hand"
   if(MAPS&&MV==='kb')buildKb()}
 function buildKb(){picker($('#kpick'),Object.keys(KD.sp).map(n=>[n,n,['Beaver','Pine Marten'].includes(n)?'Mammals':'Birds']),KB.sp,v=>{KB.sp=v;if(KB.timer){clearInterval(KB.timer);KB.timer=null;$('#kplay').textContent=KPL()}KB.upto=3;kbText();drawKb()});$('#ktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setTay(b.dataset.v==='tay'));kbText();$('#kplay').onclick=kPlay;$('#kwhy').onclick=()=>openHelp('one',KB.sp.toLowerCase().replace(/ /g,'-'));$('#kplay').textContent=KPL();drawKb()}
 function maskMap(o){const m=new Map();for(let i=0;i<o.c.length;i+=2)m.set(o.c[i],o.c[i+1]);return m}
-function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end();meRing(ctx,s,ox,oy)}
-/* your square, ringed on every map */
-let ME=null;
-function meRing(ctx,s,ox,oy){if(!ME||!cells[ME.i])return;const c=cells[ME.i];const r=Math.max(4.5,s*1.4);ctx.__end&&ctx.__end();
-  ctx.save();ctx.globalAlpha=1;ctx.strokeStyle=C.loss;ctx.lineWidth=Math.max(1.2,Math.min(2,s*.3));ctx.beginPath();ctx.arc(ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,r,0,7);ctx.stroke();ctx.restore()}
+function drawLand(ctx,s,ox,oy,alpha){ctx.__wash&&ctx.__wash();for(const c of cells){blob(ctx,ox+(c.e+.5)*s,oy+(ROWS-c.n-.5)*s,s*.5,c.i,C.wash,alpha)}ctx.__end&&ctx.__end()}
 function drawRecent(ctx,s,list){if(!list)return;ctx.fillStyle=C.ink;for(const i of list){const c=cells[i];if(!c)continue;ctx.beginPath();ctx.arc((c.e+.5)*s,(ROWS-c.n-.5)*s,Math.max(.7,s*.28),0,7);ctx.fill()}}
 function drawSpecies(ctx,s,ox,oy,m,mode){
   for(const c of cells){const v=m.get(c.i)||0;let col=null,a=.85;
@@ -800,7 +771,7 @@ const CARDQ=[];let cardBusy=false;
 function drawSoon(cv,draw){cv.style.width='120px';cv.style.height=120/COLS*ROWS+'px';CARDQ.push([cv,draw]);if(!cardBusy){cardBusy=true;requestAnimationFrame(drawNext)}}
 function drawNext(){let j;while((j=CARDQ.shift())&&!j[0].isConnected);if(!j){cardBusy=false;return}   // cards replaced before their turn are skipped
   requestAnimationFrame(drawNext);const [cv,draw]=j;if(INK_ON)cv._ink='wait';draw();if(cv._ink==='wait'&&cv.closest('section.inked'))inkPlay(cv)}
-function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode);meRing(x,s,0,0);return x}
+function mini(cv,o,mode){const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),mode);return x}
 function buildPlate(){const names=["Red Kite","Cetti's Warbler","Little Egret","Avocet","Marsh Harrier","Dartford Warbler","Buzzard","Nuthatch","Blue Tit","Wren","Cuckoo","Wood Warbler","Nightingale","Turtle Dove","Willow Tit","Corn Bunting","Corncrake","Hawfinch","Red-backed Shrike"];
   const pl=$('#plate');names.filter(n=>B[n]).forEach(n=>{const o=B[n];const b=document.createElement('button');b.className='card';b.setAttribute('aria-label',`${n}: ${o.a} to ${o.b} squares. Show it redrawn for each atlas`);
     b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);
@@ -816,7 +787,7 @@ const chgSay=(g,when)=>/^×/.test(g)?`found ${g.slice(1)} times as often ${when}
 const mapKey=(m,when)=>{const L={bird:['bred both times','new','gone'],plant:['before and after 2000','only after','not since 1969'],ng:['both times','new','not found again']}[m];return `<p class="hint mapk"><span class="mk">${['s','g','l'].map((c,i)=>`<span><i class="${c}"></i>${L[i]}</span>`).join(' ')}</span><br>each dot is a 10 km square${when?` · ${when}`:''}</p>`};
 function plantCardMini(o){const b=document.createElement('button');b.className='card';b.appendChild(vignette(o.v));const cv=document.createElement('canvas');b.appendChild(cv);const t=PT[o.s],[g,cl]=plantChg(t);
   b.insertAdjacentHTML('beforeend',`<span class="nm">${o.v}</span><span class="pc ${cl}">${g}</span><span class="ct">${plantWhen(t)}</span>`);b.setAttribute('aria-label',`${o.v}: ${g}, ${plantWhen(t)}. More about this plant`);
-  drawSoon(cv,()=>{const mx=mini(cv,o,'plant');if(RC[o.s]){drawRecent(mx,120/COLS,RC[o.s]);meRing(mx,120/COLS,0,0)}});b.onclick=()=>plantSheet(o);return b}
+  drawSoon(cv,()=>{const mx=mini(cv,o,'plant');if(RC[o.s])drawRecent(mx,120/COLS,RC[o.s])});b.onclick=()=>plantSheet(o);return b}
 /* lichens, dragonflies, butterflies and moths (METHODS NG): each group is one file, fetched the first time it is chosen */
 const NG={lichens:{l:'Lichens',one:'lichen'},dragonflies:{l:'Dragonflies and damselflies',one:'dragonfly'},butterflies:{l:'Butterflies',one:'butterfly'},moths:{l:'Moths',one:'moth'}};
 const per=p=>p.slice(0,4)+'–'+p.slice(-2);
@@ -828,7 +799,6 @@ function ngCard(s){const b=document.createElement('button');b.className='card';b
 function ngSheet(s){const [g]=ngChg(s),D=NG[s.g].d,rows=[[`Since ${per(D.per[0])}`,s.ok?(s.pt[0]<.05?(s.n[0]<=3?'new: hardly ever found before':'was rare, now found much more often'):chgSay(g,`in ${per(D.per[1])}`)):g],
     ['Squares recorded',`${s.n[0].toLocaleString()} in ${per(D.per[0])} · ${s.n[1].toLocaleString()} in ${per(D.per[1])}. People searched harder in some years than others`]];
   if(s.mig)rows.push(['A visitor','flies in from abroad, many in some years and few in others']);
-  if(ME){const v=maskMap(s).get(ME.i)||0;rows.push(['Your square',['not recorded there',`recorded in ${per(D.per[0])}, not found again`,`found in ${per(D.per[1])}, not in ${per(D.per[0])}`,'recorded then and now','recorded there, but not searched well enough both times to compare'][v]])}
   speciesSheet(s.name,s.name===s.la?'':s.la,rows,s,'ng')}
 /* details for a species without a page of its own, in the same drawer as the "how to read" notes */
 function speciesSheet(name,latin,rows,o,mode){const a=$('#about');a.innerHTML='';const card=document.createElement('div');card.className='spcard';a.appendChild(card);const pi=plateImg(name);pi.style.width='132px';card.appendChild(pi);
@@ -836,10 +806,8 @@ function speciesSheet(name,latin,rows,o,mode){const a=$('#about');a.innerHTML=''
 function plantSheet(o){const t=PT[o.s],rec=[0,0];for(let i=1;i<o.c.length;i+=2){if(o.c[i]&3)rec[0]++;if(o.c[i]&4)rec[1]++}
   const rows=[[`Since ${t[4]}`,chgSay(plantChg(t)[0],`in ${t[5]}`)],['Squares recorded',`${rec[0].toLocaleString()} before 2000 · ${rec[1].toLocaleString()} in 2000–19, when many more people were looking`]];
   if(RC[o.s])rows.push(['Seen 2020–26',`in ${RC[o.s].length.toLocaleString()} squares`]);
-  if(ME){const v=maskMap(o).get(ME.i)||0;rows.push(['Your square',v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there'])}
   speciesSheet(o.v,o.s,rows,o,'plant')}
 function birdSheet(n,o,a,b){const t=BN[n]&&BN[n]['14'];const rows=[['Bred in',`${a.toLocaleString()} squares in 1968–72 → ${b.toLocaleString()} in 2008–11`],['UK numbers since 2014',t?`${t[0]>0?'+':''}${t[0]}%${t[1]>0||t[2]<0?'':' (not clear)'}`:'too scarce for the yearly bird count']];
-  if(ME){const v=maskMap(o).get(ME.i)||0;rows.push(['Your square',v&2?(v&1?'bred there in both atlases':'new there since 1968–72'):v&1?'gone from there since 1968–72':'not breeding there'])}
   speciesSheet(n,'',rows,o,'bird')}
 
 /* ---------- One range, three atlases ---------- */
@@ -868,9 +836,9 @@ const SPP=[['chiffchaff','Chiffchaff'],['wheatear','Wheatear'],['sand_martin','S
 const YRS=[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 const MON=['Jan','Feb','March','April','May','June'];const MD=[0,31,59,90,120,151,181];
 const fmt=d=>{d=Math.round(d);let m=0;while(m<6&&d>MD[m+1])m++;return `${d-MD[m]} ${['January','February','March','April','May','June'][m]}`};
-let SP={hi:'chiffchaff'};
+let SP={hi:'swallow'};      // the bird the map of one bird's year opens on
 function warm(t,lo,hi){const f=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));const a=[143,163,168],b=[201,143,74];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`}
-function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const box=cv.parentElement;const W=box.clientWidth;const narrow=W<700;const top=MOB.matches?14:narrow?44:16;let row=narrow?(MOB.matches?Math.max(14,Math.min(24,(innerHeight-(ME?530:500))/YS.length)):30):36;if(!MOB.matches&&box.clientHeight)row=Math.max(17,Math.min(40,(box.clientHeight-top-40)/YS.length));const left=narrow?54:64,right=16;const H=top+row*YS.length+40;
+function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;const cv=$('#springs');const box=cv.parentElement;const W=box.clientWidth;const narrow=W<700;const top=MOB.matches?14:narrow?44:16;let row=narrow?(MOB.matches?Math.max(14,Math.min(24,(innerHeight-500)/YS.length)):30):36;if(!MOB.matches&&box.clientHeight)row=Math.max(17,Math.min(40,(box.clientHeight-top-40)/YS.length));const left=narrow?54:64,right=16;const H=top+row*YS.length+40;
   const x=setup(cv,W,H);const d0=58,d1=138;const X=d=>left+(d-d0)/(d1-d0)*(W-left-right);const Y=i=>top+row*i+row/2;
   const ts=YS.map(y=>AR.cet[y]);const lo=Math.min(...ts),hi=Math.max(...ts);const hand=getComputedStyle(document.body).getPropertyValue('--f-hand');
   YS.forEach((y,i)=>{const t=AR.cet[y];x.fillStyle=warm(t,lo,hi);x.globalAlpha=.32;x.beginPath();const y0=Y(i)-row*.42,y1=Y(i)+row*.42;
@@ -881,7 +849,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
     x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.soft;x.textAlign='center';x.textBaseline='top';x.fillText(l,X(d),top+row*YS.length+10)});
   const lab=[];
   SPP.forEach(([k,name],si)=>{const A=AR.arr[k].GB;const sel=SP.hi===k,dim=SP.hi&&!sel;const col=dim?'rgba(42,33,25,.22)':C.ink;
-    const pts=YS.map((y,i)=>A[y]?[X(A[y][0]),Y(i),A[y],y]:null).filter(Boolean);
+    const pts=YS.map((y,i)=>A[y]?[X(A[y][0]),Y(i),A[y],y]:null).filter(Boolean);if(sel)SP.at=pts.map(p=>[p[0],p[1],p[3]]);
     for(let i=1;i<pts.length;i++)wobLine(x,pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],si*13+i,sel?2.6:1.4,col);
     pts.forEach(p=>{if(sel){x.strokeStyle='rgba(42,33,25,.5)';x.lineWidth=1;x.beginPath();x.moveTo(X(p[2][1]),p[1]);x.lineTo(X(p[2][2]),p[1]);x.stroke()}blob(x,p[0],p[1],sel?4.4:3,si*7+p[1],dim?'rgba(42,33,25,.35)':C.ink,1);if(p[3]===2026){x.fillStyle=C.paper;x.beginPath();x.arc(p[0],p[1],sel?2.2:1.5,0,7);x.fill()}});
     lab.push({k,name,x:pts[0][0],sel,dim})});
@@ -892,7 +860,7 @@ function drawSprings(){const YS=AR.arr.chiffchaff.GB[2026]?[...YRS,2026]:YRS;con
   const c18=AR.arr.chiffchaff.GB[2018];if(c18&&(!SP.hi||SP.hi==='chiffchaff')){const px=X(c18[0]),py=Y(YS.indexOf(2018));x.strokeStyle=C.ink;x.lineWidth=1;
     wobLine(x,px+10,py+2,px+46,py+26,5,1.2,C.ink);x.font=`${narrow?15:18}px ${hand}`;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='top';x.fillText('the cold March of 2018',px+50,py+18)}
   const f=AR.cetfit[SP.hi];const k=$('#akey');
-  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for every extra 1 °C`:'no clear link with how warm the spring is'}</span><span style="color:var(--ink-soft)">usually arrives around ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`+(ME&&AR.band[ME.i]!=null?(()=>{const A=AR.arr[SP.hi][BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);return v.length?`<span style="color:var(--loss)">reaches your part of Britain around ${fmt(median(v))}</span>`:''})():'')}}
+  if(f){const n=SPP.find(s=>s[0]===SP.hi)[1];const robust=f[2]*f[3]>0;k.innerHTML=`<span><b style="font-family:var(--f-display);font-weight:400;font-size:24px">${n}</b></span><span>${robust?`${Math.abs(f[1]).toFixed(1)} days ${f[1]<0?'earlier':'later'} for every extra 1 °C`:'no clear link with how warm the spring is'}</span><span style="color:var(--ink-soft)">usually arrives around ${fmt(median(YRS.map(y=>AR.arr[SP.hi].GB[y][0])))}</span>`}}
 function median(a){a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 let SV='birds';
 const WARM=()=>`<span class="mk"><i style="background:rgb(201,143,74)"></i>warm spring <i style="background:rgb(143,163,168)"></i>cool</span>`;
@@ -920,16 +888,13 @@ function buildWave(){const pk=$('#wpick');SPP.forEach(([k,n])=>{const b=document
   yr.querySelector('button').setAttribute('aria-pressed','true');const pb=document.createElement('button');pb.textContent='▶ run spring';pb.onclick=runWave;yr.appendChild(pb);
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){runWave();io.disconnect()}},{threshold:.4});io.observe($('#wave'));drawWave(WV.day)}
 
-/* bird numbers for a 10 km square, brought up to about 2024 with the country's own trend (METHODS M8) */
-const CTN={'E':'England','S':'Scotland','W':'Wales','EW':'England','ES':'England'};
-function dfac(sp,i){const f=DN.f&&DN.f[sp];if(!f)return 1;return (f[CTN[DN.ctry[i]]]||f.UK||[1])[0]}
 const hand=()=>getComputedStyle(document.body).getPropertyValue('--f-hand');
 
 /* ---------- Winter: summer birds that stay ---------- */
 function winterCard(n){const o=WI[n],k=slugOf(n);const b=document.createElement('button');b.className='card';b.appendChild(vignette(n));const cv=document.createElement('canvas');b.appendChild(cv);
   const m=new Map();for(let i=0;i<o.w.length;i+=2)m.set(o.w[i],o.w[i+1]);let a=0,z=0;m.forEach(v=>{if(v&1)a++;if(v&2)z++});
   b.insertAdjacentHTML('beforeend',`<span class="nm">${n}</span><span class="pc up">×${(z/a).toFixed(1)}</span><span class="ct">in ${a.toLocaleString()} → ${z.toLocaleString()} squares in winter</span>${RC[n]?`<span class="ct now">● seen in ${RC[n].length.toLocaleString()} in the winters of 2020–26</span>`:''}`);
-  drawSoon(cv,()=>{const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n]);meRing(x,s,0,0)});b.onclick=()=>openSpecies(k);return b}
+  drawSoon(cv,()=>{const s=120/COLS;const x=setup(cv,120,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,m,'bird');drawRecent(x,s,RC[n])});b.onclick=()=>openSpecies(k);return b}
 
 /* ---------- Flower clock ---------- */
 let FC={hi:null,geom:[]};
@@ -967,7 +932,7 @@ function buildClock(){const cv=$('#clock'),sec=$('#wheel');$('#wtabs').querySele
 function drawStripes(){const cv=$('#stripes');const W=cv.parentElement.clientWidth;const H=MOB.matches?66:W<700?84:96;const x=setup(cv,W,H);const ys=Object.keys(CETL).map(Number).sort((a,b)=>a-b);
   const base=ys.filter(y=>y<=1900).map(y=>CETL[y]);const mu=base.reduce((a,b)=>a+b,0)/base.length;const sd=Math.sqrt(base.reduce((a,b)=>a+(b-mu)**2,0)/base.length);const bw=(W-20)/ys.length;
   const col=t=>{const z=Math.max(-2.2,Math.min(2.2,(t-mu)/sd))/2.2;const c0=[233,225,207],cool=[110,145,158],hot=[176,72,44];const e=z<0?cool:hot,f=Math.abs(z);return `rgb(${c0.map((v,i)=>Math.round(v+(e[i]-v)*f)).join(',')})`};
-  ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
+  SP.hues=ys.map(y=>col(CETL[y]));ys.forEach((y,i)=>{x.fillStyle=col(CETL[y]);x.globalAlpha=.9;x.fillRect(10+i*bw,8,Math.max(1,bw+.3),H-52)});x.globalAlpha=1;
   x.font=`${W<700?15:18}px ${hand()}`;x.fillStyle=C.soft;x.textBaseline='top';[1700,1800,1900,2000].forEach(y=>{const i=ys.indexOf(y);x.textAlign='center';x.fillText(String(y),10+i*bw,H-40)});
   const i0=ys.indexOf(2014),i1=ys.indexOf(2025);x.strokeStyle=C.ink;x.lineWidth=1.4;x.beginPath();x.moveTo(10+i0*bw,H-46);x.lineTo(10+i0*bw,H-40);x.lineTo(10+(i1+1)*bw,H-40);x.lineTo(10+(i1+1)*bw,H-46);x.stroke();
   x.fillStyle=C.ink;x.textAlign='right';x.fillText('2014–25',10+(i1+1)*bw,H-22);
@@ -1025,7 +990,7 @@ function seedFlock(){const [n,ak,sk]=FSP[FL.i];const D=flockData(),k=D.spp.index
 const dateOf=d=>new Date(2026,0,Math.round(d)).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function flockSize(){const cv=$('#flock');const box=cv.parentElement;const W=box.clientWidth;const Hmax=box.clientHeight||Math.min(innerHeight*.9,900);const s=Math.min(W/COLS,Hmax/ROWS);
   if(FL.s!==s||!FL.ctx){FL.s=s;const b=setup($('#flockBase'),s*COLS,s*ROWS);drawLand(b,s,0,0,.42);FL.ctx=setup(cv,s*COLS,s*ROWS)}return FL.ctx}
-function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*4;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
+function stepFlock(now){if($('#bird').dataset.sheet&&FL.p.length&&FL.ctx&&(FL.held=(FL.held||0)+1)>4){FL.last=0;FL.anim=requestAnimationFrame(stepFlock);return}const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last=now;if(FL.run){FL.day+=dt*4;if(FL.day>365.5)FL.day=1;$('#fday').value=Math.round(FL.day)}
   const x=flockSize();const s=FL.s;const st=FL.st,d=FL.day;let here=0;
   x.globalCompositeOperation='destination-out';x.fillStyle=`rgba(0,0,0,${st.life==='Aerial'?MOB.matches?.16:.4:.35})`;x.fillRect(0,0,s*COLS,s*ROWS);x.globalCompositeOperation='source-over';
   x.fillStyle=C.ink;x.strokeStyle=C.ink;
@@ -1044,7 +1009,7 @@ function stepFlock(now){const dt=Math.min(.05,(now-(FL.last||now))/1000);FL.last
   FL.anim=requestAnimationFrame(stepFlock)}
 function flockSound(){if(FL.snd){try{FL.snd.src.stop()}catch(e){}FL.snd=null}if(!FL.soundOn)return;
   buf(FSP[FL.i][2]).then(b=>{if(!b||!FL.soundOn)return;const a=actx();const src=a.createBufferSource();src.buffer=b;src.loop=true;const g=a.createGain();g.gain.value=0;src.connect(g);g.connect(a.destination);src.start();FL.snd={src,g}})}
-function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.away=0;FL.i=+v;flockPick();flockSound()});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240){FL.day=121;FL.away=1}FL.run=false;$('#fplay').textContent='▶ play the year';
+function buildFlock(){picker($('#fpick'),FSP.map(([n,ak],i)=>[i,n,ak?'Summer visitors':'Here all year']),0,v=>{FL.away=0;FL.i=+v;flockPick();flockSound();setTimeout(()=>(self.requestIdleCallback||setTimeout)(carryBird),400)});const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;FL.day=today();if(FL.day<110||FL.day>240){FL.day=121;FL.away=1}FL.run=false;$('#fplay').textContent='▶ play the year';
   $('#fday').value=FL.day;$('#fday').oninput=e=>{FL.away=0;FL.day=+e.target.value;FL.run=false;$('#fplay').textContent='▶ play the year'};
   $('#fplay').onclick=()=>{FL.away=0;FL.run=!FL.run;$('#fplay').textContent=FL.run?'❚❚ pause':'▶ play the year'};
   $('#fsong').onclick=()=>{FL.soundOn=!FL.soundOn;$('#fsong').setAttribute('aria-pressed',String(FL.soundOn));$('#fsong').textContent=FL.soundOn?'♪ on':'♪ off';if(FL.soundOn)actx();flockSound()};
@@ -1072,7 +1037,6 @@ let FCUR=null;function plantCard(f){queueMicrotask(wheelNames);if(f.on)return fu
   if(f.fm&&f.fm[0])rows.push([f.next?'Next to flower':'Flowers',`${MONTHS[f.fm[0]-1]} to ${MONTHS[f.fm[1]-1]}`]);rows.push(['Easiest to find',`around ${wkDate(f.pk)}`]);const pn=PN[f.t];if(pn){const d=pn[2],clear=pn[3]*pn[4]>0&&Math.abs(d)>=2;rows.push(['In 2026',clear?`<b style="font-weight:400;color:${d<0?'var(--gain)':'var(--loss)'}">${Math.abs(d)} days ${d<0?'earlier':'later'}</b> than 2015–25${pn[5]===0?', the earliest of 12 years':pn[5]===pn[6]?', the latest of 12 years':''}`:'about as usual']);rows.push(['',`<span class="soft">${RIM}</span>`])}
   if(PT[f.t]){const t=PT[f.t];rows.push([`Since ${t[4]}`,chgSay(plantChg(t)[0],`in ${t[5]}`)])}
   const o=P[f.t];if(o){let a=0,b=0;for(let i=1;i<o.c.length;i+=2){const v=o.c[i];if((v&1)||(v&2))a++;if(v&4)b++}rows.push(['Squares recorded',`${a.toLocaleString()} before 2000 · ${b.toLocaleString()} in 2000–19, when many more people were looking`])}
-  if(ME&&o){const v=maskMap(o).get(ME.i)||0;const seen=RC[f.t]&&RC[f.t].includes(ME.i);rows.push(['Your square',(v&4?'recorded there in 2000–19':(v&3)?'recorded there before 2000, not since':'not recorded there')+(seen?' · seen there 2020–26':'')])}
   box.insertAdjacentHTML('beforeend',`<h3>${n}</h3><div class="lat">${f.t}</div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`);
   if(o){const cv=document.createElement('canvas');box.appendChild(cv);mini(cv,o,'plant');box.insertAdjacentHTML('beforeend',mapKey('plant'))}}
 /* what the wheel opens on: whatever is at its best now or, in the bare weeks, the next to come */
@@ -1129,16 +1093,6 @@ function buildChanges(){GL.all=Object.values(B).map(o=>{const [a,b]=sq(o);return
   $('#gsub select').onchange=e=>{GL.sub=e.target.value;GL.picks=[];showGains()};$('#gfind').onclick=findSpecies;
   $('#gdir').querySelectorAll('button').forEach(b=>b.onclick=()=>{GL.dir=b.dataset.d;GL.picks=[];showGains()});showGains()}
 
-/* ---------- Find your square ---------- */
-let PLACES=null;
-function nearestWithData(i){if(DN.cells[i])return i;const c=cells[i];let best=null,bd=1e9;for(const k in DN.cells){const d=cells[+k];const dd=(d.e-c.e)**2+(d.n-c.n)**2;if(dd<bd){bd=dd;best=+k}}return bd<=4?best:null}
-function findPlace(q){q=q.trim();if(!q)return null;const pc=q.toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(/^[A-Z]{1,2}[0-9][0-9A-Z]?[0-9][A-Z]{2}$/.test(pc)){const sec=pc.slice(0,-2);if(PLACES.sec[sec]!=null)return {i:PLACES.sec[sec],what:sec.slice(0,-1)+' '+sec.slice(-1)};const d=sec.slice(0,-1);if(PLACES.dist[d]!=null)return {i:PLACES.dist[d],what:d}}
-  if(/^[A-Z]{1,2}[0-9][0-9A-Z]?[0-9]$/.test(pc)&&PLACES.sec[pc]!=null)return {i:PLACES.sec[pc],what:pc.slice(0,-1)+' '+pc.slice(-1)};
-  if(PLACES.dist[pc]!=null)return {i:PLACES.dist[pc],what:pc};
-  const t=Object.keys(PLACES.town).find(n=>n.toLowerCase()===q.toLowerCase())||Object.keys(PLACES.town).find(n=>n.toLowerCase().startsWith(q.toLowerCase()));
-  if(t)return {i:PLACES.town[t],what:t};return null}
-function buildFind(){placesReady().then(()=>{$('#towns').innerHTML=Object.keys(PLACES.town).slice(0,1500).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})}
 /* ---------- Phone layer: sheets, chapter dots, tabs ---------- */
 let SHEET=null,MAPS=false,MV='any';
 function mapsView(v){if(v!==MV)sndStop();MV=v;kStop();$('#maps').scrollTop=0;$('#mview').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));$('#maps section.gains').hidden=v!=='any';$('#kmap').closest('section').hidden=v!=='kb';if(v==='kb')showKb();else showGains()}
@@ -1165,25 +1119,14 @@ function buildPhone(){$('#mapsX').onclick=closeMaps;$('#mview').querySelectorAll
     b.onclick=()=>{const a=$('#about');a.innerHTML='';a.insertAdjacentHTML('beforeend',`<div class="sh">${head.querySelector('h2:not([hidden])').textContent}</div>`);bits.filter(n=>n.dataset.for?1:!n.hidden).filter(n=>!n.dataset.for||noteOn(sec,n.dataset.for)).forEach(n=>{const c=n.cloneNode(true);c.removeAttribute('id');c.classList.remove('ab');c.style.margin='0';a.appendChild(c)});openSheet(a)}});
   // chapter dots
   const secs=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));const nav=$('#dots');import('./seams.js').then(m=>m.seams(secs));
-  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.onclick=()=>goTo(s);nav.appendChild(b)});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));crossTo(i);nav.classList.toggle('over-lit',e.target.matches('.lit,#help'));nav.classList.toggle('over-wood',e.target===WOOD);robinTo(i);sndArrive(e.target)}else if(e.target===secs[secs.length-1]&&e.boundingClientRect.top<0)sndArrive(null)}),{rootMargin:'-49% 0px -49% 0px'});secs.forEach(s=>io.observe(s));
   // ink: each chapter's charts draw themselves the first time it comes into view
-  const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}}),{threshold:.2});
+  const ink=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inked');ink.unobserve(e.target);Promise.resolve(e.target.turning).then(()=>e.target.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)}))}}),{threshold:.2});
   document.querySelectorAll('section').forEach(s=>{if(s.classList.contains('fhero'))s.classList.add('inked');else ink.observe(s)});
   addEventListener('resize',()=>robinTo([...nav.children].findIndex(b=>b.getAttribute('aria-current')==='true')));
   addEventListener('scroll',()=>document.documentElement.classList.toggle('moved',scrollY>40),{passive:true});
   MOB.addEventListener&&MOB.addEventListener('change',()=>{closeSheet();dispatchEvent(new Event('resize'))})}
-function setMe(i,label,save){ME={i,label};if(save){try{localStorage.setItem('sf-me',JSON.stringify(ME))}catch(e){}}
-  $('#meForm').hidden=true;$('#meOn').hidden=false;$('#meLab').textContent=`${cells[i].h} · ${label}`;refreshMe();if(AROUND)aroundMe()}
-function clearMe(){ME=null;try{localStorage.removeItem('sf-me')}catch(e){}$('#meForm').hidden=false;$('#meOn').hidden=true;$('#meIn').value='';refreshMe()}
-function refreshMe(){showGains();
-  FL.s=0;showSpring();if(FCUR)plantCard(FCUR);todayLine()}
-function buildMe(){$('#meForm').addEventListener('submit',async ev=>{ev.preventDefault();const inp=$('#meIn'),msg=$('#meForm .msg');await placesReady();const r=findPlace(inp.value);
-    if(!r){msg.textContent=/^BT/i.test(inp.value.trim())?'Northern Ireland is not on these maps yet':'not found: try a bigger town nearby';return}
-    const i=nearestWithData(r.i);if(i==null){msg.textContent=`${r.what} is in ${cells[r.i].h}, where we have no bird numbers`;return}msg.textContent='';setMe(i,r.what,true)});
-  $('#meClr').onclick=clearMe;
-  try{const m=JSON.parse(localStorage.getItem('sf-me')||'null');if(m&&cells[m.i]&&DN.cells[m.i])setMe(m.i,m.label,false)}catch(e){}}
-
 /* ---------- Sound that is chosen: one ♪ per chapter, and an opt-in that follows you ---------- */
 const SND={sec:null,follow:false,run:0,h:null,t:0,cur:null};
 const au=n=>{const k=slugOf(n);return k&&CRED[k]?k:null};
@@ -1221,7 +1164,6 @@ function todayLine(){const now=new Date();const day=Math.floor((now-new Date(now
   const gone=YR.filter(([k])=>BY.dep[k]!=null&&BY.dep[k]*7<day&&BY.typ[k][wk-1]<.1).map(([k,n])=>({n,w:Math.round((day-BY.dep[k]*7)/7)})).sort((a,b)=>a.w-b.w)[0];
   if(gone&&gone.w<20)out.push(`Most ${pl(gone.n)} left about ${gone.w} week${gone.w===1?'':'s'} ago.`);
   out.push(wks<=1?`${pl(nx.n)} usually arrive this week.`:`Look for ${pl(nx.n)} in about ${wks} weeks.`);
-  if(ME&&AR.band[ME.i]!=null){const A=AR.arr.swallow[BANDS[+AR.band[ME.i]]];const v=YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null);if(v.length)out.push(`Swallows usually reach your part of Britain around ${fmt(median(v))}.`)}
   $('#today').innerHTML=out.join(' ');$('#today').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#bubble').hidden=true;$('#robin').setAttribute('aria-expanded','false');openSpecies(b.dataset.k)})}
 function buildRobin(){const r=$('#robin'),bub=$('#bubble');todayLine();
   r.onclick=()=>{const open=bub.hidden;bub.hidden=!open;r.setAttribute('aria-expanded',String(open))};
@@ -1236,8 +1178,8 @@ function robinIn(){const rb=$('#robin');if(rb.style.visibility!=='hidden')return
   for(let k=0;k<=N;k++){const u=k/N,x=far*(1-u),y=-Math.sin(Math.PI*u)*70-Math.abs(Math.sin(u*Math.PI*5))*16*(1-u)+innerHeight*.22*(1-u)*(1-u);K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(-10+22*u*Math.sin(u*Math.PI*5)).toFixed(1)}deg) scaleX(1)`,offset:u*.96})}
   K[N].transform='translate(0px,0px) rotate(0deg) scaleX(1)';K.push({transform:'translate(0px,0px) rotate(0deg) scaleX(-1)',offset:1});
   im.animate(K,{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)'}).onfinish=()=>{rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}}
-/* paper birds cross the page with the reader, once for each screen */
-let CROSS=null,WAS=0;function crossTo(i){const down=i>WAS,on=!document.documentElement.classList.contains('maps');if(i!==WAS&&on&&CROSS)CROSS(i,down);WAS=i;CROSS||import('./cross.js').then(m=>{CROSS=m.cross})}
+/* paper birds cross the page with the reader, once for each screen, unless the screen comes with a handover of its own (story.js) */
+let CROSS=null,WAS=0;function crossTo(i){const down=i>WAS,on=!document.documentElement.classList.contains('maps');if(i!==WAS&&on&&CROSS&&!(STORY&&STORY.covered(SCREENS[i])))CROSS(i,down);WAS=i;CROSS||import('./cross.js').then(m=>{CROSS=m.cross})}
 if(window.visualViewport){const v=visualViewport;let was=0;v.addEventListener('resize',()=>{const z=v.scale>1.02;document.documentElement.classList.toggle('zoomed',z);if(was&&!z&&scrollX)scrollTo(0,scrollY);was=z})}
 function robinTo(i){const d=$('#dots').children[i];if(!d)return;const r=d.getBoundingClientRect();const g=$('#guide');const y=r.top+r.height/2-30;
   if(g._y!==undefined&&Math.abs(g._y-y)>2){const rb=$('#robin');rb.classList.remove('hop');void rb.offsetWidth;rb.classList.add('hop')}g._y=y;g.style.transform=`translate(${MOB.matches?0:-14}px,${Math.round(y+(MOB.matches?3:0))}px)`}
@@ -1267,7 +1209,7 @@ function drawNumbers(cv,rows,w){const per=10,cell=Math.min(15,(w-40)/per),lh=cel
       birdMark(x,cx,cy,cell*.95,col,f<.12?.12:f,j)}
     y+=lines[i]*lh+gap});
   return h}
-function spMap(cv,o,w){const s=w/COLS;const x=setup(cv,w,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),'bird');meRing(x,s,0,0)}
+function spMap(cv,o,w){const s=w/COLS;const x=setup(cv,w,s*ROWS);drawLand(x,s,0,0,.6);drawSpecies(x,s,0,0,maskMap(o),'bird')}
 // weight against £1 coins (8.75 g each), stacks of up to ten
 function drawCoins(cv,g){const n=Math.max(1,Math.round(g/8.75)),stacks=Math.ceil(n/10);const cw=MOB.matches?12:17,ch=MOB.matches?2.6:3.2;const w=Math.max(46,stacks*(cw+3)+4),h=10*ch+14;const x=setup(cv,w,h);
   for(let s=0;s<stacks;s++){const k=Math.min(10,n-s*10);for(let j=0;j<k;j++){const cx=4+s*(cw+3)+cw/2,cy=h-6-j*ch;x.beginPath();x.ellipse(cx,cy,cw/2,cw/5.5,0,0,7);x.fillStyle='#d8c79a';x.fill();x.lineWidth=.9;x.strokeStyle=C.ink;x.stroke()}}}
@@ -1314,11 +1256,6 @@ async function openSpecies(k){const n=spName(k);if(!n)return;const box=$('#sp');
       const bb=await buf(k);if(!bb)return;stopAll();const dur=Math.min(bb.duration,d?d.t:bb.duration);const hnd=playBuf(bb,{gain:.9,dur});bt.setAttribute('aria-pressed','true');bt.textContent='■ stop';
       const tick=()=>{cv._noink=true;const t=(actx().currentTime-hnd.t0)/(d?d.t:dur);if(t>=1||!LIVE.has(hnd)){bt.setAttribute('aria-pressed','false');bt.textContent='♪ play';d&&drawInk(cv,d,W,null);return}d&&drawInk(cv,d,W,Math.max(0,t));raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
     p.insertAdjacentHTML('beforeend',`<span class="k">${d?`${Math.round(d.t)} seconds, left to right · `:''}higher notes sit higher</span>`)}
-  // your square
-  if(ME){const bits=[];if(B[n]){const v=maskMap(B[n]).get(ME.i)||0;bits.push(v&2?(v&1?'bred there in both atlases':'<b>new</b> there since 1968–72'):v&1?'<b>gone</b> from there since 1968–72':'not breeding there')}
-    const di=DN.spp.indexOf(n);if(di>=0&&DN.cells[ME.i])bits.push(`about ${(DN.cells[ME.i][di]*dfac(n,ME.i)).toFixed(1)} in every square km`);
-    if(AR.arr[yk]&&AR.band[ME.i]!=null){const A=AR.arr[yk][BANDS[+AR.band[ME.i]]];const v=A?YRS.map(y=>A[y]&&A[y][0]).filter(d=>d!=null):[];if(v.length)bits.push(`usually arrives in your part of Britain around ${fmt(median(v))}`)}
-    if(bits.length)box.insertAdjacentHTML('beforeend',`<div class="me">In ${cells[ME.i].h}: ${bits.join(' · ')}</div>`)}
   const cr=CRED[k];box.insertAdjacentHTML('beforeend',`<div class="cr">BTO/BWI/SOC atlases · BTO/JNCC/RSPB Breeding Bird Survey and Defra bird statistics${SPX[k]&&SPX[k].lt?` from ${SPX[k].lt[0]}`:''} to 2024 · AVONET${cr?` · recording: ${cr.attribution.replace(/</g,'&lt;')}`:''}</div>`);
   box.classList.add('open');$('#scrim').classList.add('on');document.documentElement.style.overflow='hidden';box.scrollTop=0;x.focus({preventScroll:true});box.querySelectorAll('canvas').forEach(cv=>{if(cv._ink==='wait')inkPlay(cv)})}
 function closeSpecies(){const b=$('#sp');if(!b.classList.contains('open'))return;b.classList.remove('open');stopAll();if(!SHEET){$('#scrim').classList.remove('on');document.documentElement.style.overflow=MAPS?'hidden':''}}
@@ -1332,17 +1269,17 @@ function buildSpecies(){$('#scrim').addEventListener('click',closeSpecies);addEv
 /* Loading: every file is requested at once; the first screen (a year of one bird) is drawn as soon as its own
    small files arrive, and the other chapters are built one at a time after it, letting the page paint in between. */
 const J=(f,o)=>fetch(f,o).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()});
-let placesP=null;const placesReady=()=>placesP||(placesP=J('places.json').then(d=>(PLACES=d)).catch(()=>(PLACES={sec:{},dist:{},town:{}})));
 function unpackBirds(a){const A='0123456789abcdefghijklmnopqrstuv';return a.map(o=>{const c=[],m=o.m;for(let i=0;i<m.length;i++){const ch=m.charCodeAt(i);if(ch!==48)c.push(i,A.indexOf(m[i]))}const r={...o,c};delete r.m;return r})}
 function unpackDens(d){const cs={};d.ids.forEach((id,j)=>{cs[id]=d.v.map(col=>col[j]/10)});const r={...d,cells:cs};delete r.ids;delete r.v;return r}
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function boot(){
+  try{localStorage.removeItem('sf-me')}catch{}   // a town saved by the old box, which is gone
   const opt=f=>J(f).catch(()=>({}));
   // the first screen's own files go first, so they are not sharing a slow connection with the rest; dens.first.json holds only the bird the page opens on, and dens.flock.json the rest of its picker
   const first=Promise.all([J('grid.min.json'),J('dens.first.json'),J('arrive.json'),J('birdyear.json'),opt('traits.json')]);first.catch(()=>{});
-  // the picker's other birds: asked for now, behind the map's own files, and finished before the big files start
+  // the picker's other birds: asked for now, behind the map's own files. The flowers come before the map, so nothing waits for these
   const flock=J('dens.flock.json',{priority:'low'}).then(d=>{if(!SPX){FD=unpackDens(d);flockArrived()}}).catch(()=>{});
-  const after=Promise.all([first.catch(()=>{}),flock]).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
+  const after=first.catch(()=>{}).then(()=>{const L=[J('birds.min.json').then(unpackBirds),J('dens.min.json').then(unpackDens),...['plants','cent','ptrend','winter','flowers','cetlong'].map(f=>J(f+'.json')),
     ...['names','credits','bbsnow','plantnow','recent','spp'].map(f=>opt(f+'.json'))];return Promise.all(L)});after.catch(()=>{});
   const [g,dnp,ar,by,tr]=await first;const dn=unpackDens(dnp);
   cells=g.rows.map(r=>({h:r[0],e:r[1],n:r[2]}));cells.forEach((c,i)=>c.i=i);DN=dn;AR=ar;BY=by;TR=tr;
@@ -1350,13 +1287,13 @@ async function boot(){
   const [b,dAll,p,c,pt,wi,fw,cl,nm,cr,bn,pn,rc,spx]=await after;SPX=spx;
   DN=dAll;FD=null;flockArrived();PT=pt;WI=wi;FLW=fw;CETL=cl;FLW.forEach(petal);NM=nm;CRED=cr;BN=bn;PN=pn;RC=rc;
   b.forEach(o=>B[o.s]=o);p.forEach(o=>P[o.s]=o);CENT=c;
-  for(const f of [buildChanges,buildClock,buildCards,buildSprings,drawStripes,buildCredits,buildFind]){f();await nextFrame()}
-  buildPhone();buildSound();buildRobin();buildMe();buildSpecies();performance.mark('sf-built');robinIn();
+  for(const f of [buildChanges,buildClock,buildCards,buildSprings,drawStripes,buildCredits]){f();await nextFrame()}
+  buildPhone();buildSound();buildRobin();buildSpecies();performance.mark('sf-built');robinIn();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{showSpring();drawClock();drawStripes();drawKb();FL.s=0},150)});
 }
 /* The wood is the first thing seen, so it loads first; the rest starts once it is drawn, or after 8 seconds, or as soon as someone moves on. */
-const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('.fhero');
-document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>(b.dataset.next?$(b.dataset.next):nextUp).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const WOOD=$('#wood'),whost=WOOD.firstElementChild,flocksHost=$('#flocks .host'),nextUp=$('#wheel');
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>goTo(b.dataset.next?$(b.dataset.next):nextUp));
 /* inside the long walk the page scrolls freely; from the next screen on it settles screen by screen */
 let upAt=0;const upTop=()=>upAt-scrollY,freely=()=>document.documentElement.classList.toggle('walking',upTop()>2),measure=()=>{upAt=nextUp.getBoundingClientRect().top+scrollY;freely()};new ResizeObserver(measure).observe(WOOD);addEventListener('scroll',freely,{passive:true});measure();
 /* going back up from the next screen into the wood: let go of the snapping first, or it would pull the reader back */
@@ -1367,19 +1304,32 @@ addEventListener('touchstart',e=>{touching=true;ty=e.touches[0].clientY},{passiv
 function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoundingClientRect().top,h=innerHeight;if(touching||t<=2||t>=h-2)return;scrollBy({top:t<h*.6?t:t-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},260)}addEventListener('scroll',settle,{passive:true});
 let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(/^#(bird=|help)/.test(location.hash))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#flocks'),()=>import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)}))).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
 /* how trees came back after the ice */
 const iceHost=$('#ice .host'),aboutIce=()=>{const a=$('#about');a.innerHTML=`<div class="sh">How trees came back after the ice</div>${$('#iceNote').innerHTML}`;openSheet(a)};
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./afterice/afterice.js').then(m=>m.mountIce(iceHost,{info:aboutIce})).catch(()=>{iceHost.innerHTML='<p class="hand" style="padding:20vh 24px">The trees did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(iceHost);
-/* the birds around you: starts from the reader's own place if they have given one */
-const aroundHost=$('#around .host');let AROUND=null;const myPlace=()=>ME&&{e:cells[ME.i].e,n:cells[ME.i].n,label:/\d/.test(ME.label)?'':ME.label},aroundMe=()=>{const p=myPlace();AROUND.at(p.e,p.n,p.label)};
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#ice'),()=>import('./afterice/afterice.js').then(m=>m.mountIce(iceHost,{info:aboutIce}))).catch(()=>{iceHost.innerHTML='<p class="hand" style="padding:20vh 24px">The trees did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(iceHost);
+/* the birds around you */
+const aroundHost=$('#around .host');let AROUND=null;
 const aboutAround=()=>{const a=$('#about');a.innerHTML=`<div class="sh">The birds around you</div>${$('#aroundNote').innerHTML}`;openSheet(a)};
-new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./around/around.js').then(async m=>{AROUND=await m.mountAround(aroundHost,{start:myPlace(),info:aboutAround,onsing:()=>{if(SND.sec!==aroundHost.parentElement){sndStop();SND.sec=aroundHost.parentElement}},more:{has:n=>!!NM[slugOf(n)],open:n=>openSpecies(slugOf(n))}});if(ME)aroundMe()}).catch(()=>{aroundHost.innerHTML='<p class="hand" style="padding:20vh 24px">The birds around you did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(aroundHost);
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();make($('#around'),()=>import('./around/around.js').then(async m=>{AROUND=await m.mountAround(aroundHost,{info:aboutAround,onsing:()=>{if(SND.sec!==aroundHost.parentElement){sndStop();SND.sec=aroundHost.parentElement}},more:{has:n=>!!NM[slugOf(n)],open:n=>openSpecies(slugOf(n))}})})).catch(()=>{aroundHost.innerHTML='<p class="hand" style="padding:20vh 24px">The birds around you did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(aroundHost);
 /* the ending: made when it is near, or when something asks for it. #help opens on it, and #help=curlew on one creature. If it can't load, the two links in its place stay. */
 const helpHost=$('#help .host');let HELP;const getHelp=()=>HELP||(HELP=import('./help/help.js').then(m=>HELPUI=m.mountHelp(helpHost)).catch(e=>{HELP=null;throw e}));
 const openHelp=(way,id)=>getHelp().then(h=>h.open(way,id)).catch(()=>{if(!$('#maps').inert)$('#mapsX').click();helpHost.scrollIntoView()});
-new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();getHelp().catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();make($('#help'),getHelp).catch(()=>{})}},{rootMargin:'120% 0px'}).observe(helpHost);
 if(/^#help(=|$)/.test(location.hash)){const id=location.hash.slice(6);mayStart.then(()=>nextFrame()).then(()=>{document.documentElement.classList.remove('walking');helpHost.scrollIntoView({behavior:'instant'});if(id)openHelp('one',id)})}
+/* the handovers from each screen to the next. peek: what story.js may ask of the screens, so that its drawings start and land on the real ones */
+const SCREENS=[...document.querySelectorAll('section')].filter(s=>!s.closest('#maps'));let STORY=null;
+const goTo=s=>{const here=SCREENS.reduce((m,q)=>Math.abs(q.getBoundingClientRect().top)<Math.abs(m.getBoundingClientRect().top)?q:m),from=WOOD.getBoundingClientRect().bottom>innerHeight*.5?WOOD:here;if(STORY&&SCREENS.indexOf(s)!==SCREENS.indexOf(from)+1)STORY.drop(s);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+/* the bird followed over the map is the one followed through the springs, if it is one of the eight that arrive */
+function carryBird(){const k=FSP[FL.i][1];if(k&&k!==SP.hi&&SPP.some(s=>s[0]===k)){SP.hi=k;const q=$('#apick select');q.value=k;q.dispatchEvent(new Event('change'))}}
+/* a screen is made when the reader is near, but not while a handover is moving; and a handover waits a little for one that is being made */
+let making=0;const make=(s,job)=>(STORY?STORY.quiet(s):Promise.resolve()).then(()=>{making++;return job().finally(()=>{making--})});
+const peek={busy:()=>making>0,
+  ready:id=>({wheel:()=>!!WHEEL&&!!FC.sel,bird:()=>!!FL.ctx&&FL.p.length>0,early:()=>!!SP.at,ice:()=>!!iceHost.querySelector('.ai-time'),flocks:()=>!!flocksHost.shadowRoot,around:()=>!!AROUND&&!!AROUND.map(),help:()=>!!HELPUI}[id]||(()=>true))(),
+  flowers:()=>(FLW||[]).map(f=>[(f.pk-.5)/53,WHEEL?WHEEL.colour(f):'#c9b48a']),
+  flock:()=>FL.ctx?FL.p.map(p=>[(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hx:p.x)*FL.s,(ROWS-(p.arr!=null&&(FL.day<p.arr||FL.day>p.dep)?p.hy:p.y))*FL.s,-p.a]):[],
+  springs:()=>SP.at||[],stripes:()=>SP.hues||['#c98f4a'],around:()=>AROUND&&AROUND.map(),birds:()=>AROUND?AROUND.pairs():[]};
+if(!/^#(bird=|help)/.test(location.hash))import('./story.js').then(m=>{STORY=m.story(SCREENS,peek)}).catch(()=>{});
 import('./3d/walk.js').then(m=>m.mountWood(whost)).catch(e=>{console.error(e);WOOD.classList.add('plain');rest()});      // without the wood, its title still stands at the top
 mayStart.then(boot).catch(e=>{$('#robin').style.visibility='';document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="hand">The maps did not load. Reload the page to try again.</p>');console.error(e)});
 </script>

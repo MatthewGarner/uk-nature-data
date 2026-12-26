@@ -100,7 +100,7 @@ canvas.onpointermove = e => { if (!drag) return; const lim = (v, m) => m * Math.
 canvas.onpointerup = canvas.onpointercancel = () => { drag = null };
 
 // ---------- the clock ----------
-let run = 0, last = 0, seenIt = true, looked = '';
+let run = 0, last = 0, seenIt = true, looked = '', drawn = false;
 function draw() {
   const s = S(), start = s.up ? s.live(s.from) : null; now.mover.step(st.t, s.live(st.shown), st.show, start, s.live2?.(st.shown));
   const look = st.yaw.toFixed(4) + st.pitch.toFixed(4); if (look !== looked) { looked = look; W.touch() }
@@ -108,7 +108,8 @@ function draw() {
   const c = Math.cos(st.pitch); W.cam.position.set(Math.sin(st.yaw) * c * dist, view.y + Math.sin(st.pitch) * dist, Math.cos(st.yaw) * c * dist); W.cam.lookAt(0, view.y, 0); W.draw();
 }
 function tick(time) {
-  run = 0; const real = last ? time - last : 16, dt = Math.min(real, 60) / 1000, s = S(); last = time;
+  run = 0; if (up && drawn && host.parentElement?.dataset.sheet) { last = 0; return wake() }       // under a sheet of paper (story.js) nothing needs to move
+  const real = last ? time - last : 16, dt = Math.min(real, 60) / 1000, s = S(); last = time;
   if (st.play && !calm) { st.play.at ??= time; const p = st.play.from + (time - st.play.at) / 1000 * (s.to - s.from) / (s.bird ? 14 : s.to * 2.2); setPos(p); if (p >= s.to) playing(false) }
   if (!up) { if (st.play && !calm) wake(); return }
   if (!calm) st.t += dt; const ease = calm ? 1 : 1 - Math.exp(-dt * 7), near = (a, b, e) => Math.abs(b - a) < 3e-4 ? b : a + (b - a) * e;
@@ -117,10 +118,11 @@ function tick(time) {
   if (!page.on && speed.note(real)) W.resize(canvas.clientWidth, canvas.clientHeight, speed.ratio);
   // the page waits until the scene under it is complete, then turns
   if (page.on) { hold += dt; if (hold > .7 || came && hold > .06) page.step(Math.min(dt, .05)) }
-  draw(); if (seenIt && (!calm || page.on)) wake();
+  draw(); drawn = true; if (seenIt && (!calm || page.on)) wake();
 }
 function wake() { if (!run && seenIt) run = requestAnimationFrame(tick) }     // nothing is drawn while the scene is off screen or the tab is hidden
-new IntersectionObserver(e => { seenIt = e[0].isIntersecting; last = 0; if (!seenIt) { if (st.play) playing(false); call.pause(); callOff() } wake() }).observe(canvas);
+new IntersectionObserver(e => { seenIt = e.at(-1).intersectionRatio >= .01;       // not isIntersecting: that is also true of a neighbour that only touches the edge of the screen
+  last = 0; if (!seenIt) { if (st.play) playing(false); call.pause(); callOff() } wake() }, { threshold: [0, .01] }).observe(canvas);
 document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) { call.pause(); callOff() } });
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { build(); wake() });
 
