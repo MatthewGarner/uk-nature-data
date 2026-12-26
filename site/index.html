@@ -427,6 +427,7 @@ footer details p{margin:8px 0 0}
 /* ---------- The paper scenes: edge to edge ---------- */
 section.full{padding:0!important;gap:0;display:block;position:relative}
 section.full>.host{min-height:100vh;min-height:100svh}
+#ice>.host{height:100vh;height:100svh}
 #around>.host{height:100vh;height:100svh;box-sizing:border-box;padding:22px 34px 14px}@media (max-width:760px){#around>.host{padding:14px 24px 8px 14px}}
 #wood>.host{min-height:1100vh}#wood.set>.host{min-height:0}#wood.plain{min-height:0}#wood.plain>.host{min-height:0;padding:28px max(24px,4vw)}#wood.plain .on{display:none}
 html.walking{scroll-snap-type:none}
@@ -498,9 +499,9 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
 </script>
   <header slot="title" class="site"><a class="by" href="https://www.matthewgarner.me/">Matthew Garner</a><h1>The <i>Shifting</i> Field</h1><p>Britain’s wildlife is on the move. See who is spreading, who is slipping away, and who lives near you.</p></header>
   <button slot="skip" class="on" type="button" data-next aria-label="Next scene: one bird’s year in Britain">next<span class="dt">&nbsp;scene</span>&nbsp;↓</button>
-  <span slot="more" class="more">the first of seven scenes</span>
+  <span slot="more" class="more">the first of eight scenes</span>
   <!-- the signpost where the path ends: a board for each scene that follows. Keep it in step with the sections below -->
-  <nav slot="after" class="arms" aria-label="The other scenes"><p>six more scenes this way ↓</p><button type="button" data-next>One bird’s year</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#wheel">When flowers are out</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
+  <nav slot="after" class="arms" aria-label="The other scenes"><p>seven more scenes this way ↓</p><button type="button" data-next>One bird’s year</button><button type="button" data-next="#ice">Trees after the ice</button><button type="button" data-next="#flocks">Rising and falling</button><button type="button" data-next="#wheel">When flowers are out</button><button type="button" data-next="#early">How early spring came</button><button type="button" data-next="#around">The birds around you</button><button type="button" data-next="#help">Want to help?</button></nav>
 </div></section>
 
 <div class="wrap">
@@ -525,6 +526,7 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
 
 
 </div>
+<section aria-label="How trees came back after the ice" class="full" id="ice"><div class="host"></div></section>
 <section aria-label="Rising and falling" class="full" id="flocks"><div class="host"></div></section>
 <div class="wrap">
 
@@ -558,6 +560,7 @@ if(sfHigh<9){x.globalCompositeOperation='multiply';x.fillStyle=sfHigh<-3?'#5f76a
 
 
 <section aria-label="The birds around you" class="full" id="around"><div class="host"></div>
+  <div hidden id="iceNote"><span class="hand">The land is shown as 100 equal patches. Each paper tree is one patch covered by that kind of tree. Each tuft is one patch of open ground: grass, heath, bog or crops. Where the trees stand is made up, and they are not drawn to scale. How many there are is not.<br><br>Lakes and bogs keep the pollen that falls into them, one layer on top of another. Scientists count it to learn what grew nearby. Some trees shed far more pollen than others and some pollen flies further, so the counts have been corrected for both.<br><br>There are 25 steps in time, most of them 500 years long. Each is an average over the places with good records then: 78 lakes and bogs in all for England and Wales, and 52 for Scotland. Not all of them cover every step. The oldest steps for England and Wales rest on only three to five areas, so take those as a rough guide.<br><br>The last step runs from 1850 to about now, so it is not a count of today’s woods. Many of the conifers planted in the last hundred years, such as spruce, hardly show in it. Trees too rare to fill a patch are not drawn. “Other trees” are mostly juniper, spruce and fir.<br><br>Figures: Fyfe and others, 2022, <a href="https://doi.org/10.1594/PANGAEA.937075" target="_blank" rel="noopener">pollen-based land cover of Europe</a>, CC BY 4.0, averaged and rounded here. The notes on farmers, Romans and the sea are general history, not part of these figures.</span></div>
   <div hidden id="aroundNote"><span class="hand">Each small bird is one you would expect to meet on a survey walk of about 2 km, early on a spring morning, somewhere near the ring. The pale shapes are birds that were met in 1994–98 and are missing now. “Now” is 2019–24.<br><br>On the map, each brush mark stands for about 18 birds met, painted in that bird’s colour. Where there are more birds, there is more paint. Tap a bird to see its own map. Pale paint shows where it has been lost.<br><br>Volunteers walk the same squares each year for the Breeding Bird Survey and count every bird they see or hear. Nobody walks every square, so the numbers for each place are worked out from the walks around it. They are least certain in the far north, where there are fewer walks.<br><br>These are 49 of our commonest breeding birds. Gulls, geese, pheasants and town pigeons are left out. Birds that are easy to see and hear are met more often than shy ones.<br><br>When you play the birds, those met most are loudest, and up to 12 sing at once.<br><br>Sources: BTO/JNCC/RSPB Breeding Bird Survey counts; BTO bird numbers model. Pictures: Lord Lilford’s <i>Coloured Figures of the Birds of the British Islands</i> and other old plates. More in <a href="https://github.com/MatthewGarner/uk-nature-data/blob/main/METHODS.md">the methods notes</a> (AR).</span></div>
   <datalist id="towns"></datalist>
 </section>
@@ -1365,6 +1368,9 @@ function settle(){clearTimeout(idle);idle=setTimeout(()=>{const t=nextUp.getBoun
 let rest;const mayStart=new Promise(r=>{rest=r;whost.addEventListener('wood-ready',()=>{WOOD.classList.add('set');r()},{once:true});setTimeout(r,8000);if(/^#(bird=|help)/.test(location.hash))r()});
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){rest();o.disconnect()}},{rootMargin:'100% 0px'}).observe(nextUp);
 new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./3d/flocks.js').then(m=>m.mountFlocks(flocksHost,{maps:openMaps,help:id=>openHelp('one',id)})).catch(()=>{flocksHost.innerHTML='<p class="hand" style="padding:20vh 24px">The paper scenes did not load. <button class="on" type="button">see the maps instead</button></p>';flocksHost.querySelector('button').onclick=()=>openMaps()})},{rootMargin:'120% 0px'}).observe(flocksHost);
+/* how trees came back after the ice */
+const iceHost=$('#ice .host'),aboutIce=()=>{const a=$('#about');a.innerHTML=`<div class="sh">How trees came back after the ice</div>${$('#iceNote').innerHTML}`;openSheet(a)};
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();import('./afterice/afterice.js').then(m=>m.mountIce(iceHost,{info:aboutIce})).catch(()=>{iceHost.innerHTML='<p class="hand" style="padding:20vh 24px">The trees did not load. Please try again in a moment.</p>'})},{rootMargin:'120% 0px'}).observe(iceHost);
 /* the birds around you: starts from the reader's own place if they have given one */
 const aroundHost=$('#around .host');let AROUND=null;const myPlace=()=>ME&&{e:cells[ME.i].e,n:cells[ME.i].n,label:/\d/.test(ME.label)?'':ME.label},aroundMe=()=>{const p=myPlace();AROUND.at(p.e,p.n,p.label)};
 const aboutAround=()=>{const a=$('#about');a.innerHTML=`<div class="sh">The birds around you</div>${$('#aroundNote').innerHTML}`;openSheet(a)};

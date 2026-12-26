@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How trees came back after the ice</title>
+<meta name="claude:search" content="An interactive paper wood showing how trees returned to Britain after the last ice age and were cleared again. Drag or play through 11,700 years, switch between England and Wales and Scotland, and press a tree to see its kind alone. Cut-paper trees; a data visualisation of land cover worked out from ancient pollen.">
+<meta name="description" content="Watch the trees return to Britain after the ice, and go again, in a wood of cut paper.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+@font-face{font-family:'Caveat';font-weight:500 700;font-display:swap;src:url(fonts/caveat.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(fonts/eb-garamond.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-weight:400;font-display:swap;src:url(fonts/im-fell-english.woff2) format('woff2')}
+body{margin:0;background:#dfe6e4}#host{height:100vh;height:100svh}
+</style>
+</head>
+<body>
+<main id="host"></main>
+<script type="module">import { mountIce } from './afterice/afterice.js'; self.ice = await mountIce(document.getElementById("host"))</script>
+<script defer src="visits.js"></script>
+</body>
+</html>
