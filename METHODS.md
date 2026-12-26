@@ -366,6 +366,8 @@ The range-centre arrows (M3) are no longer shown on the site. Many arrows were w
 
 ## P. Find your square by postcode or town
 
+*(Removed in December 2026, with the town box on "One bird's year in Britain". The list of towns is still where the birds around you, AR, gets its town names.)*
+
 GeoNames GB postcodes and places (CC-BY 4.0), downloaded 29 Nov 2026 (scripts/geo.py). Each postcode sector (for example ME14 5) is placed at the mean position of its postcodes; each district (ME14) at the postcode-weighted mean of its sectors; towns are GeoNames populated places with a population of at least 1,000, or county and district seats. Positions are converted to British National Grid (pyproj, EPSG:27700) and assigned to the 10 km square containing them. A full postcode is looked up by its sector. If the square has no bird-number model (mostly coastal slivers), the nearest square with one within 20 km is used. Northern Ireland, the Isle of Man and the Channel Islands are not on the British grid and are reported as not covered. A sector centroid can sit in a neighbouring square to a particular address near a square edge.
 
 ## A2. Choosing the cleanest recording (from v6)
@@ -427,7 +429,7 @@ Wikimedia Commons refused almost all requests from this machine (HTTP 429), so p
 
 No new data. These reuse figures already described above, for one 10 km square.
 
-- **Your square.** A postcode or town is matched to a square with the same lookup as "Find your square" (GeoNames, section on places), then moved to the nearest square with a bird-number model if needed (within 20 km). It is kept only in the reader's browser (localStorage). Each card then says whether the bird bred or the plant was recorded in that square, using the atlas masks (sections on atlases). The arrival day for the square is the median of 2014–2025 arrival days for the square's latitude band (section on arrivals), not a day measured in the square itself.
+- **Your square.** *(Removed in December 2026, along with every ring and line about it.)* A postcode or town is matched to a square with the same lookup as "Find your square" (GeoNames, section on places), then moved to the nearest square with a bird-number model if needed (within 20 km). It is kept only in the reader's browser (localStorage). Each card then says whether the bird bred or the plant was recorded in that square, using the atlas masks (sections on atlases). The arrival day for the square is the median of 2014–2025 arrival days for the square's latitude band (section on arrivals), not a day measured in the square itself.
 - **Today's line (the Robin).** "Here" lists species whose typical weekly share this week is above 0.55 of their own peak (bird year rings). "Left N weeks ago" uses the typical departure week; it is only shown within 20 weeks. "Due in about N weeks" is the next typical GB arrival date among the eight arrival species.
 - **Postcard.** *(December 2026: the postcard is now a picture of what AR shows.)* Birds per km² about 2024 are the same values as the tally (M8). "Bred here in 1968–72, gone by 2008–11" and "New since then" list every species in the atlas data with that pattern in the square, including introduced and escaped birds, which is why a few odd names such as Harris's Hawk appear.
 - **Ink that draws itself.** Drawing order only; nothing about the figures changes.
@@ -490,7 +492,7 @@ Tap "about this bird →" beside any bird picker, or in a year-ring card, and a 
 
 **When it is here.** The typical-year weekly reporting rate (Y), drawn for the 13 species that have it; weeks below 8% are blank.
 
-**Your square** (only if a postcode is set): breeding in the two atlases (M2), birds per km² about 2024 (M8) and typical arrival in that latitude band (E).
+**Your square** *(removed in December 2026)*: breeding in the two atlases (M2), birds per km² about 2024 (M8) and typical arrival in that latitude band (E).
 
 ## AU. What kind of number each figure is (number audit, v16)
 
@@ -558,7 +560,7 @@ The site went from ten visualisations to six. No figure was recalculated; they w
 - **Beaver symbols.** ○ now reads "not a planned release", because the Tay and Otter beavers are of unknown origin and did not necessarily come back alone.
 
 **Paper scenes (December 2026).** No figure was recalculated.
-- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged, and keeps the postcode box.
+- The paper wood (WD) is the opening and carries the site's name. The year of one bird (FL) is the second screen, unchanged. Its town box was removed later in December 2026.
 - The paper scenes of risers and fallers (MU) take the place of "Species that gained and lost ground". The cards, maps and species search are all still there, behind "find any species on the maps", and open with the scene's own species first. They sit under "any species". Comebacks (K1, K2) is no longer a screen of its own: it sits beside them under "six that came back", and the River Tay beavers' button opens there. That leaves six screens. Its file is fetched only when it is opened.
 - A finished picture of the wood shows first, then the wood itself. The other screens' data, 0.7 MB, waits until the wood is drawn, or 8 seconds, or the reader moves on. The paper scenes load when the reader is about a screen away.
 - "Want to help?" (HE) is the last screen, which makes eight: the wood, a year of one bird, how trees came back after the ice (IC), risers and fallers, wild flowers, how early spring came, the birds around you (AR, in place of birds in each square), and this one.
@@ -743,7 +745,7 @@ The screen that took the place of "How many birds live in each square" (D, M8, C
 - *The crowd.* One drawing for each bird met, rounded to whole birds. Pale shapes make up the difference where more were met in 1994–98. A bird that rises has no pale shapes. The total in the sentence adds the unrounded figures and is rounded to the nearest 10. Drawn sizes follow real sizes, pulled closer together. Birds keep one size wherever the ring goes, except in the fullest tenth of places, where all shrink a little to fit.
 - *The painted map.* One brush mark stands for about 18 birds met. Neighbouring marks lean to one colour so that the paint flows, but each mark is ranked against those within about 20 km, so every small area keeps its true mix.
 - *One bird's map.* Solid paint is now, and pale paint is what has gone since 1994–98. An average square has 5 marks in the bird's better period, and the fullest stop at 24.
-- *The ring* rests on one of the 1,100 biggest towns if there is one within about 40 km when let go. The list has 4,302 towns (GeoNames, P). The page does not ask for the reader's location. If the reader gave a place on an earlier screen, it starts there; otherwise at Maidstone.
+- *The ring* rests on one of the 1,100 biggest towns if there is one within about 40 km when let go. The list has 4,302 towns (GeoNames, P). The page does not ask for the reader's location. It starts at Maidstone.
 - *The dawn chorus.* Up to 12 of the birds met most, from the 29 of these with a recording. Loudness = 0.1 + 0.4 × √(birds met ÷ 30).
 
 **Fixed parameters.** 30–140 km, 60 walks, 3%, half a walk.
